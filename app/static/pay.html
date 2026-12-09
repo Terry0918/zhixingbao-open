@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17324d">
+  <title>付款并解锁报告｜执行宝</title>
+  <link rel="stylesheet" href="/static/assets/zhxb-theme.css">
+  <style>
+    body{margin:0;background:#f3f5f7;color:#172033;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}
+    header{background:#17324d;color:#fff;padding:16px}.top{max-width:720px;margin:auto;display:flex;align-items:center;gap:12px}.back{color:#fff;text-decoration:none;font-size:14px}.top h1{font-size:18px;margin:0}
+    main{max-width:720px;margin:18px auto;padding:0 14px 48px}.panel{background:#fff;border:1px solid #d9e0e7;border-radius:8px;padding:18px;margin-bottom:14px}.muted{color:#657383;font-size:13px}.amount{font-size:34px;font-weight:800;color:#9b6d16;margin:8px 0}.status{display:inline-block;padding:5px 9px;border-radius:4px;background:#eef2f6;font-size:13px}.status.paid{background:#e4f4ea;color:#14743b}.status.proof_submitted{background:#fff3d6;color:#805600}.status.rejected{background:#fde8e8;color:#a12525}
+    .qr{width:220px;height:220px;object-fit:contain;border:1px solid #d9e0e7;display:block;margin:14px auto;background:#fff}.qr-missing{padding:28px 12px;text-align:center;background:#f6f7f8;border:1px dashed #aab5c0;margin:14px 0}.field{margin:14px 0}.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.field input{width:100%;box-sizing:border-box;border:1px solid #b9c4cf;border-radius:6px;padding:12px;font-size:16px;background:#fff}.btn{width:100%;border:0;border-radius:6px;padding:13px 16px;font-size:16px;font-weight:700;background:#b07d21;color:#fff;cursor:pointer}.btn.secondary{background:#17324d;margin-top:10px}.btn:disabled{background:#a8b0b8;cursor:not-allowed}.notice{padding:12px;background:#fff7e6;border-left:4px solid #b07d21;font-size:13px;line-height:1.7}.error{color:#a12525}.success{color:#14743b}.hidden{display:none}
+    @media(max-width:430px){main{margin-top:12px}.panel{padding:15px}.qr{width:190px;height:190px}.amount{font-size:30px}}
+  </style>
+</head>
+<body>
+  <header><div class="top"><a class="back" href="javascript:history.back()">← 返回</a><h1>付款并解锁报告</h1></div></header>
+  <main>
+    <section class="panel" id="orderPanel"><p>正在读取订单...</p></section>
+    <section class="panel" id="paymentPanel">
+      <div id="onlinePaymentBox" class="hidden">
+        <h2 style="font-size:18px;margin-top:0">在线支付</h2>
+        <p class="muted">付款成功后以服务器异步通知为准，浏览器跳转页不会直接解锁报告。</p>
+        <button type="button" class="btn" id="epayWechatBtn" style="background:#07c160">微信在线支付</button>
+        <button type="button" class="btn secondary" id="epayAlipayBtn">支付宝在线支付</button>
+        <p class="muted" style="text-align:center;margin:14px 0">在线支付不可用时，可继续使用下方人工转账。</p>
+      </div>
+      <h2 style="font-size:18px;margin-top:0">扫码转账</h2>
+      <div id="qrBox"></div>
+      <div class="notice">请按订单金额转账。提交凭证不代表付款成功，管理员核对到账后才会解锁报告。</div>
+    </section>
+    <section class="panel" id="betaCodePanel">
+      <h2 style="font-size:18px;margin-top:0">内测人员快速解锁</h2>
+      <p class="muted">适用于 1、9、49、89、399 元服务。演示激活不代表真实付款。</p>
+      <div class="field"><label for="betaCode">激活码</label><input id="betaCode" maxlength="128" autocomplete="off" placeholder="输入后台生成的一次性激活码"></div>
+      <button class="btn secondary" id="redeemBetaBtn" type="button">验证激活码并继续</button>
+      <p id="betaMessage" class="muted" aria-live="polite"></p>
+    </section>
+    <section class="panel" id="proofPanel">
+      <h2 style="font-size:18px;margin-top:0">已转账，提交凭证</h2>
+      <form id="proofForm">
+        <div class="field"><label for="payer">付款人姓名</label><input id="payer" name="payer" required maxlength="50" autocomplete="name"></div>
+        <div class="field"><label for="paidAt">付款时间</label><input id="paidAt" name="paid_at" type="datetime-local" required></div>
+        <div class="field"><label for="tail">转账流水号后四位</label><input id="tail" name="transfer_tail" required minlength="4" maxlength="8" inputmode="numeric" pattern="[0-9A-Za-z]{4,8}"></div>
+        <div class="field"><label for="proof">付款截图（选填，JPG/PNG/WebP，最大 5MB）</label><input id="proof" name="proof" type="file" accept="image/jpeg,image/png,image/webp"></div>
+        <button class="btn" id="submitBtn" type="submit">提交付款凭证</button>
+      </form>
+      <button class="btn secondary" id="refreshBtn" type="button">刷新审核状态</button>
+      <p id="message" class="muted" aria-live="polite"></p>
+    </section>
+  </main>
+  <script>
+    const params=new URLSearchParams(location.search);
+    const orderId=params.get('order_id')||'';
+    const caseId=params.get('case_id')||'';
+    let order=null;
+    let redirecting=false;
+    let pollTimer=null;
+    const statusText={awaiting_payment:'等待付款',proof_submitted:'凭证待审核',paid:'已确认到账',rejected:'凭证被驳回',expired:'订单已过期'};
+    function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+    function detail(d){return typeof d==='string'?d:(d?.message||d?.detail||'请求失败');}
+    async function load(){
+      if(!orderId){document.getElementById('orderPanel').innerHTML='<p class="error">缺少订单号，请返回重新选择报告。</p>';document.getElementById('paymentPanel').classList.add('hidden');document.getElementById('proofPanel').classList.add('hidden');return;}
+      const [or,cr]=await Promise.all([fetch('/api/pay/'+encodeURIComponent(orderId)),fetch('/api/site-config')]);
+      const od=await or.json(),cfg=await cr.json();
+      if(!or.ok) throw Error(detail(od.detail));
+      order=od;
+      if(!caseId || !order.case_id || order.case_id!==caseId){
+        document.getElementById('orderPanel').innerHTML='<p class="error"><b>订单与案件不匹配</b></p><p class="muted">为防止付款串到其他案件，本页已停止收款。请返回套餐页重新下单。</p>';
+        document.getElementById('paymentPanel').classList.add('hidden');
+        document.getElementById('proofPanel').classList.add('hidden');
+        order=null;
+        return;
+      }
+      const listFen=Number(order.list_price_fen??Math.round(Number(order.price)*100));
+      const creditedFen=Number(order.credited_fen||0);
+      const payableFen=Number(order.payable_fen??Math.round(Number(order.price)*100));
+      const creditLine=creditedFen>0?`<p class="muted">商品标价 ¥${(listFen/100).toFixed(2)} · 同案已付抵扣 ¥${(creditedFen/100).toFixed(2)}</p>`:`<p class="muted">商品标价 ¥${(listFen/100).toFixed(2)}</p>`;
+      document.getElementById('orderPanel').innerHTML=`<div class="muted">订单号 ${esc(order.order_id)}</div><div class="amount">应付 ¥${(payableFen/100).toFixed(2)}</div><div>${esc(order.plan_name||order.plan||'服务')}</div>${creditLine}<p><span class="status ${esc(order.status)}">${esc(statusText[order.status]||order.status)}</span></p>${order.rejection_reason?`<p class="error">驳回原因：${esc(order.rejection_reason)}</p>`:''}`;
+      document.getElementById('qrBox').innerHTML=cfg.payment_qr_url?`<img class="qr" src="${esc(cfg.payment_qr_url)}" alt="收款二维码">`:'<div class="qr-missing"><b>收款二维码尚未配置</b><br><span class="muted">请联系示例律师后再付款，避免转错账户。</span></div>';
+      const done=order.status==='paid';
+      const canPayOnline=order.online_payment_status==='configured'&&['awaiting_payment','rejected'].includes(order.status);
+      document.getElementById('onlinePaymentBox').classList.toggle('hidden',!canPayOnline);
+      document.getElementById('proofForm').classList.toggle('hidden',done||order.status==='expired');
+      document.getElementById('betaCodePanel').classList.toggle('hidden',done||order.status==='expired');
+      if(done&&!redirecting){
+        if(!order.next_url) throw Error('订单已支付,但服务器未返回报告地址');
+        redirecting=true;
+        if(pollTimer) clearInterval(pollTimer);
+        document.getElementById('message').innerHTML='<span class="success">到账已确认，正在打开报告...</span>';
+        setTimeout(()=>location.href=order.next_url,600);
+      }
+      if(order.status==='proof_submitted') document.getElementById('submitBtn').disabled=true;
+    }
+    document.getElementById('paidAt').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+    document.getElementById('proofForm').addEventListener('submit',async e=>{
+      e.preventDefault();const btn=document.getElementById('submitBtn'),msg=document.getElementById('message');btn.disabled=true;msg.textContent='正在提交...';
+      try{const r=await fetch('/api/pay/'+encodeURIComponent(orderId)+'/proof',{method:'POST',body:new FormData(e.target)});const d=await r.json();if(!r.ok)throw Error(detail(d.detail));msg.innerHTML='<span class="success">凭证已提交，请等待管理员确认到账。</span>';await load();}catch(err){msg.innerHTML='<span class="error">'+esc(err.message)+'</span>';btn.disabled=false;}
+    });
+    document.getElementById('refreshBtn').onclick=()=>load().catch(err=>document.getElementById('message').textContent=err.message);
+    async function startEpay(payType){
+      if(!order||order.case_id!==caseId){document.getElementById('message').textContent='订单与案件不匹配';return;}
+      const msg=document.getElementById('message');
+      msg.textContent='正在打开安全支付页...';
+      try{
+        const r=await fetch('/api/pay/'+encodeURIComponent(orderId)+'/epay-checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pay_type:payType})});
+        const d=await r.json();
+        if(!r.ok) throw Error(detail(d.detail));
+        if(!d.gateway||!d.params) throw Error('支付平台未返回完整的付款参数');
+        const form=document.createElement('form');
+        form.method='POST';form.action=d.gateway;form.style.display='none';
+        Object.entries(d.params).forEach(([name,value])=>{
+          const input=document.createElement('input');input.type='hidden';input.name=name;input.value=String(value??'');form.appendChild(input);
+        });
+        document.body.appendChild(form);
+        form.submit();
+      }catch(err){msg.innerHTML='<span class="error">'+esc(err.message)+'</span>';}
+    }
+    document.getElementById('epayWechatBtn').onclick=()=>startEpay('wxpay');
+    document.getElementById('epayAlipayBtn').onclick=()=>startEpay('alipay');
+    document.getElementById('redeemBetaBtn').onclick=async()=>{
+      const btn=document.getElementById('redeemBetaBtn'),msg=document.getElementById('betaMessage');
+      const code=document.getElementById('betaCode').value.trim();
+      if(!code){msg.innerHTML='<span class="error">请输入内测码</span>';return;}
+      btn.disabled=true;msg.textContent='正在验证...';
+      try{
+        const r=await fetch('/api/pay/beta-codes/redeem',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order_id:orderId,code})});
+        const d=await r.json();
+        if(!r.ok) throw Error(detail(d.detail));
+        if(!d.next_url) throw Error('服务器未返回下一步地址');
+        msg.innerHTML='<span class="success">激活码有效，正在进入下一步...</span>';
+        redirecting=true;if(pollTimer) clearInterval(pollTimer);
+        setTimeout(()=>location.href=d.next_url,500);
+      }catch(err){msg.innerHTML='<span class="error">'+esc(err.message)+'</span>';btn.disabled=false;}
+    };
+    load().then(()=>{if(order&&!redirecting)pollTimer=setInterval(()=>load().catch(()=>{}),2000);}).catch(err=>document.getElementById('orderPanel').innerHTML='<p class="error">'+esc(err.message)+'</p>');
+  </script>
+  <script src="/static/site-brand.js" defer></script>
+</body>
+</html>

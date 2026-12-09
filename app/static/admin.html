@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1a2b4a"><title>律师管理后台｜执行宝</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d1726;color:#e2e8f0;font-family:-apple-system,"PingFang SC","Microsoft YaHei";line-height:1.55}
+.top{background:#1a2b4a;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #b8933a;flex-wrap:wrap;gap:8px}
+.top h1{margin:0;font-size:18px;color:#d4af5a}
+.top .ver{font-size:12px;color:#94a3b8;margin-left:8px}
+.wrap{max-width:1200px;margin:24px auto;padding:0 16px}
+.card{background:#1a2638;border-radius:10px;padding:18px;margin-bottom:16px;border:1px solid #2a3a55}
+.card h2{margin:0 0 12px 0;font-size:15px;color:#d4af5a;border-bottom:1px solid #2a3a55;padding-bottom:8px}
+.card h3{font-size:13px;color:#d4af5a;margin:14px 0 8px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:7px 14px;background:#0d1726;border-radius:99px;font-size:13px;cursor:pointer;color:#94a3b8;border:1px solid #2a3a55}
+.tab.on{background:#d4af5a;color:#0d1726;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:#0d1726;padding:14px;border-radius:8px;border:1px solid #2a3a55;cursor:pointer;transition:all 0.15s;position:relative}
+.stat:hover{transform:translateY(-1px);border-color:#d4af5a;box-shadow:0 4px 12px rgba(251,191,36,0.15)}
+.stat:active{transform:translateY(0)}
+.stat .n{font-size:26px;font-weight:700;color:#d4af5a;line-height:1.1}
+.stat .l{font-size:12px;color:#94a3b8;margin-top:6px;line-height:1.3}
+.stat .hint{position:absolute;top:6px;right:8px;font-size:10px;color:#64748b;opacity:0;transition:opacity 0.15s}
+.stat:hover .hint{opacity:1}
+.table-wrap{overflow-x:auto;border-radius:8px;border:1px solid #2a3a55}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",monospace}
+th{position:sticky;top:0;background:#172033;color:#cbd5e1;font-weight:600;padding:13px 14px;text-align:left;border-bottom:2px solid #2a3a55;white-space:nowrap;z-index:1;font-size:13px;letter-spacing:0.2px}
+td{padding:12px 14px;border-bottom:1px solid #1f2c43;text-align:left;vertical-align:middle;line-height:1.5;color:#e2e8f0}
+tbody tr{transition:background 0.1s}
+tbody tr:hover{background:#1f2c43}
+tbody tr:last-child td{border-bottom:none}
+td code,th code{font-size:12px;color:#94a3b8;background:#0a1322;padding:3px 7px;border-radius:4px;font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+.cell-strong{color:#d4af5a;font-weight:600}
+.cell-mono{font-family:ui-monospace,"Cascadia Code",Consolas,monospace;font-size:13px;letter-spacing:-0.2px}
+.cell-num{text-align:right;font-variant-numeric:tabular-nums}
+.cell-nowrap{white-space:nowrap}
+.cell-muted{color:#64748b}
+.cell-pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:0.3px}
+.cell-pill.red{background:#7f1d1d;color:#fecaca}
+.cell-pill.orange{background:#7c2d12;color:#fed7aa}
+.cell-pill.yellow{background:#78350f;color:#fde68a}
+.cell-pill.green{background:#065f46;color:#a7f3d0}
+.cell-pill.blue{background:#1e3a5f;color:#bfdbfe}
+.cell-pill.purple{background:#581c87;color:#e9d5ff}
+.cell-pill.gray{background:#374151;color:#cbd5e1}
+.badge{padding:3px 9px;border-radius:99px;font-size:11px;background:#374151;color:#cbd5e1}
+.badge.green{background:#065f46;color:#a7f3d0}
+.badge.red{background:#7f1d1d;color:#fecaca}
+.badge.yellow{background:#78350f;color:#fde68a}
+.muted{color:#94a3b8;font-size:12px}
+.btn{padding:6px 14px;background:#d4af5a;color:#0d1726;border:none;border-radius:6px;cursor:pointer;font-weight:600;font-size:12px}
+.btn:hover{background:#e5c97e}
+.btn.sm{padding:4px 10px;font-size:11px}
+input,select{background:#0d1726;color:#e2e8f0;border:1px solid #2a3a55;padding:6px 10px;border-radius:4px;font-size:13px}
+#login{max-width:380px;margin:80px auto;padding:30px;background:#1a2638;border-radius:12px;border:1px solid #2a3a55}
+#login h2{margin-top:0;color:#d4af5a}
+#login input{width:100%;margin-bottom:10px;padding:9px}
+#app{display:none}
+.notice{background:#78350f;color:#fde68a;padding:10px 14px;border-radius:6px;font-size:12px;margin-bottom:14px}
+.empty{text-align:center;color:#94a3b8;padding:30px;font-size:13px}
+.filterbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
+.pager{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12px;color:#94a3b8;flex-wrap:wrap}
+.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:10px 0}
+.kv{background:#0d1726;border:1px solid #2a3a55;border-radius:6px;padding:8px 12px;font-size:13px}
+.kv .k{color:#64748b;font-size:11px}
+.kv .v{color:#e2e8f0;margin-top:2px;word-break:break-all}
+pre.json{background:#0a1322;padding:10px;border-radius:6px;font-size:11px;color:#94a3b8;overflow-x:auto;max-height:420px;overflow-y:auto}
+.risk-sec{margin:10px 0}
+.risk-sec h4{margin:8px 0 6px;font-size:13px;color:#cbd5e1}
+.set-row{display:grid;grid-template-columns:140px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.set-row label{font-size:13px;color:#94a3b8}
+.key-row{display:grid;grid-template-columns:170px 110px 100px 1fr auto;gap:8px;align-items:center;margin-bottom:8px;font-size:13px}
+@media(max-width:640px){
+  .top h1{font-size:15px}
+  .set-row{grid-template-columns:1fr}
+  .key-row{grid-template-columns:1fr 1fr;row-gap:4px}
+  th,td{padding:9px 10px;font-size:12.5px}
+}
+</style></head>
+<body>
+<div id="login">
+  <h2>🔐 律师管理后台</h2>
+  <p class="muted">内测版 v1.2.0 · 请输入管理员 token 登录</p>
+  <input id="tok" placeholder="管理员 token" value="">
+  <button class="btn" style="width:100%;padding:10px" onclick="login()">进入后台</button>
+  <p class="muted" style="margin-top:14px">演示版:生产改 KMS / JWT,本后台仅供内测律师团队使用。</p>
+</div>
+
+<div id="app">
+  <div class="top">
+    <div>
+      <h1>⚖️ 执行宝 · 律师管理后台</h1>
+      <span class="ver">内测版 v1.2.0 · 数据脱敏展示</span>
+    </div>
+    <div>
+      <button id="rawToggleBtn" class="btn" style="background:#dc2626;color:#fff;margin-right:8px;font-size:13px;padding:8px 16px" onclick="toggleRaw()">
+        🔒 当前:脱敏中(点击显示真实姓名/电话)
+      </button>
+      <button class="btn" onclick="loadAll()">🔄 刷新</button>
+      <button class="btn" style="background:#374151;color:#e2e8f0" onclick="logout()">🚪 退出登录</button>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="notice">⚠️ 演示版硬闸门:严禁对客收费 / 真实支付 / 备案前对外开放。脱敏默认开启(可勾选右上角"解除脱敏"查看原文)。</div>
+
+    <div class="tabs">
+      <div class="tab on" data-tab="overview" onclick="switchTab('overview')">📊 总览</div>
+      <div class="tab" data-tab="leads" onclick="switchTab('leads')">🎯 卡点用户 / 销售线索</div>
+      <div class="tab" data-tab="cases" onclick="switchTab('cases')">案件</div>
+      <div class="tab" data-tab="orders" onclick="switchTab('orders')">订单</div>
+      <div class="tab" data-tab="reports" onclick="switchTab('reports')">报告</div>
+      <div class="tab" data-tab="consultations" onclick="switchTab('consultations')">预约</div>
+      <div class="tab" data-tab="upgrades" onclick="switchTab('upgrades')">升级</div>
+      <div class="tab" data-tab="beta" onclick="switchTab('beta')">内测律师</div>
+      <div class="tab" data-tab="beta-codes" onclick="switchTab('beta-codes');loadBetaCodes()">内测码</div>
+      <div class="tab" data-tab="api-ledger" onclick="switchTab('api-ledger');loadApiLedger()">外部API台账</div>
+      <div class="tab" data-tab="audit" onclick="switchTab('audit')">审计</div>
+      <div class="tab" data-tab="settings" onclick="switchTab('settings');loadSettings()">⚙️ 设置</div>
+    </div>
+
+    <div class="card" id="panel-overview">
+      <h2>📊 总览 + 转化漏斗</h2>
+      <div id="stats" class="stats"><div class="empty">加载中…</div></div>
+      <div id="funnel" style="margin-top:14px"></div>
+    </div>
+
+    <div class="card" id="panel-leads" style="display:none">
+      <h2>🎯 卡点用户 / 销售线索(优先处理仅有详细报告的用户)</h2>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn" style="background:#dc2626" onclick="filterFunnel('basic_stuck')">🔴 仅详细报告</button>
+        <button class="btn" style="background:#f39819" onclick="filterFunnel('basic_paid')">🟡 详细报告层级</button>
+        <button class="btn" style="background:#0d5b96" onclick="filterFunnel('no_order')">🔵 未付费</button>
+        <button class="btn" style="background:#087443" onclick="filterFunnel('pro_paid')">🟢 完整报告权益</button>
+        <button class="btn" style="background:#7c3aed" onclick="filterFunnel('lawyer_consult_paid')">💎 律师咨询</button>
+        <button class="btn" style="background:#374151" onclick="filterFunnel(null)">📋 全部</button>
+        <span style="margin-left:auto;display:flex;gap:6px">
+          <button class="btn" style="background:#07c160" onclick="exportLeads('csv')">📥 导出 CSV</button>
+          <button class="btn" onclick="exportLeads('json')">📋 导出 JSON</button>
+        </span>
+      </div>
+      <div id="list-leads"><div class="empty">加载中…</div></div>
+    </div>
+
+    <div class="card" id="panel-cases">
+      <h2>📁 案件(<span id="ct-cases">0</span>)<span class="muted" style="font-weight:400"> · 点击行查看案件详情(判决/执行/开庭/公告/冻结/出质)</span></h2>
+      <div class="filterbar">
+        <input id="filter-case" placeholder="按 case_id 过滤" oninput="_pg.cases.q=this.value;_pg.cases.offset=0;renderCases()">
+        <select id="filter-case-status" onchange="_pg.cases.status=this.value;_pg.cases.offset=0;loadCases()">
+          <option value="">全部状态</option>
+        </select>
+        <button class="btn sm" onclick="loadCases()">🔄</button>
+      </div>
+      <div id="case-detail" style="display:none"></div>
+      <div id="list-cases"><div class="empty">加载中…</div></div>
+      <div class="pager" id="pager-cases"></div>
+    </div>
+
+    <div class="card" id="panel-orders" style="display:none">
+      <h2>💰 订单(<span id="ct-orders">0</span>)</h2>
+      <div class="filterbar">
+        <input id="filter-order-case" placeholder="按 case_id 过滤" oninput="_pg.orders.q=this.value;_pg.orders.offset=0;loadOrders()">
+        <select id="filter-order-plan" onchange="_pg.orders.plan=this.value;_pg.orders.offset=0;loadOrders()">
+          <option value="">全部档位</option><option value="basic">basic（详细报告/历史订单）</option><option value="pro">pro（完整报告/咨询/历史订单）</option><option value="lawyer_consult">lawyer_consult（历史咨询）</option>
+        </select>
+        <select id="filter-order-status" onchange="_pg.orders.status=this.value;_pg.orders.offset=0;loadOrders()">
+          <option value="">全部状态</option>
+        </select>
+        <button class="btn sm" onclick="loadOrders()">🔄</button>
+      </div>
+      <div id="list-orders"><div class="empty">加载中…</div></div>
+      <div class="pager" id="pager-orders"></div>
+    </div>
+
+    <div class="card" id="panel-reports" style="display:none">
+      <h2>📑 报告(<span id="ct-reports">0</span>)
+        <span style="float:right;display:flex;gap:6px">
+          <button class="btn sm" style="background:#07c160" onclick="exportAll()">📥 导出全部(reports+orders+consultations)</button>
+        </span>
+      </h2>
+      <div class="filterbar">
+        <select id="filter-report-plan" onchange="_pg.reports.plan=this.value;_pg.reports.offset=0;loadReports()">
+          <option value="">全部档位</option><option value="basic">basic</option><option value="pro">pro</option><option value="preview">preview</option>
+        </select>
+        <button class="btn sm" onclick="loadReports()">🔄</button>
+      </div>
+      <div id="list-reports"><div class="empty">加载中…</div></div>
+      <div class="pager" id="pager-reports"></div>
+    </div>
+
+    <div class="card" id="panel-consultations" style="display:none">
+      <h2>📞 律师预约(<span id="ct-cons">0</span>)</h2>
+      <div class="filterbar">
+        <input id="filter-cons-date" type="date" onchange="_pg.cons.date=this.value;_pg.cons.offset=0;loadCons()">
+        <button class="btn sm" onclick="document.getElementById('filter-cons-date').value='';_pg.cons.date='';loadCons()">清除日期</button>
+        <button class="btn sm" onclick="loadCons()">🔄</button>
+      </div>
+      <div id="list-cons"><div class="empty">加载中…</div></div>
+      <div class="pager" id="pager-cons"></div>
+      <h3>付费咨询权益</h3>
+      <div class="filterbar">
+        <select id="filter-entitlement-status" onchange="loadEntitlements()"><option value="">全部状态</option><option value="available">待预约</option><option value="booked">已预约</option><option value="completed">已完成</option><option value="cancelled">已取消</option><option value="expired">已过期</option></select>
+        <button class="btn sm" onclick="loadEntitlements()">刷新权益</button>
+      </div>
+      <div id="list-entitlements"><div class="empty">加载中…</div></div>
+    </div>
+
+    <div class="card" id="panel-upgrades" style="display:none">
+      <h2>⬆️ 升级记录(<span id="ct-upg">0</span>)</h2>
+      <div id="list-upg"><div class="empty">加载中…</div></div>
+    </div>
+
+    <div class="card" id="panel-beta" style="display:none">
+      <h2>👥 内测律师(<span id="ct-beta">0</span>)</h2>
+      <p class="muted">3 名种子律师:示例律师(主理人)/ 律师 B(13800000001) / 律师 C(13800000002)</p>
+      <div style="margin-bottom:12px">
+        <h3 style="font-size:13px;color:#d4af5a">+ 新增/补全内测律师</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">
+          <input id="bl-phone" placeholder="手机号(主键)">
+          <input id="bl-name" placeholder="姓名">
+          <input id="bl-firm" placeholder="律所">
+          <input id="bl-note" placeholder="备注">
+          <button class="btn" onclick="addLawyer()">保存</button>
+        </div>
+      </div>
+      <div id="list-beta"><div class="empty">加载中…</div></div>
+    </div>
+
+    <div class="card" id="panel-beta-codes" style="display:none">
+      <h2>激活码管理</h2>
+      <p class="muted">可用于演示、销售或活动。每个码只能使用一次；激活码解锁不代表系统已核验收款。</p>
+      <div class="filterbar">
+        <select id="beta-code-plan"><option value="identity_1">1 元初步报告</option><option value="screening_9">9 元详细报告</option><option value="full_49">49 元完整报告</option><option value="interpret_89">89 元律师协助解读</option><option value="strategy_399">399 元策略咨询</option></select>
+        <select id="beta-code-purpose" aria-label="用途"><option value="demo">演示</option><option value="sale">销售</option><option value="campaign">活动</option></select>
+        <input id="beta-code-batch-note" maxlength="120" placeholder="批次备注（可空）" aria-label="批次备注">
+        <input id="beta-code-minutes" type="number" min="30" max="525600" value="1440" aria-label="有效分钟数">
+        <input id="beta-code-credit-value" type="number" min="0" step="1" value="0" placeholder="抵扣价值（元）" aria-label="抵扣价值（元）">
+        <button class="btn" onclick="createBetaCode()">生成一次性激活码</button>
+        <button class="btn" style="background:#374151;color:#e2e8f0" onclick="loadBetaCodes()">刷新</button>
+      </div>
+      <div id="beta-code-once" class="notice" style="display:none"></div>
+      <div id="list-beta-codes"><div class="empty">尚未加载</div></div>
+    </div>
+
+    <div class="card" id="panel-audit" style="display:none">
+      <h2>📝 审计日志(<span id="ct-audit">0</span>)</h2>
+      <p class="muted">持久化 app/data/audit_log.jsonl · 显示最近 100 条(登录/设置/二维码/数据源/key/补充查询/导出/核销冲正);生产版接 PG / WORM 存储</p>
+      <div id="list-audit"><div class="empty">加载中…</div></div>
+    </div>
+
+    <div class="card" id="panel-api-ledger" style="display:none">
+      <h2>🧾 外部 API 成本总账</h2>
+      <p class="muted">代码成本均先记“预计”；只有与供应商账单核销后才是“实际”。原记录不可修改，纠错只能新增冲正行。</p>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <select id="ledger-provider" onchange="loadApiLedger()"><option value="">全部供应商</option><option value="qcc">企查查</option><option value="jh-rest">精线索 REST</option><option value="jh-mcp">鲸海 MCP</option></select>
+        <select id="ledger-reconcile" onchange="loadApiLedger()"><option value="">全部状态</option><option value="unreconciled">待对账</option><option value="reconciled">已对账</option></select>
+        <button class="btn" onclick="loadApiLedger()">🔄 刷新</button>
+        <button class="btn" style="background:#07c160" onclick="exportApiLedger()">📥 导出台账 CSV</button>
+        <input id="qcc-bill-file" type="file" accept=".csv" style="max-width:240px">
+        <button class="btn" style="background:#7c3aed" onclick="reconcileQccBill()">🔗 导入QCC账单核销</button>
+      </div>
+      <div id="api-ledger-summary" class="stats"></div>
+      <div id="list-api-ledger"><div class="empty">点击刷新加载</div></div>
+    </div>
+
+    <div class="card" id="panel-settings" style="display:none">
+      <h2>⚙️ 站点设置(品牌可配置 · OEM 雏形)</h2>
+      <div id="settings-body"><div class="empty">加载中…</div></div>
+    </div>
+  </main>
+</div>
+
+<script>
+let _t = localStorage.getItem('zhxb_admin_token') || '';
+let _cache = {};
+
+const esc = s => String(s ?? '—').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+
+function showApp() {
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  switchTab('overview');
+  loadAll();
+}
+
+async function login() {
+  _t = document.getElementById('tok').value.trim();
+  if (!_t) return alert('请输入 token');
+  // v1.2.0 B4b:登录走后端校验(成功/失败都写审计),通过才渲染后台骨架
+  const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: _t }) });
+  if (!r.ok) { _t = ''; localStorage.removeItem('zhxb_admin_token'); return alert('❌ 口令错误,登录失败(已记审计)'); }
+  localStorage.setItem('zhxb_admin_token', _t);
+  showApp();
+}
+
+// B4b:本地记住的 token 也要先验活,无效则只显示登录卡
+async function tryAutoLogin() {
+  if (!_t) return;
+  try {
+    const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: _t }) });
+    if (r.ok) { showApp(); return; }
+  } catch (e) { /* 服务不可达时保持登录卡 */ }
+  localStorage.removeItem('zhxb_admin_token');
+  _t = '';
+}
+
+function logout() {
+  localStorage.removeItem('zhxb_admin_token');
+  _t = '';
+  document.getElementById('login').style.display = 'block';
+  document.getElementById('app').style.display = 'none';
+}
+
+// 支持 URL ?token=xxx 自动登录(便于内测律师直接扫码进)
+const _qs = new URLSearchParams(location.search);
+if (_qs.get('token')) {
+  _t = _qs.get('token');
+  localStorage.setItem('zhxb_admin_token', _t);
+}
+
+async function api(path, options={}) {
+  const headers = { ..._h(), ...(options.headers || {}) };
+  if (options.body && !(options.body instanceof FormData) && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  const r = await fetch(path, { ...options, headers });
+  if (r.status === 401) { alert('token 无效,请重新登录'); logout(); return null; }
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) { alert(typeof data.detail === 'string' ? data.detail : JSON.stringify(data.detail || data)); return null; }
+  return data;
+}
+
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.tab === name));
+  ['overview', 'leads', 'cases', 'orders', 'reports', 'consultations', 'upgrades', 'beta', 'beta-codes', 'api-ledger', 'audit', 'settings'].forEach(n => {
+    const el = document.getElementById('panel-' + n);
+    if (el) el.style.display = n === name ? 'block' : 'none';
+  });
+}
+
+async function loadApiLedger() {
+  const provider = document.getElementById('ledger-provider')?.value || '';
+  const reconciliation = document.getElementById('ledger-reconcile')?.value || '';
+  const qs = new URLSearchParams({limit:'300'});
+  if (provider) qs.set('provider', provider);
+  if (reconciliation) qs.set('reconciliation_status', reconciliation);
+  const r = await api('/api/admin/api-ledger?' + qs.toString());
+  if (!r) return;
+  const s = r.summary || {};
+  document.getElementById('api-ledger-summary').innerHTML = `
+    <div class="stat"><div class="n">${s.calls||0}</div><div class="l">台账事件</div></div>
+    <div class="stat" style="background:#92400e"><div class="n">${s.estimated_points||0}</div><div class="l">预计积分</div></div>
+    <div class="stat" style="background:#065f46"><div class="n">${s.reconciled_points||0}</div><div class="l">已核销积分</div></div>
+    <div class="stat" style="background:#991b1b"><div class="n">${s.unreconciled||0}</div><div class="l">待对账</div></div>`;
+  const rows = r.items || [];
+  document.getElementById('list-api-ledger').innerHTML = rows.length ? table(
+    ['时间','类型','供应商/工具','状态','预计分','实际分','对账','订单/案件','耗时','操作'],
+    rows.map(x => `<tr>
+      <td class="cell-mono cell-nowrap">${esc((x.created_at||'').slice(0,19).replace('T',' '))}</td>
+      <td><span class="cell-pill ${x.event_type==='adjustment'?'purple':'blue'}">${esc(x.event_type)}</span></td>
+      <td>${esc(x.provider)}<br><code>${esc(x.tool)}</code></td>
+      <td>${esc(x.status)} ${x.http_status?'<small>HTTP '+esc(x.http_status)+'</small>':''}</td>
+      <td class="cell-num">${esc(x.estimated_points)}</td><td class="cell-num">${x.effective_actual_points==null?'—':esc(x.effective_actual_points)}</td>
+      <td><span class="cell-pill ${x.effective_reconciliation_status==='reconciled'?'green':'red'}">${esc(x.effective_reconciliation_status||x.reconciliation_status)}</span></td>
+      <td><small>${esc(x.order_id||'—')}<br>${esc(x.case_id||'—')}</small></td>
+      <td class="cell-num">${x.duration_ms==null?'—':esc(x.duration_ms)+'ms'}</td>
+      <td>${x.event_type==='call'?`<button class="btn" onclick="adjustLedger('${esc(x.ledger_id)}')">核销/冲正</button>`:'—'}</td>
+    </tr>`)
+  ) : '<div class="empty">暂无台账</div>';
+}
+
+function exportApiLedger() {
+  const qs = new URLSearchParams();
+  const provider = document.getElementById('ledger-provider')?.value || '';
+  const reconciliation = document.getElementById('ledger-reconcile')?.value || '';
+  if (provider) qs.set('provider', provider);
+  if (reconciliation) qs.set('reconciliation_status', reconciliation);
+  fetch('/api/admin/api-ledger/export?' + qs.toString(), {headers:_h()}).then(r=>r.blob()).then(blob=>{
+    const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='external_api_ledger_'+Date.now()+'.csv'; a.click();
+  });
+}
+
+async function adjustLedger(id) {
+  const p = prompt('供应商账单显示的实际积分（可填0）'); if (p===null) return;
+  const cny = prompt('实际人民币成本（未知可留空）',''); if (cny===null) return;
+  const ref = prompt('供应商账单流水号/导出文件行号','') || '';
+  const reason = prompt('核销或冲正原因（必填）','供应商账单核对') || '';
+  const operator = prompt('操作人（必填）','示例律师') || '';
+  const resp = await fetch('/api/admin/api-ledger/adjust',{method:'POST',headers:{..._h(),'Content-Type':'application/json'},body:JSON.stringify({
+    original_ledger_id:id, actual_points:Number(p), actual_cny:cny===''?null:Number(cny), supplier_bill_ref:ref, reason, operator
+  })});
+  if(!resp.ok) return alert('冲正失败：'+await resp.text());
+  alert('已新增不可变冲正记录'); loadApiLedger();
+}
+
+async function reconcileQccBill() {
+  const input=document.getElementById('qcc-bill-file'); const file=input?.files?.[0];
+  if(!file) return alert('请先选择企查查“消耗明细.csv”');
+  const operator=prompt('核销操作人','示例律师')||''; if(!operator) return;
+  const resp=await fetch('/api/admin/api-ledger/reconcile/qcc-csv',{method:'POST',headers:{..._h(),'X-Filename':file.name,'X-Operator':operator},body:file});
+  const data=await resp.json(); if(!resp.ok) return alert('导入失败：'+JSON.stringify(data));
+  alert(`核销完成：匹配 ${data.matched.length} 行，待人工 ${data.unmatched.length} 行，跳过 ${data.skipped.length} 行`);
+  loadApiLedger();
+}
+
+let _rawMode = localStorage.getItem('zhxb_raw_mode') === '1';
+// v0.4:URL ?raw=1 直接开启脱敏(便于截图/分享)
+const _qs2 = new URLSearchParams(location.search);
+if (_qs2.get('raw') === '1') { _rawMode = true; localStorage.setItem('zhxb_raw_mode', '1'); }
+if (_qs2.get('raw') === '0') { _rawMode = false; localStorage.setItem('zhxb_raw_mode', '0'); }
+function toggleRaw() {
+  _rawMode = !_rawMode;
+  localStorage.setItem('zhxb_raw_mode', _rawMode ? '1' : '0');
+  _updateRawButton();
+  loadAll();
+}
+function _updateRawButton() {
+  const b = document.getElementById('rawToggleBtn');
+  if (!b) return;
+  if (_rawMode) {
+    b.textContent = '🔓 当前:已解除脱敏(显示真实姓名/电话)';
+    b.style.background = '#16a34a';
+  } else {
+    b.textContent = '🔒 当前:脱敏中(点击显示真实姓名/电话)';
+    b.style.background = '#dc2626';
+  }
+}
+_updateRawButton();
+
+function _h() {
+  const h = { 'X-Admin-Token': _t };
+  if (_rawMode) h['X-Show-Raw'] = '1';
+  return h;
+}
+
+let _leadsAll = [];
+let _leadsFilter = null;
+function filterFunnel(f) { _leadsFilter = f; loadLeads(); }
+
+async function loadLeads() {
+  const path = '/api/admin/leads' + (_leadsFilter ? '?funnel=' + encodeURIComponent(_leadsFilter) : '');
+  const r = await api(path);
+  if (!r) return;
+  _leadsAll = r.items || [];
+  document.getElementById('list-leads').innerHTML = _leadsAll.length ? table(
+    ['#', '案件', '当事人', '电话', '主体', '阶段 / 金额', '拒执命中', '卡点状态', '已付档位', '登记时间'],
+    _leadsAll.map((x, i) => {
+      let pill = 'gray', label = x.funnel_status;
+      if (x.funnel_status.indexOf('stuck') >= 0) { pill = 'red'; label = '🔴 仅详细报告'; }
+      else if (x.funnel_status.indexOf('pro_paid') >= 0) { pill = 'green'; label = '🟢 完整报告权益'; }
+      else if (x.funnel_status.indexOf('lawyer_consult') >= 0) { pill = 'purple'; label = '💎 律师咨询'; }
+      else if (x.funnel_status.indexOf('basic_paid') >= 0) { pill = 'orange'; label = '🟠 详细报告层级'; }
+      else if (x.funnel_status.indexOf('no_order') >= 0) { pill = 'blue'; label = '🔵 未付费'; }
+      if (x.funnel_status.endsWith('_consult_requested')) label += '·已约';
+      const planPills = (x.paid_plans || []).length
+        ? (x.paid_plans || []).map(p => `<span class="cell-pill ${p==='pro'?'green':p==='basic'?'orange':p==='lawyer_consult'?'purple':'gray'}">${esc(p)}</span>`).join(' ')
+        : '<span class="cell-muted">—</span>';
+      return `<tr>
+        <td class="cell-muted cell-num">${i+1}</td>
+        <td><code>${esc(x.case_id.slice(0,12))}${x.case_id.length>12?'…':''}</code></td>
+        <td class="cell-strong cell-nowrap">${esc(x.client_name)}</td>
+        <td class="cell-mono">${esc(x.client_phone)}</td>
+        <td>${esc((x.subject_name||'').slice(0,18))}${(x.subject_name||'').length>18?'…':''}</td>
+        <td>${esc(x.stage||'—')} <span class="cell-mono cell-strong">¥${esc(x.amount||'—')}</span></td>
+        <td class="cell-num"><span class="cell-pill ${(x.refusal_hits||0)>=3?'red':(x.refusal_hits||0)>=1?'orange':'gray'}">${x.refusal_hits||0}/4</span></td>
+        <td><span class="cell-pill ${pill}">${esc(label)}</span></td>
+        <td>${planPills}</td>
+        <td class="cell-mono cell-muted cell-nowrap">${esc((x.received_at||'').slice(0,16).replace('T',' '))}</td>
+      </tr>`;
+    }),
+    ['36px','110px','100px','110px','140px','130px','70px','130px','140px','130px']
+  ) : '<div class="empty">无匹配 — 切换上方"📋 全部"查看所有线索</div>';
+}
+
+function exportLeads(fmt) {
+  const url = '/api/admin/export?format=' + fmt + (_leadsFilter ? '&funnel=' + encodeURIComponent(_leadsFilter) : '');
+  fetch(url, { headers: _h() })
+    .then(r => r.blob())
+    .then(blob => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'zhxb_leads_' + Date.now() + '.' + (fmt === 'json' ? 'json' : 'csv');
+      a.click();
+    });
+}
+
+async function loadFunnel() {
+  const r = await api('/api/admin/funnel');
+  if (!r) return;
+  const c = r.conversion || {};
+  const stuck = r.stuck_users || {};
+  const html = `
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:10px">
+      <div class="stat" style="background:#dc2626" onclick="filterFunnel('basic_stuck')"><div class="hint">点击筛选</div><div class="n">${stuck.basic_stuck_no_consult||0}</div><div class="l">🔴 仅详细报告</div></div>
+      <div class="stat" style="background:#f39819" onclick="filterFunnel('basic_stuck_consult_requested')"><div class="hint">点击筛选</div><div class="n">${stuck.basic_stuck_with_consult||0}</div><div class="l">🟠 详细报告 + 已约律师</div></div>
+      <div class="stat" style="background:#1e3a5f" onclick="filterFunnel('no_order')"><div class="hint">点击筛选</div><div class="n">${c.lead_captured||0}</div><div class="l">🔵 已留线索</div></div>
+      <div class="stat" onclick="filterFunnel('basic_paid')"><div class="hint">点击筛选</div><div class="n">${c.any_payment||0}</div><div class="l">🟠 任一付费</div></div>
+      <div class="stat" style="background:#065f46" onclick="filterFunnel('pro_paid')"><div class="hint">点击筛选</div><div class="n">${c.pro_payment||0}</div><div class="l">🟢 完整报告权益</div></div>
+      <div class="stat" style="background:#581c87" onclick="filterFunnel('lawyer_consult_paid')"><div class="hint">点击筛选</div><div class="n">${c.lawyer_consult||0}</div><div class="l">💎 律师咨询</div></div>
+    </div>
+    <details style="background:#0d1726;padding:10px;border-radius:6px;font-size:12px;color:#94a3b8"><summary style="cursor:pointer;color:#d4af5a">📈 按卡点状态分布</summary>
+      <pre style="margin:8px 0 0 0;font-size:12px">${JSON.stringify(r.by_funnel_status||{},null,2)}</pre>
+    </details>`;
+  document.getElementById('funnel').innerHTML = html;
+}
+
+function table(heads, rows, colWidths) {
+  const head = heads.map((h, i) => '<th style="' + (colWidths && colWidths[i] ? 'min-width:' + colWidths[i] : '') + '">' + esc(h) + '</th>').join('');
+  return '<div class="table-wrap"><table><thead><tr>' + head + '</tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+}
+
+function fmtTs(ts) {
+  if (!ts) return '—';
+  if (typeof ts === 'number') {
+    try { return new Date(ts * 1000).toISOString().slice(0, 16).replace('T', ' '); } catch (e) { return String(ts); }
+  }
+  return String(ts).slice(0, 16).replace('T', ' ');
+}
+</script>
+
+<script>
+/* ══════════════ v1.1.0 A1/A2:四类列表筛选 + 分页 + 总数 ══════════════ */
+let _pg = {
+  cases:   { offset: 0, limit: 50, status: '', q: '' },
+  orders:  { offset: 0, limit: 50, plan: '', status: '', q: '' },
+  reports: { offset: 0, limit: 50, plan: '' },
+  cons:    { offset: 0, limit: 50, date: '' },
+};
+
+function pagerHtml(name, total, st) {
+  const start = total === 0 ? 0 : st.offset + 1;
+  const end = Math.min(st.offset + st.limit, total);
+  return `共 <b style="color:#d4af5a">${total}</b> 条 · 显示 ${start}-${end} 条
+    <button class="btn sm" ${st.offset <= 0 ? 'disabled' : ''} onclick="_pg.${name}.offset=Math.max(0,_pg.${name}.offset-_pg.${name}.limit);_loadPanel('${name}')">← 上一页</button>
+    <button class="btn sm" ${end >= total ? 'disabled' : ''} onclick="_pg.${name}.offset+=_pg.${name}.limit;_loadPanel('${name}')">下一页 →</button>`;
+}
+
+function _loadPanel(name) {
+  if (name === 'cases') loadCases();
+  else if (name === 'orders') loadOrders();
+  else if (name === 'reports') loadReports();
+  else if (name === 'cons') loadCons();
+}
+
+function _fillStatusOptions(selectId, values, keep) {
+  const sel = document.getElementById(selectId);
+  if (!sel) return;
+  const cur = keep ? sel.value : '';
+  const opts = ['<option value="">全部状态</option>'];
+  (values || []).filter(Boolean).forEach(v => opts.push(`<option value="${esc(v)}">${esc(v)}</option>`));
+  sel.innerHTML = opts.join('');
+  sel.value = cur;
+}
+
+async function loadCases() {
+  const st = _pg.cases;
+  const qs = new URLSearchParams({ limit: String(st.limit), offset: String(st.offset) });
+  if (st.status) qs.set('status', st.status);
+  const r = await api('/api/admin/cases?' + qs.toString());
+  if (!r) return;
+  _cache.cases = r;
+  document.getElementById('ct-cases').textContent = r.total;
+  if (!st.status) _fillStatusOptions('filter-case-status', [...new Set((r.items || []).map(x => x.status))], true);
+  renderCases();
+  document.getElementById('pager-cases').innerHTML = pagerHtml('cases', r.total, st);
+}
+
+function renderCases() {
+  const f = (_pg.cases.q || '').toLowerCase();
+  const items = (_cache.cases?.items || []).filter(x => !f || (x.case_id || '').toLowerCase().includes(f));
+  document.getElementById('list-cases').innerHTML = items.length ? table(
+    ['#', '案件', '客户', '电话', '类型', '阶段', '金额', '状态', '拒执命中', '登记时间'],
+    items.map((x, i) => `<tr style="cursor:pointer" title="点击查看案件详情" onclick="openCaseDetail('${esc(x.case_id)}')">
+      <td class="cell-muted cell-num">${_pg.cases.offset + i + 1}</td>
+      <td><code>${esc(x.case_id.slice(0,12))}${x.case_id.length>12?'…':''}</code></td>
+      <td class="cell-strong cell-nowrap">${esc(x.client_name)}</td>
+      <td class="cell-mono">${esc(x.client_phone)}</td>
+      <td><span class="cell-pill blue">${esc(x.case_type)}</span></td>
+      <td>${esc(x.stage)}</td>
+      <td class="cell-num cell-mono cell-strong">¥${esc(x.amount)}</td>
+      <td><span class="cell-pill gray">${esc(x.status||'—')}</span></td>
+      <td class="cell-num"><span class="cell-pill ${(x.refusal_hits||0)>=3?'red':(x.refusal_hits||0)>=1?'orange':'gray'}">${x.refusal_hits}/4</span></td>
+      <td class="cell-mono cell-muted cell-nowrap">${esc((x.received_at||'').slice(0,16).replace('T',' '))}</td>
+    </tr>`),
+    ['36px','110px','90px','100px','100px','90px','80px','110px','64px','120px']
+  ) : '<div class="empty">无匹配</div>';
+}
+
+async function loadOrders() {
+  const st = _pg.orders;
+  const qs = new URLSearchParams({ limit: String(st.limit), offset: String(st.offset) });
+  if (st.plan) qs.set('plan', st.plan);
+  if (st.status) qs.set('status', st.status);
+  if (st.q) qs.set('case_id', st.q);
+  const r = await api('/api/admin/orders?' + qs.toString());
+  if (!r) return;
+  _cache.orders = r;
+  document.getElementById('ct-orders').textContent = r.total;
+  if (!st.status) _fillStatusOptions('filter-order-status', [...new Set((r.items || []).map(x => x.status))], true);
+  renderOrders();
+  document.getElementById('pager-orders').innerHTML = pagerHtml('orders', r.total, st);
+}
+
+function renderOrders() {
+  const items = _cache.orders?.items || [];
+  const skuNames = {identity_1:'1 元初步报告',screening_9:'9 元详细报告',full_49:'49 元完整报告',interpret_89:'89 元律师协助解读',strategy_399:'399 元策略咨询'};
+  document.getElementById('list-orders').innerHTML = items.length ? table(
+    ['#', '订单号', '主体 / 客户', '档位', '金额', '状态', '创建时间', '案件', '操作'],
+    items.map((x, i) => {
+      const planPill = x.plan === 'pro' ? 'green' : x.plan === 'lawyer_consult' ? 'purple' : x.plan === 'basic' ? 'orange' : 'gray';
+      const statusPill = x.status === 'paid' ? 'green' : x.status === 'proof_submitted' ? 'yellow' : x.status === 'rejected' ? 'red' : 'gray';
+      const actions = x.status === 'proof_submitted'
+        ? `<button class="btn sm" onclick="approvePayment('${esc(x.order_id)}',${Number(x.price)})">确认到账</button> <button class="btn sm danger" onclick="rejectPayment('${esc(x.order_id)}')">驳回</button>`
+        : (x.cross_case_warning ? '<span class="cell-pill red">跨案件</span>' : '<span class="cell-muted">—</span>');
+      return `<tr>
+        <td class="cell-muted cell-num">${_pg.orders.offset + i + 1}</td>
+        <td><code>${esc(x.order_id.slice(0,18))}${x.order_id.length>18?'…':''}</code></td>
+        <td>${esc(x.subject_name||'—')}<br><small class="cell-muted">${esc(x.client_name||'')}</small></td>
+        <td><span class="cell-pill ${planPill}">${esc(x.plan_name||skuNames[x.sku]||x.plan)}</span></td>
+        <td class="cell-num cell-mono cell-strong">¥${esc(x.price)}</td>
+        <td><span class="cell-pill ${statusPill}">${esc(x.status)}</span></td>
+        <td class="cell-mono cell-muted cell-nowrap">${esc(fmtTs(x.created_at))}</td>
+        <td><code>${esc((x.case_id||'').slice(0,10))}</code>${x.parent_order_id?'<br><small class="cell-muted">父:'+esc(x.parent_order_id.slice(0,10))+'</small>':''}</td>
+        <td>${actions}</td>
+      </tr>`;
+    }),
+    ['36px','150px','150px','90px','70px','90px','130px','100px','64px']
+  ) : '<div class="empty">无匹配</div>';
+}
+
+async function approvePayment(orderId, amount) {
+  if (!confirm(`确认已收到 ¥${amount}？确认后客户立即解锁报告。`)) return;
+  const r = await api('/api/admin/orders/' + encodeURIComponent(orderId) + '/approve', {
+    method:'POST', body:JSON.stringify({confirmed_amount:amount, reviewer:'示例律师', reason:''})
+  });
+  if (r) { alert('已确认到账'); await loadOrders(); }
+}
+
+async function rejectPayment(orderId) {
+  const reason = prompt('请输入驳回原因（客户可见）');
+  if (!reason || !reason.trim()) return;
+  const r = await api('/api/admin/orders/' + encodeURIComponent(orderId) + '/reject', {
+    method:'POST', body:JSON.stringify({confirmed_amount:null, reviewer:'示例律师', reason:reason.trim()})
+  });
+  if (r) { alert('已驳回凭证'); await loadOrders(); }
+}
+
+async function loadReports() {
+  const st = _pg.reports;
+  const qs = new URLSearchParams({ limit: String(st.limit), offset: String(st.offset) });
+  if (st.plan) qs.set('plan', st.plan);
+  const r = await api('/api/admin/reports?' + qs.toString());
+  if (!r) return;
+  _cache.reports = r;
+  document.getElementById('ct-reports').textContent = r.total;
+  renderReports();
+  document.getElementById('pager-reports').innerHTML = pagerHtml('reports', r.total, st);
+}
+
+function renderReports() {
+  const items = _cache.reports?.items || [];
+  document.getElementById('list-reports').innerHTML = items.length ? table(
+    ['#', '案件', '主体', '档位', '金额', '状态', '风险条数', '数据日期', '操作'],
+    items.map((x, i) => `<tr>
+      <td class="cell-muted cell-num">${_pg.reports.offset + i + 1}</td>
+      <td><code>${esc(x.case_id.slice(0,12))}${x.case_id.length>12?'…':''}</code></td>
+      <td>${esc(x.subject_name||'—')}<br><small class="cell-muted">${esc(x.client_name||'')}</small></td>
+      <td><span class="cell-pill ${x.plan === 'pro' ? 'green' : 'orange'}">${esc(x.plan)}</span></td>
+      <td class="cell-num cell-mono">${x.price != null ? '¥' + esc(x.price) : '—'}</td>
+      <td><span class="cell-pill ${x.order_status==='paid'||x.order_status==='succeeded'?'green':x.order_status?'yellow':'gray'}">${esc(x.order_status||'已生成')}</span></td>
+      <td class="cell-num"><span class="cell-pill ${(x.risk_count||0)>=3?'red':(x.risk_count||0)>=1?'orange':'gray'}">${x.risk_count||0}</span></td>
+      <td class="cell-mono">${esc(x.queried_at || '—')}</td>
+      <td class="cell-nowrap">
+        <button class="btn sm" onclick="viewReport('${esc(x.case_id)}','${esc(x.plan)}')">查看</button>
+        <button class="btn sm" style="background:#07c160" onclick="downloadReport('${esc(x.case_id)}','${esc(x.plan)}')">导出 PDF</button>
+      </td>
+    </tr>`),
+    ['36px','110px','150px','64px','70px','80px','70px','90px','130px']
+  ) : '<div class="empty">暂无报告</div>';
+}
+
+/* A4:查看 / 导出 / 导出全部(query 传 token,window.open 场景) */
+function viewReport(caseId, plan) {
+  window.open('/api/admin/reports/' + encodeURIComponent(caseId) + '/' + encodeURIComponent(plan) + '/view?token=' + encodeURIComponent(_t), '_blank');
+}
+function downloadReport(caseId, plan) {
+  const a = document.createElement('a');
+  a.href = '/api/admin/reports/' + encodeURIComponent(caseId) + '/' + encodeURIComponent(plan) + '/download.pdf?token=' + encodeURIComponent(_t);
+  a.download = '';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function exportAll() {
+  const a = document.createElement('a');
+  a.href = '/api/admin/export/all?token=' + encodeURIComponent(_t);
+  a.download = '';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+async function loadCons() {
+  const st = _pg.cons;
+  const qs = new URLSearchParams({ limit: String(st.limit), offset: String(st.offset) });
+  if (st.date) qs.set('date', st.date);
+  const r = await api('/api/admin/consultations?' + qs.toString());
+  if (!r) return;
+  _cache.cons = r;
+  document.getElementById('ct-cons').textContent = r.total;
+  const items = r.items || [];
+  document.getElementById('list-cons').innerHTML = items.length ? table(
+    ['#', '预约号', '案件', '订单', '客户', '电话', '时段', '地点', '创建时间'],
+    items.map((x, i) => `<tr>
+      <td class="cell-muted cell-num">${st.offset + i + 1}</td>
+      <td><code>${esc(x.booking_id.slice(0,14))}</code></td>
+      <td><code>${esc((x.case_id||'').slice(0,12))}</code></td>
+      <td>${esc(x.order_id || '—')}</td>
+      <td class="cell-strong">${esc(x.name)}</td>
+      <td class="cell-mono">${esc(x.phone)}</td>
+      <td>${esc(x.preferred_time || '—')}</td>
+      <td>${esc(x.location || '—')}</td>
+      <td class="cell-mono cell-muted cell-nowrap">${esc(fmtTs(x.created_at))}</td>
+    </tr>`),
+    ['36px','130px','110px','120px','80px','100px','110px','90px','120px']
+  ) : '<div class="empty">暂无预约</div>';
+  document.getElementById('pager-cons').innerHTML = pagerHtml('cons', r.total, st);
+  await loadEntitlements();
+}
+
+async function loadEntitlements() {
+  const status=document.getElementById('filter-entitlement-status')?.value||'';
+  const qs=new URLSearchParams({limit:'100',offset:'0',kind:'consultation'});if(status)qs.set('status',status);
+  const d=await api('/api/admin/service-entitlements?'+qs.toString());
+  if(!d)return;
+  const label={available:'待预约',booked:'已预约',completed:'已完成',cancelled:'已取消',expired:'已过期'};
+  document.getElementById('list-entitlements').innerHTML=d.items.length?table(
+    ['案件','权益','状态','预约号','有效期','交付摘要','内部备注','操作'],
+    d.items.map(x=>{
+      const isStrategy=x.entitlement_type==='strategy:checklist';
+      const actions=x.status==='booked'?`<button class="btn sm" onclick="transitionEntitlement('${esc(x.entitlement_id)}','completed')">完成</button> <button class="btn sm danger" onclick="transitionEntitlement('${esc(x.entitlement_id)}','cancelled')">取消</button>`:x.status==='available'?(isStrategy?`<button class="btn sm" onclick="transitionEntitlement('${esc(x.entitlement_id)}','completed')">完成交付</button>`:`<button class="btn sm danger" onclick="transitionEntitlement('${esc(x.entitlement_id)}','expired')">标记过期</button>`):'—';
+      const statusLabel=x.status==='available'&&isStrategy?'待交付':(label[x.status]||x.status);
+      return `<tr><td><code>${esc(x.case_id)}</code></td><td>${esc(x.entitlement_type)}</td><td>${esc(statusLabel)}</td><td><code>${esc(x.appointment_id||'—')}</code></td><td>${esc(fmtTs(x.expires_at))}</td><td>${esc(x.delivery_summary||'—')}</td><td>${esc(x.internal_note||'—')}</td><td>${actions}</td></tr>`;
+    })
+  ):'<div class="empty">没有匹配的咨询权益</div>';
+}
+
+async function transitionEntitlement(entitlementId,status){
+  const delivery_summary=status==='completed'?(prompt('填写对客可见的交付摘要（策略咨询或清单交付必填）','已完成报告解读或策略清单交付')||''):'';
+  if(status==='completed'&&!delivery_summary)return;
+  const internal_note=prompt('内部备注（不会向客户公开）','')||'';
+  const r=await fetch('/api/admin/service-entitlements/'+encodeURIComponent(entitlementId)+'/transition',{method:'POST',headers:{..._h(),'Content-Type':'application/json'},body:JSON.stringify({status,delivery_summary,internal_note})});
+  const d=await r.json().catch(()=>({}));if(!r.ok){alert('操作失败:'+esc(d.detail||'请求失败'));return;}await loadEntitlements();
+}
+
+/* ══════════════ v1.1.0 A3:案件详情视图(律师办案视角) ══════════════ */
+async function openCaseDetail(caseId) {
+  switchTab('cases');
+  const box = document.getElementById('case-detail');
+  box.style.display = 'block';
+  box.innerHTML = '<div class="empty">加载案件详情…</div>';
+  const d = await api('/api/admin/cases/' + encodeURIComponent(caseId) + '/detail');
+  if (!d) { box.innerHTML = '<div class="empty">案件不存在或加载失败</div>'; return; }
+  const c = d.case || {};
+  const snap = d.snapshot || {};
+  const comp = snap.company || {};
+  const kv = (k, v) => `<div class="kv"><div class="k">${esc(k)}</div><div class="v">${esc(v ?? '—')}</div></div>`;
+
+  let riskHtml = '';
+  (snap.risk_sections || []).forEach(s => {
+    const rows = (s.items || []).slice(0, 50).map(it => '<tr>' + (s.fields || []).map(f => `<td>${esc(it[f])}</td>`).join('') + '</tr>').join('');
+    riskHtml += `<div class="risk-sec"><h4>${esc(s.name)}(<span style="color:#d4af5a">${s.count}</span> 条)</h4>` +
+      (s.count ? table(s.headers || [], [rows]) : '<div class="muted" style="padding:4px 8px">暂无记录</div>') + '</div>';
+  });
+  if (!snap.available) riskHtml = '<div class="muted">该案件无关联快照(未命中已授权测试数据);demo 案件请用 DEMO_demo_case_b 查看。</div>';
+
+  const ordersHtml = (d.orders || []).length ? table(
+    ['订单号', '档位', '金额', '状态', '时间'],
+    d.orders.map(o => `<tr><td><code>${esc((o.order_id||'').slice(0,18))}</code></td><td>${esc(o.plan)}</td><td class="cell-num">¥${esc(o.price)}</td><td>${esc(o.status)}</td><td class="cell-mono">${esc(fmtTs(o.created_at))}</td></tr>`)
+  ) : '<div class="muted">无订单</div>';
+  const reportsHtml = (d.reports || []).length ? table(
+    ['档位', '风险条数', '数据日期', '操作'],
+    d.reports.map(r => `<tr><td>${esc(r.plan)}</td><td class="cell-num">${esc(r.risk_count||0)}</td><td class="cell-mono">${esc(r.queried_at||'—')}</td>
+      <td><button class="btn sm" onclick="viewReport('${esc(r.case_id)}','${esc(r.plan)}')">查看</button>
+      <button class="btn sm" style="background:#07c160" onclick="downloadReport('${esc(r.case_id)}','${esc(r.plan)}')">导出 PDF</button></td></tr>`)
+  ) : '<div class="muted">无报告</div>';
+  const consHtml = (d.consultations || []).length ? table(
+    ['预约号', '客户', '电话', '时段', '地点'],
+    d.consultations.map(x => `<tr><td><code>${esc((x.booking_id||'').slice(0,14))}</code></td><td>${esc(x.name)}</td><td class="cell-mono">${esc(x.phone)}</td><td>${esc(x.preferred_time||'—')}</td><td>${esc(x.location||'—')}</td></tr>`)
+  ) : '<div class="muted">无预约</div>';
+
+  const sup = d.supplement || {};
+  box.innerHTML = `
+  <div class="card" style="border-color:#d4af5a;margin:0 0 14px 0">
+    <h2>📂 案件详情 · <code>${esc(caseId)}</code> ${d.demo ? '<span class="cell-pill purple">demo</span>' : ''}
+      <button class="btn sm" style="float:right;background:#374151;color:#e2e8f0" onclick="document.getElementById('case-detail').style.display='none'">✕ 收起</button>
+    </h2>
+    <h3>👤 当事人与案件信息</h3>
+    <div class="detail-grid">
+      ${kv('客户姓名', c.client_name)}${kv('联系电话', c.client_phone || c.phone)}
+      ${kv('被执行主体', c.subject_name || c.company_name || c.person_name)}${kv('统一社会信用代码', c.credit_code)}
+      ${kv('案件类型', c.case_type)}${kv('阶段', c.stage)}${kv('金额', c.amount ? '¥' + c.amount : '—')}${kv('状态', c.status)}
+      ${kv('登记时间', c.received_at)}${kv('备注', c.client_note)}
+    </div>
+    <h3>🏢 主体快照(判决裁定 / 执行 / 开庭 / 公告 / 送达 / 冻结 / 出质)</h3>
+    ${comp.current_name ? `<div class="detail-grid">
+      ${kv('企业名称', comp.current_name)}${kv('法定代表人', comp.legal_representative)}
+      ${kv('登记状态', comp.status)}${kv('注册资本', comp.registered_capital)}${kv('实缴资本', comp.paid_in_capital)}${kv('成立日期', comp.established)}
+    </div><p class="muted">快照日期:${esc(snap.queried_at || '—')} · 信源:${esc(snap.source || '企业公开信息授权查询通道')}</p>` : ''}
+    ${riskHtml}
+    <h3>💰 关联订单</h3>${ordersHtml}
+    <h3>📑 关联报告</h3>${reportsHtml}
+    <h3>📞 关联预约</h3>${consHtml}
+    <h3>🔍 补充查询(A7 · 双闸真调)</h3>
+    <div class="filterbar">
+      <select id="sup-provider"><option value="">默认数据源(${esc(sup.provider || 'jinghai_rest')})</option><option value="jinghai_rest">鲸海 REST(¥0.05/次)</option><option value="qcc_mcp">企查查 MCP(6 积分/次)</option><option value="seed_mock">seed_mock(免费演示)</option></select>
+      <button class="btn sm" style="background:#dc2626;color:#fff" onclick="supplement('${esc(caseId)}')">⚡ 补充查询</button>
+      <span class="muted">${esc(sup.cost_hint || '')}${sup.live_enabled ? '' : ' · ⚠️ 真调开关 JINGXIAN_ALLOW_LIVE_TEST 未开启,调用将被拦截(不产生费用)'}</span>
+    </div>
+    <div id="sup-result"></div>
+    <details style="margin-top:10px"><summary style="cursor:pointer;color:#d4af5a;font-size:13px">📄 完整 payload(JSON)</summary>
+      <pre class="json">${esc(JSON.stringify(c, null, 2))}</pre>
+    </details>
+  </div>`;
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* A7:补充查询(带费用确认) */
+async function supplement(caseId) {
+  const provider = document.getElementById('sup-provider')?.value || '';
+  const costMap = { '': '按默认数据源计费(鲸海 ¥0.05/次,缓存命中免费)', 'jinghai_rest': '¥0.05', 'qcc_mcp': '6 积分', 'seed_mock': '¥0(演示)' };
+  if (!confirm(`本次调用将产生 ${costMap[provider] || costMap['']} 费用(缓存命中不计费)。\n确认对【${caseId}】发起补充查询?`)) return;
+  const box = document.getElementById('sup-result');
+  box.innerHTML = '<div class="muted">查询中…</div>';
+  const resp = await fetch('/api/admin/cases/' + encodeURIComponent(caseId) + '/supplement', {
+    method: 'POST', headers: { ..._h(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ provider }),
+  });
+  const data = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    const msg = data.detail?.message || data.detail || ('HTTP ' + resp.status);
+    box.innerHTML = `<div class="notice">❌ ${esc(typeof msg === 'string' ? msg : JSON.stringify(msg))}</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="kv" style="margin-top:8px"><div class="k">查询完成 · provider=${esc(data.provider)} · found=${esc(data.found)} · 数据源=${esc(data.data_source)} · ${esc(data.cost_hint)} · 今日剩余 ${esc(data.remaining_today)} 次 · 已写台账</div>
+    <pre class="json" style="margin-top:6px">${esc(JSON.stringify(data.result, null, 2))}</pre></div>`;
+}
+
+/* ══════════════ v1.1.0 A5/A6:设置 ══════════════ */
+async function loadSettings() {
+  const body = document.getElementById('settings-body');
+  body.innerHTML = '<div class="empty">加载中…</div>';
+  const d = await api('/api/admin/settings');
+  if (!d) return;
+  const cfg = d.config || {};
+  const keys = d.api_keys || {};
+  const ls = d.ledger_summary || {};
+  const providerOpts = ['<option value="">默认(策略文件:' + esc(d.provider_yaml_default || 'jinghai_rest') + ')</option>']
+    .concat((d.provider_options || []).map(p => `<option value="${esc(p)}" ${cfg.provider === p ? 'selected' : ''}>${esc(p)}</option>`)).join('');
+  const keyRows = Object.keys(keys).map(k => {
+    const st = keys[k] || {};
+    const editable = ['QCC_TOKEN', 'JINGXIAN_APP_ID', 'JINGXIAN_API_SECRET', 'JH_MCP_TOKEN'].includes(k);
+    return `<div class="key-row">
+      <code>${esc(k)}</code>
+      <span class="cell-pill ${st.configured ? 'green' : 'red'}">${st.configured ? '已配置' : '未配置'}</span>
+      <span class="cell-mono cell-muted">${esc(st.masked || '—')}</span>
+      ${editable ? `<input id="env-${esc(k)}" placeholder="输入新 key(不回显,写前自动备份 .env.bak)">` : '<span class="muted">仅只读展示</span>'}
+      ${editable ? `<span style="display:flex;gap:6px"><button class="btn sm" onclick="writeEnvKey('${esc(k)}')">写入 .env</button><button class="btn sm" style="background:#0d5b96;color:#fff" onclick="testKey('${esc(k)}')">🔌 测试连通</button></span>` : '<span></span>'}
+    </div>`;
+  }).join('');
+  body.innerHTML = `
+    <h3>🏷️ 律师品牌(报告 + 前端页面即时生效,留空回落默认)</h3>
+    <div class="set-row"><label>律师姓名</label><input id="sc-lawyer_name" value="${esc(cfg.lawyer_name)}"></div>
+    <div class="set-row"><label>律师电话</label><input id="sc-lawyer_phone" value="${esc(cfg.lawyer_phone)}"></div>
+    <div class="set-row"><label>微信号</label><input id="sc-lawyer_wechat" value="${esc(cfg.lawyer_wechat)}"></div>
+    <div class="set-row"><label>律所名</label><input id="sc-lawyer_firm" value="${esc(cfg.lawyer_firm)}"></div>
+    <div class="set-row"><label>报告抬头副标题</label><input id="sc-report_subtitle" value="${esc(cfg.report_subtitle)}"></div>
+    <div class="set-row"><label>报告品牌抬头</label><input id="sc-report_brand" value="${esc(cfg.report_brand)}" placeholder="留空 = {律所名} · 执行宝"></div>
+    <div class="set-row"><label>每时段预约容量</label><input id="sc-consult_slot_capacity" type="number" min="1" max="100" value="${esc(cfg.consult_slot_capacity||6)}"></div>
+    <div class="set-row"><label></label><div style="display:flex;gap:8px">
+      <button class="btn" onclick="saveSettings()">💾 保存品牌设置</button>
+      <button class="btn" style="background:#374151;color:#e2e8f0" onclick="resetSettings()">↩️ 恢复默认(示例律师)</button>
+    </div></div>
+    <h3>📱 律师二维码(当前:<a href="${esc(cfg.qr_url)}" target="_blank" style="color:#d4af5a">${esc(cfg.qr_url)}</a>)</h3>
+    <div class="filterbar">
+      <img src="${esc(cfg.qr_url)}" style="width:84px;height:84px;object-fit:contain;background:#fff;border-radius:6px" onerror="this.style.display='none'">
+      <input id="qr-file" type="file" accept=".jpg,.jpeg,.png" style="max-width:260px">
+      <button class="btn sm" onclick="uploadQr()">上传(≤2MB jpg/png)</button>
+    </div>
+    <h3>🔌 数据源设置(当前生效:<b style="color:#d4af5a">${esc(d.provider_effective)}</b>)</h3>
+    <div class="set-row"><label>provider</label><select id="sc-provider">${providerOpts}</select></div>
+    <div class="set-row"><label></label><button class="btn" onclick="saveProvider()">💾 保存数据源</button></div>
+    <p class="muted">jinghai_rest = 鲸海 REST(¥0.05/次)· qcc_mcp = 企查查白名单 2 工具(6 积分)· seed_mock = 演示种子数据(¥0)。不改 .env 即时生效。</p>
+    <h3>🔑 API key 状态(永不回显完整 key)</h3>
+    ${keyRows}
+    <h3>🧾 外部 API 台账摘要</h3>
+    <div class="stats">
+      <div class="stat"><div class="n">${ls.calls || 0}</div><div class="l">台账事件</div></div>
+      <div class="stat" style="background:#92400e"><div class="n">${ls.estimated_points || 0}</div><div class="l">预计积分</div></div>
+      <div class="stat" style="background:#065f46"><div class="n">${ls.reconciled_points || 0}</div><div class="l">已核销积分</div></div>
+      <div class="stat" style="background:#991b1b"><div class="n">${ls.unreconciled || 0}</div><div class="l">待对账</div></div>
+    </div>
+    <p class="muted">明细见「外部API台账」标签页。</p>`;
+}
+
+async function saveSettings() {
+  const body = {
+    lawyer_name: document.getElementById('sc-lawyer_name').value.trim(),
+    lawyer_phone: document.getElementById('sc-lawyer_phone').value.trim(),
+    lawyer_wechat: document.getElementById('sc-lawyer_wechat').value.trim(),
+    lawyer_firm: document.getElementById('sc-lawyer_firm').value.trim(),
+    report_subtitle: document.getElementById('sc-report_subtitle').value.trim(),
+    report_brand: document.getElementById('sc-report_brand').value.trim(),
+    consult_slot_capacity: Number(document.getElementById('sc-consult_slot_capacity').value||6),
+  };
+  const resp = await fetch('/api/admin/settings', { method: 'PUT', headers: { ..._h(), 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  if (!resp.ok) return alert('保存失败:' + await resp.text());
+  alert('✅ 品牌设置已保存,新报告与前端页面即时生效');
+  loadSettings();
+}
+
+async function resetSettings() {
+  if (!confirm('恢复默认品牌(示例律师 / 广东示例所)?')) return;
+  const resp = await fetch('/api/admin/settings', { method: 'PUT', headers: { ..._h(), 'Content-Type': 'application/json' }, body: JSON.stringify({
+    lawyer_name: '示例律师', lawyer_phone: '13800000000', lawyer_wechat: 'your_wechat_id',
+    lawyer_firm: '示例律师事务所', report_subtitle: '执行案件 / 拒执罪 / 财产线索分析', report_brand: '',
+  }) });
+  if (!resp.ok) return alert('恢复失败:' + await resp.text());
+  alert('✅ 已恢复默认');
+  loadSettings();
+}
+
+async function saveProvider() {
+  const provider = document.getElementById('sc-provider').value;
+  const resp = await fetch('/api/admin/settings', { method: 'PUT', headers: { ..._h(), 'Content-Type': 'application/json' }, body: JSON.stringify({ provider }) });
+  if (!resp.ok) return alert('保存失败:' + await resp.text());
+  const d = await resp.json();
+  alert('✅ 数据源已切换:' + (d.provider_effective || provider));
+  loadSettings();
+}
+
+async function uploadQr() {
+  const file = document.getElementById('qr-file')?.files?.[0];
+  if (!file) return alert('请先选择二维码图片(jpg/png ≤2MB)');
+  if (file.size > 2 * 1024 * 1024) return alert('图片超过 2MB');
+  const resp = await fetch('/api/admin/settings/qr', { method: 'POST', headers: { ..._h(), 'X-Filename': file.name }, body: file });
+  const d = await resp.json().catch(() => ({}));
+  if (!resp.ok) return alert('上传失败:' + (d.detail || resp.status));
+  alert('✅ 二维码已更新');
+  loadSettings();
+}
+
+async function writeEnvKey(key) {
+  const input = document.getElementById('env-' + key);
+  const value = (input?.value || '').trim();
+  if (!value) return alert('请输入新 key 值');
+  if (!confirm(`确认写入 ${key} 到 .env?\n写前自动备份 .env.bak;完整 key 永不回显。`)) return;
+  const resp = await fetch('/api/admin/settings/env-key', { method: 'POST', headers: { ..._h(), 'Content-Type': 'application/json' }, body: JSON.stringify({ key, value }) });
+  const d = await resp.json().catch(() => ({}));
+  if (!resp.ok) return alert('写入失败:' + (d.detail || resp.status));
+  input.value = '';
+  alert(`✅ ${key} 已写入(掩码 ${d.masked}),已备份 ${d.backup}`);
+  loadSettings();
+}
+
+/* B4d:API key 连通性测试(鲸海 ¥0.05 / QCC 1 积分,均需确认;写审计) */
+async function testKey(key) {
+  const costMap = {
+    JINGXIAN_APP_ID: '将产生 ¥0.05 费用(鲸海 company_detail 受控调用)',
+    JINGXIAN_API_SECRET: '将产生 ¥0.05 费用(鲸海 company_detail 受控调用)',
+    QCC_TOKEN: '将消耗 1 积分(QCC get_company_by_query 试查"腾讯")',
+    JH_MCP_TOKEN: 'MCP 握手测试,不产生费用',
+  };
+  if (!confirm(`测试 ${key} 连通性:${costMap[key] || '可能产生费用'}。
+确认继续?`)) return;
+  const resp = await fetch('/api/admin/settings/test-key', {
+    method: 'POST', headers: { ..._h(), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key }),
+  });
+  const d = await resp.json().catch(() => ({}));
+  if (!resp.ok) {
+    const msg = (d.detail && d.detail.message) || d.detail || ('HTTP ' + resp.status);
+    return alert('⛔ 测试被拦截:' + msg);
+  }
+  alert(`${d.ok ? '✅ 成功' : '❌ 失败'} · ${d.biz_status} · 耗时 ${d.duration_ms}ms
+${d.detail || ''}
+费用:${d.cost_hint}`);
+}
+
+/* ══════════════ 总加载 ══════════════ */
+async function loadAll() {
+  const s = await api('/api/admin/stats');
+  if (!s) return;
+  _cache.stats = s;
+  document.getElementById('stats').innerHTML = `
+    <div class="stat" onclick="switchTab('cases');document.getElementById('filter-case')?.focus()"><div class="hint">点击查看</div><div class="n">${s.cases}</div><div class="l">📁 案件</div></div>
+    <div class="stat" onclick="switchTab('orders');document.getElementById('filter-order-case')?.focus()"><div class="hint">点击查看</div><div class="n">${s.orders}</div><div class="l">💰 订单</div></div>
+    <div class="stat" onclick="switchTab('reports')"><div class="hint">点击查看</div><div class="n">${s.reports}</div><div class="l">📑 报告</div></div>
+    <div class="stat" onclick="switchTab('consultations')"><div class="hint">点击查看</div><div class="n">${s.consultations}</div><div class="l">📅 预约</div></div>
+    <div class="stat" onclick="switchTab('upgrades')"><div class="hint">点击查看</div><div class="n">${s.upgrades}</div><div class="l">⬆️ 升级</div></div>
+    <div class="stat" onclick="switchTab('beta')"><div class="hint">点击查看</div><div class="n">${s.beta_lawyers}</div><div class="l">👥 在用律师</div></div>`;
+  // v0.4:转化漏斗 + 卡点用户
+  await loadFunnel();
+  await loadLeads();
+
+  // v1.1.0:四类列表各自带筛选 + 分页加载
+  _pg.cases.offset = 0; _pg.orders.offset = 0; _pg.reports.offset = 0; _pg.cons.offset = 0;
+  await loadCases();
+  await loadOrders();
+  await loadReports();
+  await loadCons();
+
+  const upg = await api('/api/admin/upgrades?limit=100');
+  _cache.upg = upg;
+  document.getElementById('ct-upg').textContent = upg.total;
+  document.getElementById('list-upg').innerHTML = upg.items.length ? table(
+    ['#', '新订单', '原订单', '案件', '目标档位', '升级时间'],
+    upg.items.map((x, i) => `<tr>
+      <td class="cell-muted cell-num">${i+1}</td>
+      <td><code>${esc((x.new_order_id || x.order_id || '—').slice(0,16))}</code></td>
+      <td>${esc(x.src_order_id || '—')}</td>
+      <td><code>${esc((x.case_id||'').slice(0,12))}</code></td>
+      <td><span class="cell-pill ${x.target==='pro'?'green':x.target==='lawyer_consult'?'purple':'orange'}">${esc(x.target)}</span></td>
+      <td class="cell-mono cell-muted cell-nowrap">${esc(fmtTs(x.created_at))}</td>
+    </tr>`),
+    ['36px','160px','130px','110px','100px','130px']
+  ) : '<div class="empty">暂无升级</div>';
+
+  const beta = await api('/api/admin/beta-lawyers');
+  _cache.beta = beta;
+  document.getElementById('ct-beta').textContent = beta.total;
+  document.getElementById('list-beta').innerHTML = beta.items.length ? table(
+    ['#', '电话', '姓名', '律所', '角色', '状态', '备注', '登记时间'],
+    beta.items.map((x, i) => `<tr>
+      <td class="cell-muted cell-num">${i+1}</td>
+      <td class="cell-mono">${esc(x.phone)}</td>
+      <td class="cell-strong">${esc(x.name)}</td>
+      <td>${esc(x.firm)}</td>
+      <td><span class="cell-pill ${x.role === 'owner' ? 'yellow' : 'blue'}">${esc(x.role)}</span></td>
+      <td>${x.active ? '<span class="cell-pill green">在用</span>' : '<span class="cell-pill red">停用</span>'}</td>
+      <td>${esc(x.note||'—')}</td>
+      <td class="cell-mono cell-muted cell-nowrap">${esc(fmtTs(x.created_at))}</td>
+    </tr>`),
+    ['36px','110px','90px','160px','70px','70px','180px','130px']
+  ) : '<div class="empty">暂无</div>';
+
+  const aud = await api('/api/admin/audit?limit=100');
+  _cache.audit = aud;
+  document.getElementById('ct-audit').textContent = aud.items.length;
+  document.getElementById('list-audit').innerHTML = aud.items.length ? table(
+    ['#', '时间', '动作', '结果', '详情'],
+    aud.items.map((x, i) => `<tr>
+      <td class="cell-muted cell-num">${i+1}</td>
+      <td class="cell-mono cell-muted cell-nowrap">${esc(x.ts)}</td>
+      <td><code>${esc(x.action)}</code></td>
+      <td><span class="cell-pill ${x.result==='ok'?'green':x.result==='fail'||x.result==='blocked'?'red':'gray'}">${esc(x.result||'—')}</span></td>
+      <td><details><summary>查看</summary><pre style="margin:6px 0 0;font-size:11px;color:#94a3b8;background:#0a1322;padding:8px;border-radius:4px;overflow-x:auto">${esc(JSON.stringify(x, null, 2))}</pre></details></td>
+    </tr>`),
+    ['36px','150px','180px','70px','auto']
+  ) : '<div class="empty">暂无</div>';
+}
+
+async function addLawyer() {
+  const phone = document.getElementById('bl-phone').value.trim();
+  const name = document.getElementById('bl-name').value.trim();
+  if (!phone || !name) return alert('手机号 + 姓名必填');
+  const r = await fetch('/api/admin/beta-lawyers', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Admin-Token': _t },
+    body: JSON.stringify({
+      phone, name,
+      firm: document.getElementById('bl-firm').value.trim(),
+      note: document.getElementById('bl-note').value.trim(),
+      role: 'beta',
+      active: true,
+    })
+  });
+  if (!r.ok) return alert('保存失败:' + (await r.text()));
+  alert('✅ 已登记');
+  document.getElementById('bl-phone').value = '';
+  document.getElementById('bl-name').value = '';
+  document.getElementById('bl-firm').value = '';
+  document.getElementById('bl-note').value = '';
+  loadAll();
+}
+
+async function loadBetaCodes() {
+  const box = document.getElementById('list-beta-codes');
+  const r = await fetch('/api/admin/beta-codes', {headers:_h()});
+  const d = await r.json().catch(()=>({}));
+  if(!r.ok){box.innerHTML='<div class="empty">'+esc(d.detail||'内测码功能未启用')+'</div>';return;}
+  box.innerHTML=d.items.length?table(
+    ['档位','用途','批次','编号','状态','有效期','绑定订单','操作'],
+    d.items.map(x=>{
+      const status=x.used_at?'已使用':x.revoked_at?'已撤销':(Number(x.expires_at)*1000<Date.now()?'已过期':'可使用');
+      const action=status==='可使用'?`<button class="btn sm" style="background:#dc2626;color:#fff" onclick="revokeBetaCode('${esc(x.code_id)}')">撤销</button>`:'—';
+      const skuNames={identity_1:'1 元初步报告',screening_9:'9 元详细报告',full_49:'49 元完整报告',interpret_89:'89 元律师协助解读',strategy_399:'399 元策略咨询'};
+      return `<tr><td>${esc(skuNames[x.sku]||x.plan||x.sku)}</td><td>${esc(x.purpose||'demo')}</td><td>${esc(x.batch_note||'—')}</td><td><code>${esc(x.code_id)}</code></td><td>${esc(status)}</td><td>${esc(fmtTs(x.expires_at))}</td><td><code>${esc(x.order_id||'—')}</code></td><td>${action}</td></tr>`;
+    })
+  ):'<div class="empty">还没有内测码</div>';
+}
+
+async function createBetaCode() {
+  const sku=document.getElementById('beta-code-plan').value;
+  const expires_minutes=Number(document.getElementById('beta-code-minutes').value||30);
+  const purpose=document.getElementById('beta-code-purpose').value;
+  const batch_note=document.getElementById('beta-code-batch-note').value.trim();
+  const credit_value_fen=Math.round(Number(document.getElementById('beta-code-credit-value').value||0)*100);
+  const r=await fetch('/api/admin/beta-codes',{method:'POST',headers:{..._h(),'Content-Type':'application/json'},body:JSON.stringify({sku,expires_minutes,purpose,batch_note,credit_value_fen})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){alert('生成失败:'+esc(d.detail||'请求失败'));return;}
+  const once=document.getElementById('beta-code-once');
+  once.style.display='block';
+  once.innerHTML='<b>请现在记录,关闭后无法再次查看明文:</b><br><code style="font-size:18px;color:#fff">'+esc(d.code)+'</code>';
+  await loadBetaCodes();
+}
+
+async function revokeBetaCode(codeId) {
+  if(!confirm('确认撤销这个内测码?')) return;
+  const r=await fetch('/api/admin/beta-codes/revoke',{method:'POST',headers:{..._h(),'Content-Type':'application/json'},body:JSON.stringify({code_id:codeId})});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok){alert('撤销失败:'+esc(d.detail||'请求失败'));return;}
+  await loadBetaCodes();
+}
+
+tryAutoLogin();
+</script>
+</body></html>

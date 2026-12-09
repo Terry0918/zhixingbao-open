@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>找回报告｜执行宝</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#eef2f8;color:#1a2332;font:14px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    header{background:#0b2f5b;color:#fff;border-bottom:3px solid #b8933a}
+    header>div{max-width:720px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+    header a{color:#fff;text-decoration:none}
+    header strong{font-size:16px}
+    main{max-width:720px;margin:24px auto;padding:0 14px}
+    section{background:#fff;padding:22px;border-radius:8px;box-shadow:0 2px 10px rgba(11,47,91,.06)}
+    h1{font-size:22px;color:#0b2f5b;margin:0 0 6px}
+    .muted{color:#637486;font-size:13px}
+    label{display:block;font-weight:700;margin:14px 0 5px}
+    input{width:100%;padding:11px;border:1px solid #c5d1dc;border-radius:6px;font-size:16px}
+    button,.report-link{display:inline-block;margin-top:18px;padding:12px 18px;border:0;border-radius:6px;background:#0b2f5b;color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    #message{min-height:24px;margin-top:14px}
+    .result{border-top:1px solid #dbe3ee;padding:16px 0}
+    .result:first-child{margin-top:8px}
+    .tag{display:inline-block;padding:2px 8px;border-radius:4px;background:#f3ead2;color:#765b15;font-size:12px;font-weight:700}
+    @media(max-width:480px){main{margin:14px auto}section{padding:17px}h1{font-size:19px}.report-link{display:block;text-align:center}}
+  </style>
+</head>
+<body>
+  <header><div><a href="/index.html">← 返回首页</a><strong>执行宝 · 找回报告</strong></div></header>
+  <main>
+    <section>
+      <h1>查询我的报告</h1>
+      <p class="muted">填写下单时留下的姓名和手机号。为了保护隐私，信息不匹配时不会显示任何案件资料。</p>
+      <form id="lookupForm" novalidate>
+        <label for="lookupName">姓名</label>
+        <input id="lookupName" autocomplete="name" maxlength="30" placeholder="请输入下单姓名">
+        <label for="lookupPhone">手机号</label>
+        <input id="lookupPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="请输入 11 位手机号">
+        <button id="lookupButton" type="submit">查询我的报告</button>
+      </form>
+      <div id="message" class="muted" role="status"></div>
+      <div id="results"></div>
+    </section>
+  </main>
+  <script>
+    const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    const labels={queued:'等待查询',running:'正在生成',ready:'可以查看',partial:'部分完成',failed:'生成失败',identity_pending:'等待企业确认',identity_verified:'企业已确认',report_pending:'报告待生成'};
+    const skuLabels={identity_1:'1 元初步报告',screening_9:'9 元详细报告',full_49:'49 元完整报告',interpret_89:'89 元律师解读',strategy_399:'399 元策略咨询'};
+    const consultLabels={available:'待预约',booked:'已预约',completed:'已完成',cancelled:'已取消',expired:'已过期'};
+    function apiMessage(payload){
+      const detail=payload&&payload.detail!==undefined?payload.detail:payload;
+      if(typeof detail==='string') return detail;
+      return detail&&detail.message||'暂时无法查询，请稍后再试。';
+    }
+    document.getElementById('lookupForm').addEventListener('submit',async event=>{
+      event.preventDefault();
+      const name=document.getElementById('lookupName').value.trim();
+      const phone=document.getElementById('lookupPhone').value.trim();
+      const button=document.getElementById('lookupButton');
+      const message=document.getElementById('message');
+      const results=document.getElementById('results');
+      results.innerHTML='';
+      if(name.length<2){message.textContent='请输入下单时填写的姓名';return;}
+      if(!/^1\d{10}$/.test(phone)){message.textContent='请输入正确的 11 位手机号';return;}
+      button.disabled=true;
+      message.textContent='正在查询...';
+      try{
+        const response=await fetch('/api/report/lookup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,phone})});
+        const payload=await response.json();
+        if(!response.ok) throw new Error(apiMessage(payload));
+        message.textContent=payload.message||'查询已完成。';
+        const items=Array.isArray(payload.items)?payload.items:[];
+        results.innerHTML=items.map(item=>{
+          const consultation=item.consultation;
+          const consultHtml=consultation?`<p>律师服务：${esc(consultLabels[consultation.status]||consultation.status)}${consultation.delivery_summary?`<br>交付摘要：${esc(consultation.delivery_summary)}`:''}</p>`:'';
+          const action=item.sku==='identity_1'?'查看企业确认结果':'查看报告进度';
+          return `<div class="result"><b>${esc(item.company_name||'企业服务')}</b> <span class="tag">${esc(skuLabels[item.sku]||skuLabels[item.plan]||item.plan||'已购服务')}</span><p>当前状态：${esc(labels[item.status]||item.status||'处理中')}</p>${consultHtml}<a class="report-link" href="${esc(item.next_url)}">${action}</a></div>`;
+        }).join('');
+      }catch(error){message.textContent=error.message||'暂时无法查询，请稍后再试。';}
+      finally{button.disabled=false;}
+    });
+  </script>
+  <script src="/static/site-brand.js" defer></script>
+</body>
+</html>

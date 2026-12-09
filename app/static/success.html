@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a2b4a">
+<title>预约成功 · 执行宝</title>
+<link rel="stylesheet" href="/static/assets/zhxb-theme.css">
+<style>
+.ok-hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;border-radius:var(--radius);padding:26px 22px;text-align:center;border-bottom:3px solid var(--gold);margin-bottom:14px}
+.ok-hero .tick{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;font-size:32px;margin:0 auto 12px;box-shadow:0 6px 18px rgba(184,147,58,.45)}
+.ok-hero h1{font-size:21px;margin:0 0 6px;color:#fff}
+.ok-hero p{font-size:13px;color:#c9d8ec;margin:0}
+.bk{background:#fdf9ec;border:1px dashed var(--gold);border-radius:10px;padding:14px 16px;margin:14px 0;font-size:14px;color:var(--gold-dark);text-align:center}
+.bk b{font-size:17px;letter-spacing:.5px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed #e5edf5}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--muted)}
+.kv .v{color:var(--ink);font-weight:700}
+.trust{display:flex;gap:16px;align-items:center}
+.trust img{width:110px;height:110px;border:6px solid #fff;outline:1px solid #c9d3dc;border-radius:8px;flex-shrink:0}
+.trust .tname{font-size:16px;font-weight:800;color:var(--navy-3)}
+.trust .tfirm{font-size:12.5px;color:var(--muted);margin:2px 0 6px}
+.trust .tline{font-size:12.5px;color:#42536a;line-height:1.8}
+.trust .tline b{color:var(--navy-3)}
+</style>
+</head>
+<body>
+<div class="zx-top plain">
+  <a href="/report.html" class="zx-back" onclick="if(window.history.length>1){window.history.back();return false}" style="align-self:flex-start">← 返回</a>
+  <div class="zx-brand">
+    <div class="zx-logo">执</div>
+    <div>
+      <div class="zx-brand-text">执行宝<span class="zx-brand-tag">内测</span></div>
+      <div class="zx-brand-sub">示例律师事务所</div>
+    </div>
+  </div>
+</div>
+
+<div class="zx-main">
+  <div class="ok-hero">
+    <div class="tick">✓</div>
+    <h1 id="okTitle">预约提交成功</h1>
+    <p>示例律师会在 2 小时内按您留的联系方式回访</p>
+  </div>
+
+  <div class="zx-card">
+    <h3>📋 订单与预约信息</h3>
+    <div class="bk" id="bkBox">预约号:<b id="bkId">核对中……</b></div>
+    <div class="kv"><span class="k">案件编号</span><span class="v" id="caseId">—</span></div>
+    <div class="kv"><span class="k">订单号</span><span class="v" id="orderId">—</span></div>
+  </div>
+
+  <div class="zx-card">
+    <h3>⚖️ 您的对接律师</h3>
+    <div class="trust">
+      <img src="/static/wechat_qr_huang.jpg" alt="示例律师微信">
+      <div>
+        <div class="tname">示例律师</div>
+        <div class="tfirm">示例律师事务所</div>
+        <div class="tline">📞 <b>13800000000</b><br>微信号 <b>your_wechat_id</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="zx-warn">
+    <b>内测版说明</b>:这是联通版内测流程,预约与订单仅做记录,没有真实扣款。正式支付接通前,严禁作为交易凭证。
+  </div>
+
+  <a id="report" class="zx-btn zx-btn-navy" href="#">📊 返回我的报告</a>
+  <a class="zx-btn zx-btn-ghost" href="/index.html">回到首页</a>
+</div>
+
+<div class="zx-footer">
+  执行宝 内测版 v0.9.1 · 示例律师事务所
+</div>
+
+<script>
+const q = new URLSearchParams(location.search);
+const order = q.get('order_id');
+const caseId = q.get('case_id');
+const booking = q.get('booking_id');
+document.getElementById('bkId').textContent = booking || '(演示流程未产生预约号)';
+document.getElementById('okTitle').textContent = booking ? '预约提交成功' : '演示订单已创建';
+document.getElementById('caseId').textContent = caseId || '—';
+document.getElementById('orderId').textContent = order || '(免费档无订单)';
+const reportLink = document.getElementById('report');
+if (!caseId) {
+  document.getElementById('bkBox').insertAdjacentHTML('afterend', '<p style="color:#a12525;font-weight:700">缺少案件编号，不能打开报告。请返回查询页重新提交。</p>');
+  reportLink.href = '/query.html';
+  reportLink.textContent = '返回查询公司';
+  reportLink.setAttribute('aria-disabled', 'true');
+} else {
+  reportLink.href = 'report.html?case_id=' + encodeURIComponent(caseId) + (order ? '&order_id=' + encodeURIComponent(order) : '');
+}
+</script>
+<script src="/static/site-brand.js" defer></script>
+</body>
+</html>

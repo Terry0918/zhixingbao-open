@@ -1,0 +1,238 @@
+{
+  "rest:v2:demobcf3136366b3a36e9ca0919efb0a0f75": {
+    "found": true,
+    "company_name": "示例印花材料有限公司",
+    "data": {
+      "companyName": "示例印花材料有限公司",
+      "creditNumber": "91440300MA5EXAMPL2",
+      "juridicalPerson": "示例被执行人甲",
+      "registeredCapital": "50.00万人民币",
+      "companyStatus": "存续",
+      "establishTime": "2007-07-05",
+      "address": "示例市示例区示例工业园 1 号",
+      "province": "示例省",
+      "city": "示例市",
+      "id": "demo000000000000000000000001"
+    },
+    "raw_status": 200,
+    "queried_at": "2026-07-24T09:20:00",
+    "response_sha256": "bcf3136366b3a36e9ca0919efb0a0f7598562d7222c9d0d24e5003c464afa6d4",
+    "subject_key": "company:91440300MA5EXAMPL2:demo0000000001",
+    "_source": "synthetic_demo",
+    "_tokens_cost_estimate": 5
+  },
+  "rest:v3:dataset:demo_case_list": {
+    "found": true,
+    "dataset_id": "jh_10029_case_list",
+    "records": [
+      {
+        "id": "d1",
+        "caseNo": "（2021）示例执13299号之一",
+        "plaintiffs": null,
+        "defendants": null,
+        "startDate": 1629254400,
+        "caseStatus": "已结案",
+        "caseCause": "借款合同纠纷",
+        "endDate": 1652726400,
+        "parties": [
+          "示例印花材料有限公司",
+          "示例自然人甲"
+        ]
+      },
+      {
+        "id": "d2",
+        "caseNo": "（2021）示例执1179号",
+        "plaintiffs": null,
+        "defendants": null,
+        "startDate": 1621296000,
+        "caseStatus": "已结案",
+        "caseCause": "买卖合同纠纷",
+        "endDate": 1632969600,
+        "parties": [
+          "示例印花材料有限公司",
+          "示例贸易公司"
+        ]
+      }
+    ],
+    "queried_at": "2026-07-24T09:20:00",
+    "raw_status": 200,
+    "raw_message": "Success",
+    "data_source": "demo",
+    "response_sha256": "d7e8b6acdfd319ae67f096bfdc2288b5ec2a54655c09e9a6f236670029f66112",
+    "subject_key": "company:91440300MA5EXAMPL2:demo0000000001",
+    "_source": "synthetic_demo",
+    "_tokens_cost_estimate": 5,
+    "_purpose": "demo"
+  },
+  "rest:v3:dataset:demo_exec_list": {
+    "found": true,
+    "dataset_id": "jh_10034_execution_list",
+    "records": [
+      {
+        "companyId": "demo1",
+        "companyName": "示例印花材料有限公司",
+        "caseDate": 1652726400,
+        "caseNumber": "（2021）示例执13299号",
+        "amount": "860000元",
+        "court": "示例市第二人民法院",
+        "tag": 0
+      }
+    ],
+    "queried_at": "2026-07-24T09:20:00",
+    "raw_status": 200,
+    "raw_message": "Success",
+    "data_source": "demo",
+    "response_sha256": "415572675cf3cdc1ccb327b6b26ddc6449c3b61be1d52ed4f51af99edb086100",
+    "subject_key": "company:91440300MA5EXAMPL2:demo0000000001",
+    "_source": "synthetic_demo",
+    "_tokens_cost_estimate": 5,
+    "_purpose": "demo"
+  },
+  "rest:v3:dataset:demo_dishonest": {
+    "found": true,
+    "dataset_id": "jh_10035_dishonest_list",
+    "records": [
+      {
+        "caseNumber": "（2021）示例执13299号",
+        "companyId": "demo1",
+        "companyName": "示例印花材料有限公司",
+        "executionStatus": "全部未履行",
+        "executionDesc": "有履行能力而拒不履行生效法律文书确定义务",
+        "court": "示例市第二人民法院",
+        "docNumber": "（2020）示例民初1234号",
+        "publishDate": 1629254400,
+        "date": 1617235200,
+        "tag": 0
+      }
+    ],
+    "queried_at": "2026-07-24T09:20:00",
+    "raw_status": 200,
+    "raw_message": "Success",
+    "data_source": "demo",
+    "response_sha256": "40ffd6bd58342d5a9ffe49ae410ba6b6e2dac55dc821df6df981bad167542565",
+    "subject_key": "company:91440300MA5EXAMPL2:demo0000000001",
+    "_source": "synthetic_demo",
+    "_tokens_cost_estimate": 5,
+    "_purpose": "demo"
+  },
+  "rest:v3:dataset:demo_highspend": {
+    "found": true,
+    "dataset_id": "jh_10036_high_spending_list",
+    "records": [
+      {
+        "caseNumber": "（2021）示例执13299号",
+        "court": "示例市第二人民法院",
+        "name": "示例被执行人甲",
+        "executionApplicant": "示例贸易公司",
+        "companyId": "demo1",
+        "companyName": "示例印花材料有限公司",
+        "publishDate": 1632969600,
+        "date": 1617235200,
+        "tag": 0
+      }
+    ],
+    "queried_at": "2026-07-24T09:20:00",
+    "raw_status": 200,
+    "raw_message": "Success",
+    "data_source": "demo",
+    "response_sha256": "c7384ab930ba7d016f28eebe27b9a5cc15477595cd189366179a39b532be8970",
+    "subject_key": "company:91440300MA5EXAMPL2:demo0000000001",
+    "_source": "synthetic_demo",
+    "_tokens_cost_estimate": 5,
+    "_purpose": "demo"
+  },
+  "rest:v3:dataset:demo_mortgage": {
+    "found": true,
+    "dataset_id": "jh_10037_chattel_mortgage_list",
+    "records": [
+      {
+        "uid": "demo2",
+        "date": 1561651200,
+        "number": "44190000000001",
+        "mortgagees": [
+          {
+            "mortgageeCompanyId": null,
+            "name": "示例汽车金融股份有限公司"
+          }
+        ],
+        "type": "借贷合同",
+        "amount": "1200万人民币",
+        "period": "自2018年12月12日至2020年08月23日",
+        "tag": 0
+      }
+    ],
+    "queried_at": "2026-07-24T09:20:00",
+    "raw_status": 200,
+    "raw_message": "Success",
+    "data_source": "demo",
+    "response_sha256": "e883b95a27e9ebbbc66717242a37682aeacb3cf76a711f097cbb0d6eedc02f93",
+    "subject_key": "company:91440300MA5EXAMPL2:demo0000000001",
+    "_source": "synthetic_demo",
+    "_tokens_cost_estimate": 5,
+    "_purpose": "demo"
+  },
+  "rest:v3:dataset:demo_shareholder": {
+    "found": true,
+    "dataset_id": "jh_10004_shareholder_list",
+    "records": [
+      {
+        "name": "示例被执行人甲",
+        "type": "自然人股东",
+        "planPayedNumber": "42.50万",
+        "planPayedDate": 1490000000,
+        "planPayedMode": null,
+        "planPublicDate": 0,
+        "payedNumber": 42.5,
+        "payedDate": 1490000000,
+        "payedMode": null,
+        "publicDate": 0,
+        "shareholdingRatio": "85.00%"
+      },
+      {
+        "name": "示例股东乙",
+        "type": "自然人股东",
+        "planPayedNumber": "7.50万",
+        "planPayedDate": 1490000000,
+        "planPayedMode": null,
+        "planPublicDate": 0,
+        "payedNumber": 0.0,
+        "payedDate": 0,
+        "payedMode": null,
+        "publicDate": 0,
+        "shareholdingRatio": "15.00%"
+      }
+    ],
+    "queried_at": "2026-07-24T09:20:00",
+    "raw_status": 200,
+    "raw_message": "Success",
+    "data_source": "demo",
+    "response_sha256": "697d3b9c4dc8a58a0e408ce1f1559b55d0330e128e760a5791a10571bed08d3d",
+    "subject_key": "company:91440300MA5EXAMPL2:demo0000000001",
+    "_source": "synthetic_demo",
+    "_tokens_cost_estimate": 5,
+    "_purpose": "demo"
+  },
+  "rest:v3:dataset:demo_keyperson": {
+    "found": true,
+    "dataset_id": "jh_10006_key_person_list",
+    "records": [
+      {
+        "name": "示例被执行人甲",
+        "position": "执行董事",
+        "startDate": 1490000000,
+        "endDate": null,
+        "shareOfShares": null,
+        "finalBenefitShares": null
+      }
+    ],
+    "queried_at": "2026-07-24T09:20:00",
+    "raw_status": 200,
+    "raw_message": "Success",
+    "data_source": "demo",
+    "response_sha256": "b6b4ba280e2ab589193c5f8edab374d30131447a2b326c97562efbe96600c667",
+    "subject_key": "company:91440300MA5EXAMPL2:demo0000000001",
+    "_source": "synthetic_demo",
+    "_tokens_cost_estimate": 5,
+    "_purpose": "demo"
+  }
+}

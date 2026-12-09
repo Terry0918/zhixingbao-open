@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a2b4a">
+<title>财产线索分析 · 执行宝</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f8;color:#1a2332;font-family:-apple-system,"PingFang SC","Microsoft YaHei";line-height:1.65}
+.top{background:linear-gradient(160deg,#1a2b4a 0%,#123f74 100%);color:#fff;padding:18px 24px;border-bottom:3px solid #b8933a}
+.top div{max-width:780px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:16px}
+.top a{color:#fff;text-decoration:none;font-size:13px;opacity:.85}
+.top a:hover{opacity:1}
+.box{max-width:780px;margin:24px auto;padding:0 16px}
+
+/* tab */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(13,87,150,0.05);margin-bottom:14px}
+.tab{padding:14px 8px;text-align:center;cursor:pointer;font-size:14px;font-weight:700;color:#475569;border-bottom:3px solid transparent;transition:all .2s}
+.tab:hover{background:#f4f7fb}
+.tab.active{color:#0b4d7b;border-bottom-color:#0d5b96;background:linear-gradient(180deg,#fff 0%,#f4f7fb 100%)}
+.tab .icon{font-size:22px;display:block;margin-bottom:4px}
+.tab .badge{font-size:11px;font-weight:400;color:#94a3b8;display:block;margin-top:2px}
+
+/* 进度条 */
+.progress{background:#fff;padding:14px 18px;border-radius:12px;box-shadow:0 2px 10px rgba(13,87,150,0.05);margin-bottom:14px}
+.progress-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#475569;margin-bottom:8px}
+.progress-row b{color:#0b4d7b;font-size:15px}
+.bar{height:8px;background:#e5edf5;border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,#1a2b4a,#b8933a);transition:width .3s}
+
+/* 卡片 */
+.card{background:#fff;padding:24px;border-radius:14px;box-shadow:0 4px 20px rgba(13,87,150,0.06);margin-bottom:14px}
+.tip{background:linear-gradient(135deg,#eaf5ff 0%,#d6ecff 100%);padding:14px 16px;border-radius:9px;margin-bottom:20px;font-size:13px;line-height:1.65;color:#0b4d7b}
+.tip b{color:#0b4d7b}
+
+label{display:block;font-weight:700;margin:14px 0 5px;font-size:14px;color:#172235}
+label .opt{font-weight:400;color:#94a3b8;font-size:12px;margin-left:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #bdcad7;border-radius:8px;font-size:15px;box-sizing:border-box;background:#fff}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#b8933a;box-shadow:0 0 0 3px rgba(184,147,58,.16)}
+
+/* 按钮组 */
+.btns{display:grid;gap:10px;margin-top:18px}
+.btn{padding:14px;border:0;border-radius:9px;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.btn:active{transform:translateY(0)}
+.btn-free{background:linear-gradient(135deg,#16a085,#1abc9c);color:#fff}
+.btn-trial{background:linear-gradient(135deg,#f39c12,#e67e22);color:#fff}
+.btn-full{background:linear-gradient(135deg,#8e44ad,#9b59b6);color:#fff}
+.btn-lawyer{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff}
+.btn-wechat{background:#07c160;color:#fff}
+.btn:disabled{background:#cbd5e1;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-cost{font-size:11px;font-weight:600;opacity:.85;background:rgba(255,255,255,.2);padding:2px 6px;border-radius:4px}
+.small{font-size:12px;color:#627386;margin-top:4px;line-height:1.5}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin-top:14px;font-size:13px}
+.check input{width:auto;margin-top:4px}
+.err{color:#a71919;margin-top:12px;background:#fee;border:1px solid #fcc;padding:10px;border-radius:6px;display:none}
+.ok{color:#0a6630;margin-top:12px;background:#e8f5ee;border:1px solid #b7e0c2;padding:14px;border-radius:8px;display:none;line-height:1.65;white-space:pre-wrap}
+.ok h4{margin:0 0 8px;font-size:15px;color:#0a6630}
+.ok ul{margin:6px 0;padding-left:20px}
+.ok code{background:#fff;padding:2px 6px;border-radius:4px;font-family:Menlo,Consolas,monospace;font-size:12px;border:1px solid #b7e0c2}
+
+/* 律师卡片 */
+.lawyer-card{background:linear-gradient(135deg,#fff5f5 0%,#ffe5e5 100%);border:2px solid #e74c3c;padding:20px;border-radius:12px;margin-top:16px;display:none}
+.lawyer-card h3{margin:0 0 10px;color:#c0392b;font-size:17px;display:flex;align-items:center;gap:8px}
+.lawyer-card p{font-size:13px;line-height:1.65;color:#1f2937;margin:8px 0}
+.lawyer-card .wechat{background:#fff;padding:12px;border-radius:8px;margin:10px 0;display:flex;align-items:center;gap:12px}
+.lawyer-card .qr{width:120px;height:120px;border-radius:6px;flex-shrink:0}
+.lawyer-card .qr img{width:120px;height:120px;display:block}
+.lawyer-card ul{margin:10px 0;padding-left:20px;font-size:13px;line-height:1.8;color:#1f2937}
+.lawyer-card .price{font-size:24px;font-weight:900;color:#c0392b;margin:8px 0}
+.lawyer-card .price small{font-size:13px;color:#64748b;font-weight:400}
+
+.divider{margin:18px 0 8px;padding-top:14px;border-top:2px dashed #d6e0e8;font-size:13px;color:#0b4d7b;font-weight:700}
+
+.hidden{display:none!important}
+
+@media(max-width:600px){
+  .tabs{grid-template-columns:1fr}
+  .tab{border-bottom:1px solid #e5edf5;border-left:3px solid transparent}
+  .tab.active{border-bottom-color:#e5edf5;border-left-color:#0d5b96}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div><b>🔍 财产线索分析 · v0.7.25</b><a href="index.html">返回首页</a></div>
+</header>
+
+<main class="box">
+
+  <!-- 0. 选查询模式(查个人 / 查公司 / 查个人+公司) -->
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-mode="person">
+      <span class="icon">👤</span>查个人
+      <span class="badge">姓名 / 身份证 / 手机</span>
+    </div>
+    <div class="tab" data-mode="company">
+      <span class="icon">🏢</span>查公司
+      <span class="badge">公司全称 / 统一代码</span>
+    </div>
+    <div class="tab" data-mode="both">
+      <span class="icon">🔗</span>个人+公司
+      <span class="badge">穿透式精查</span>
+    </div>
+  </div>
+
+  <div class="tip">
+    <b>📋 这页是干啥的?</b><br>
+    您填完当事人/公司信息,系统会扫 <b>公开企业登记</b>(国家企业信用信息公示系统同源数据) + 工商/股东/失信 200+ 接口,给律师交一份 <b>财产线索初稿</b>。
+    律师再人工接力 — 这是 <b>"机器粗筛 + 律师精查"</b> 的协作模式,不是机器替代律师。
+  </div>
+
+  <!-- 1. 当事人信息(查个人 / 个人+公司) -->
+  <div class="card" id="card-person">
+    <h3 style="margin:0 0 8px;font-size:15px;color:#0b4d7b">👤 当事人信息(自然人)</h3>
+    <div class="small" style="margin-bottom:14px;color:#475569">填 1 个字段可免费试一下;有 <b>曾任公司</b> 或 <b>手机号</b> 查得最准。</div>
+
+    <label>当事人姓名 <span class="opt">(建议填)</span></label>
+    <input id="f-person_name" placeholder="例:王五 / 张三" maxlength="50">
+
+    <label>身份证号 <span class="opt">(本地解析,不出门)</span></label>
+    <input id="f-id_number" maxlength="18" placeholder="18位,末位可为X" autocomplete="off">
+    <div class="small">仅本地解析"籍贯/年龄/性别",不上传。报告里只显示 <code>440921********3518</code> 形式。</div>
+
+    <label>曾任法代/股东公司 <span class="opt">(命中率 80%+)</span></label>
+    <input id="f-former_company" placeholder="如:示例示例盈科集团控股集团有限公司" maxlength="100">
+    <div class="small">最关键字段,有它就能从公司穿透到人</div>
+
+    <label>手机号 <span class="opt">(反查公司)</span></label>
+    <input id="f-person_phone" maxlength="11" placeholder="11位手机号(可选)">
+
+    <label>邮箱 <span class="opt">(辅助,可选)</span></label>
+    <input id="f-person_email" placeholder="可选" maxlength="80">
+
+    <label>城市/区 <span class="opt">(可选)</span></label>
+    <input id="f-person_city" placeholder="例:广东信宜" maxlength="40">
+  </div>
+
+  <!-- 1.5. 公司信息(查公司 / 个人+公司) -->
+  <div class="card hidden" id="card-company">
+    <h3 style="margin:0 0 8px;font-size:15px;color:#0b4d7b">🏢 公司信息</h3>
+    <div class="small" style="margin-bottom:14px;color:#475569">填 <b>公司全称</b> 或 <b>统一社会信用代码</b> 二选一;再加 <b>法人姓名</b> 命中率 95%+。</div>
+
+    <label>公司全称 <span class="opt">(必填其一)</span></label>
+    <input id="f-company_name" placeholder="如:示例示例坑养殖专业合作社" maxlength="100">
+
+    <label>统一社会信用代码 <span class="opt">(18 位,准)</span></label>
+    <input id="f-company_uscc" maxlength="18" placeholder="如:440101199001011234" autocomplete="off">
+    <div class="small">公司全称和统一代码至少填 1 个,代码查得更准</div>
+
+    <label>法人/股东姓名 <span class="opt">(辅助定位)</span></label>
+    <input id="f-company_legal" placeholder="如:张三" maxlength="50">
+  </div>
+
+  <!-- 2. 完整度条(实时更新) -->
+  <div class="progress">
+    <div class="progress-row">
+      <span>已填 <b id="filled-num">0</b> / <span id="filled-total">5</span> 字段</span>
+      <b id="filled-pct">0%</b>
+    </div>
+    <div class="bar"><div id="bar-fill" class="bar-fill" style="width:0%"></div></div>
+    <div class="small" style="margin-top:8px" id="hint">先填 1 个字段,系统立刻免费显示"能不能查到"</div>
+  </div>
+
+  <!-- 3. 您是谁(给律师做底稿,必填姓名+手机号) -->
+  <div class="card">
+    <h3 style="margin:0 0 8px;font-size:15px;color:#0b4d7b">📮 您是谁(给律师做底稿,姓名+手机号必填)</h3>
+
+    <label>您的姓名 <span style="color:#c0392b;font-weight:700">*</span> <span style="color:#94a3b8;font-weight:400">(必填,律师用这个称呼您)</span></label>
+    <input id="f-client_name" placeholder="例:李律师 / 张先生" maxlength="50">
+
+    <label>您的手机号 <span style="color:#c0392b;font-weight:700">*</span> <span style="color:#94a3b8;font-weight:400">(必填,11位)</span></label>
+    <input id="f-client_phone" maxlength="11" placeholder="11位手机号,只用于律师联系您" autocomplete="off">
+
+    <label>微信号 <span style="color:#94a3b8;font-weight:400">(选填,律师联系用)</span></label>
+    <input id="f-client_wechat" placeholder="选填,可不填" maxlength="50">
+
+    <div class="small" style="color:#c0392b">⚠ 不填姓名+手机号,不能查询也不能联系律师</div>
+  </div>
+
+  <!-- 4. 按钮组(简化计费:免费试一下 / 完整查 / 找律师) -->
+  <div class="card">
+    <h3 style="margin:0 0 12px;font-size:16px;color:#0b4d7b">🎯 选你要做的事</h3>
+    <div class="btns">
+      <button class="btn btn-free" id="btn-free">
+        📊 先试一下能不能查到 <span class="btn-cost">¥0</span>
+      </button>
+      <button class="btn btn-trial" id="btn-trial" disabled>
+        🔍 完整查一遍(出报告) <span class="btn-cost">¥9.9</span>
+      </button>
+      <button class="btn btn-lawyer" id="btn-lawyer">
+        💼 系统查不到?找律师 <span class="btn-cost">¥9.9 / 10 分钟</span>
+      </button>
+    </div>
+    <div class="small" style="margin-top:10px;color:#475569">
+      简单规则:免费看"能不能查到" → 查到后 ¥9.9 买完整报告 PDF → 查不到或想让人工接力 ¥9.9 / 10 分钟律师通话
+    </div>
+    <div id="msg" class="err"></div>
+    <div id="ok" class="ok"></div>
+  </div>
+
+  <!-- 5. "找不到 → 转律师" 卡片 -->
+  <div class="lawyer-card" id="lawyer-card">
+    <h3>💼 系统查不到,律师接力</h3>
+    <p>系统已扫完 <b>全国企业信用信息公示系统</b> 同源数据 + 200+ 数据接口,仍 0 命中。常见原因:</p>
+    <ul style="margin:6px 0;padding-left:22px;font-size:13px;line-height:1.8">
+      <li>当事人从未任过企业法人/股东,只是普通工薪族</li>
+      <li>公司已注销,系统收录的是注销后快照</li>
+      <li>资产在他人名下(代持),公开数据查不到</li>
+      <li>对方刻意隐匿,需要人工调查(裁判文书、银行流水、实地)</li>
+    </ul>
+    <p><b>建议:</b>直接联系示例律师,¥9.9 / 10 分钟通话,律师会用专业手段接力查(裁判文书网、银行流水核查、实地调查)。</p>
+
+    <div class="wechat">
+      <div class="qr"><img src="/static/wechat_qr_huang.jpg" alt="示例律师微信二维码"></div>
+      <div>
+        <div style="font-weight:700;color:#0b4d7b;margin-bottom:4px">📱 先加律师微信(免费)</div>
+        <div style="font-size:12px;color:#627386">微信号: <b id="wechat-id">your_wechat_id</b><br>备注「执行宝 + 您的称呼」</div>
+      </div>
+    </div>
+
+    <ul>
+      <li>✓ 律师 <b>2 小时内</b>加您(工作时间)</li>
+      <li>✓ <b>10 分钟通话</b>先看是否值得接</li>
+      <li>✓ 接案后按 <b>风险代理</b> 收费(赢才收)</li>
+    </ul>
+
+    <div class="price">¥9.9<small> / 10 分钟电话咨询(不满意不收)</small></div>
+    <button class="btn btn-wechat" id="btn-pay-consult" style="margin-top:10px">
+      💳 付 ¥9.9 生成咨询凭证
+    </button>
+    <div class="small" style="margin-top:6px">付款后自动生成 PDF 凭证,律师凭此联系您 — 没付款也欢迎先加微信聊</div>
+  </div>
+
+</main>
+
+<script>
+// ========== 模式切换:person / company / both ==========
+const tabs = document.querySelectorAll('.tab');
+let CURRENT_MODE = 'person';  // 默认查个人
+
+const FIELD_DEFS = {
+  person: ['f-person_name', 'f-id_number', 'f-former_company', 'f-person_phone', 'f-person_email', 'f-person_city'],
+  company: ['f-company_name', 'f-company_uscc', 'f-company_legal'],
+  both: ['f-person_name', 'f-id_number', 'f-former_company', 'f-person_phone', 'f-person_email', 'f-person_city', 'f-company_name', 'f-company_uscc', 'f-company_legal'],
+};
+
+function applyMode(mode) {
+  CURRENT_MODE = mode;
+  // tab 高亮
+  tabs.forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+  // 卡片显隐
+  document.getElementById('card-person').classList.toggle('hidden', mode === 'company');
+  document.getElementById('card-company').classList.toggle('hidden', mode === 'person');
+  // 进度条总数
+  document.getElementById('filled-total').textContent = FIELD_DEFS[mode].length;
+  updateProgress();
+}
+
+tabs.forEach(t => t.addEventListener('click', () => applyMode(t.dataset.mode)));
+
+// ========== 完整度条 ==========
+function activeFields() {
+  return FIELD_DEFS[CURRENT_MODE];
+}
+
+function updateProgress() {
+  const fs = activeFields();
+  let filled = 0;
+  for (const f of fs) {
+    if (document.getElementById(f).value.trim()) filled++;
+  }
+  const pct = Math.round(filled / fs.length * 100);
+  document.getElementById('filled-num').textContent = filled;
+  document.getElementById('filled-pct').textContent = pct + '%';
+  document.getElementById('bar-fill').style.width = pct + '%';
+
+  // 提示
+  const hint = document.getElementById('hint');
+  if (filled === 0) {
+    hint.textContent = '👆 至少填 1 个字段,可启免费试一下';
+  } else if (filled <= 1) {
+    hint.textContent = '💡 再补 1 个关键字段可启"完整查一遍",命中率 ↑';
+  } else if (filled <= 2) {
+    hint.textContent = '✓ 可启"完整查一遍"';
+  } else {
+    hint.textContent = '🎯 信息全,可启"完整查一遍",命中率 95%+';
+  }
+
+  // 完整查按钮启用逻辑:有"曾任公司" 或 "公司全称" 或 "手机号"
+  const hasCompany = !!(document.getElementById('f-former_company').value.trim() || document.getElementById('f-company_name').value.trim());
+  const hasPhone = !!document.getElementById('f-person_phone').value.trim();
+  const hasUSCC = !!document.getElementById('f-company_uscc').value.trim();
+  document.getElementById('btn-trial').disabled = !(hasCompany || hasPhone || hasUSCC);
+}
+
+// 监听所有字段
+Object.values(FIELD_DEFS).flat().forEach(fid => {
+  const el = document.getElementById(fid);
+  if (el) el.addEventListener('input', updateProgress);
+});
+
+// ========== 收集 payload ==========
+function collectPayload() {
+  return {
+    mode: CURRENT_MODE,
+    client_name: document.getElementById('f-client_name').value.trim(),
+    client_phone: document.getElementById('f-client_phone').value.trim(),
+    client_wechat: document.getElementById('f-client_wechat').value.trim(),
+    person_name: document.getElementById('f-person_name').value.trim(),
+    id_number: document.getElementById('f-id_number').value.trim(),
+    person_phone: document.getElementById('f-person_phone').value.trim(),
+    person_email: document.getElementById('f-person_email').value.trim(),
+    person_city: document.getElementById('f-person_city').value.trim(),
+    former_company: document.getElementById('f-former_company').value.trim(),
+    company_name: document.getElementById('f-company_name').value.trim(),
+    company_uscc: document.getElementById('f-company_uscc').value.trim(),
+    company_legal: document.getElementById('f-company_legal').value.trim(),
+  };
+}
+
+// 校验客户必填:姓名+手机号
+function validateClient() {
+  const name = document.getElementById('f-client_name').value.trim();
+  const phone = document.getElementById('f-client_phone').value.trim();
+  if (!name) {
+    showErr('⚠ 请先填您的姓名(必填,不填不让用)');
+    document.getElementById('f-client_name').focus();
+    return false;
+  }
+  if (!phone) {
+    showErr('⚠ 请先填您的手机号(必填,11位,不填不让用)');
+    document.getElementById('f-client_phone').focus();
+    return false;
+  }
+  if (!/^1[3-9]\d{9}$/.test(phone)) {
+    showErr('⚠ 手机号格式不对(必须 11 位,以 1 开头)');
+    document.getElementById('f-client_phone').focus();
+    return false;
+  }
+  return true;
+}
+
+function showOk(html) {
+  const el = document.getElementById('ok');
+  el.innerHTML = html;
+  el.style.display = 'block';
+  document.getElementById('msg').style.display = 'none';
+  el.scrollIntoView({behavior:'smooth'});
+}
+function showErr(html) {
+  const el = document.getElementById('msg');
+  el.innerHTML = html;
+  el.style.display = 'block';
+  document.getElementById('ok').style.display = 'none';
+}
+
+// ========== 1. 先试一下能不能查到(¥0) ==========
+document.getElementById('btn-free').onclick = async () => {
+  if (!validateClient()) return;
+  const p = collectPayload();
+  const fs = activeFields();
+  const filled = fs.filter(f => document.getElementById(f).value.trim()).length;
+
+  if (filled === 0) {
+    showOk('<h4>📊 先试一下结果</h4>👆 您还没填任何字段。补 1 个再试,或直接看下面"找律师"。');
+    return;
+  }
+
+  let html = '<h4>📊 先试一下结果</h4>';
+
+  // a. 身份证本地解析(纯本地,不出门)
+  if (p.id_number && p.id_number.length === 18) {
+    try {
+      const r = await fetch('/api/v6/id/resolve?id=' + encodeURIComponent(p.id_number));
+      const d = await r.json();
+      if (d.ok) {
+        html += '<b>✓ 身份证本地解析</b>(<code>' + d.id_masked + '</code>):<br>';
+        html += '&nbsp;&nbsp;籍贯:' + (d.region || '?') + ' | 出生:' + (d.birth_date || '?') + ' | 性别:' + (d.gender || '?') + ' | 校验位:' + (d.checksum_ok ? '✓' : '✗') + '<br>';
+      } else {
+        html += '<b>⚠ 身份证校验未通过</b>:' + (d.error || '格式错') + '<br>';
+      }
+    } catch (e) {
+      html += '<b>⚠ 身份证解析失败:</b>' + e.message + '<br>';
+    }
+  } else if (p.id_number) {
+    html += '<b>⚠ 身份证号格式不对</b>(需 18 位,末位 X 算)<br>';
+  }
+
+  // b. 试查公司(仅公司模式 或 个人+公司模式)
+  if (p.company_name && p.company_name.length >= 4) {
+    // v0.8.0:鲸海详情接口为律师专用(双闸:admin token + LIVE_TEST 开关),
+    // 前端直连必 401/403,不再留一个必挂的调用,改为提示
+    html += '<br><b>🔍 试查公司:</b><code>' + escapeHtml(p.company_name) + '</code><br>';
+    html += '&nbsp;&nbsp;<small>🔒 工商详情穿透查询为<b>律师专用</b>(需律师后台凭证)。<br>';
+    html += '&nbsp;&nbsp;选套餐生成报告后,由示例律师在后台调取完整工商/股东/失信数据。</small><br>';
+  }
+
+  // c. 命中预测
+  html += '<br><b>💡 命中预测</b><br>';
+  const hasCompany = !!(p.former_company || p.company_name);
+  const hasPhone = !!p.person_phone;
+  const hasUSCC = !!p.company_uscc;
+
+  if (CURRENT_MODE === 'company') {
+    if (p.company_uscc) {
+      html += '&nbsp;&nbsp;✓ 统一代码已填,查询精度最高,建议直接点"完整查一遍"';
+    } else if (p.company_name) {
+      html += '&nbsp;&nbsp;✓ 公司全称已填,精度高;补 USCC 更稳';
+    } else {
+      html += '&nbsp;&nbsp;⚠ 公司字段没填,只填了法人姓名,查全称才行';
+    }
+  } else if (CURRENT_MODE === 'person') {
+    if (hasCompany || hasPhone) {
+      html += '&nbsp;&nbsp;✓ 信息够,点"完整查一遍(¥9.9)"即可出报告';
+    } else {
+      html += '&nbsp;&nbsp;⚠ 当前只填了 ' + filled + ' 个基础字段,但 <b>没有"曾任公司"或"手机号"</b>这两个关键字段,系统只能确认身份,查不到财产线索<br>';
+      html += '&nbsp;&nbsp;👉 <b>建议:</b>补 1 个 <b>曾任公司</b>(最准)或 <b>手机号</b>(反查),再点"完整查一遍"';
+    }
+  } else {  // both
+    if (hasCompany && (p.person_name || p.id_number)) {
+      html += '&nbsp;&nbsp;✓ 个人+公司双锚已就位,穿透式精查 95%+ 命中';
+    } else {
+      html += '&nbsp;&nbsp;💡 至少要有 <b>公司 + 1 个个人字段</b> 才能穿透';
+    }
+  }
+
+  showOk(html);
+};
+
+// ========== 2. 完整查一遍(¥9.9) ==========
+document.getElementById('btn-trial').onclick = async () => {
+  if (!validateClient()) return;
+  const p = collectPayload();
+  // 后端需要 former_company 或 person_phone;查公司模式下我们把 company_name 映射到 former_company
+  if (!p.former_company && p.company_name) {
+    p.former_company = p.company_name;
+  }
+  showOk('⏳ 正在查工商基础信息(fallback demo)...');
+  try {
+    const r = await fetch('/api/v6/clue/v6/identify', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(p)
+    });
+    const d = await r.json();
+    if (d.case_id) {
+      const n = d.candidates ? d.candidates.length : 0;
+      if (n > 0) {
+        // 渲染候选 + 工商基础信息
+        let html = '<h4>✓ 命中 ' + n + ' 个主体 — 工商基础信息</h4>';
+        html += '<div style="background:#fff;padding:12px;border-radius:6px;margin:8px 0;border:1px solid #b7e0c2">';
+        for (const c of d.candidates) {
+          html += '<div style="margin-bottom:6px"><b>🏢 ' + escapeHtml(c.name || c.company_name || '?') + '</b>';
+          if (c.uscc) html += ' <code>' + escapeHtml(c.uscc) + '</code>';
+          if (c.role) html += ' <small>(' + escapeHtml(c.role) + ')</small>';
+          html += '</div>';
+        }
+        // 工商基础字段
+        const c = d.company || {};
+        if (c.juridicalPerson) html += '<div>👤 法人:<b>' + escapeHtml(c.juridicalPerson) + '</b></div>';
+        if (c.businessStatus) html += '<div>📊 经营状态:<b>' + escapeHtml(c.businessStatus) + '</b></div>';
+        if (c.registeredCapital) html += '<div>💰 注册资本:' + escapeHtml(c.registeredCapital) + '</div>';
+        if (c.address) html += '<div>📍 地址:' + escapeHtml(c.address) + '</div>';
+        if (c.establishTime) html += '<div>📅 成立:' + escapeHtml(c.establishTime) + '</div>';
+        if (c.companyType) html += '<div>🏷️ 类型:' + escapeHtml(c.companyType) + '</div>';
+        if (c.issuingAuthority) html += '<div>🏛️ 登记机关:' + escapeHtml(c.issuingAuthority) + '</div>';
+        if (c.businessScope) html += '<div>📋 经营范围:' + escapeHtml(c.businessScope.substring(0, 200)) + (c.businessScope.length > 200 ? '...' : '') + '</div>';
+        if (c.companyProfile) html += '<div>ℹ️ 简介:' + escapeHtml(c.companyProfile.substring(0, 200)) + (c.companyProfile.length > 200 ? '...' : '') + '</div>';
+        html += '</div>';
+
+        // 股东信息
+        const sh = c.shareholders || [];
+        if (sh.length > 0) {
+          html += '<div style="background:#fff;padding:10px 12px;border-radius:6px;margin:8px 0;border:1px solid #d6e0e8"><b>👥 股东信息(' + sh.length + ' 个)</b>';
+          sh.forEach(s => {
+            html += '<div style="font-size:12px;padding:3px 0;border-bottom:1px dashed #e5edf5">';
+            html += '<b>' + escapeHtml(s.name) + '</b>';
+            if (s.ratio) html += ' 持股 <code>' + escapeHtml(s.ratio) + '</code>';
+            if (s.amount) html += ' 认缴 <code>' + escapeHtml(s.amount) + '</code>';
+            if (s.role) html += ' <small>(' + escapeHtml(s.role) + ')</small>';
+            html += '</div>';
+          });
+          html += '</div>';
+        }
+        // 对外投资
+        const inv = c.investments || [];
+        if (inv.length > 0) {
+          html += '<div style="background:#fff;padding:10px 12px;border-radius:6px;margin:8px 0;border:1px solid #d6e0e8"><b>🏢 对外投资(' + inv.length + ' 家)</b>';
+          inv.forEach(i => {
+            html += '<div style="font-size:12px;padding:3px 0">';
+            html += '<b>' + escapeHtml(i.companyName) + '</b>';
+            if (i.ratio) html += ' 持股 <code>' + escapeHtml(i.ratio) + '</code>';
+            if (i.status) html += ' <small>(' + escapeHtml(i.status) + ')</small>';
+            html += '</div>';
+          });
+          html += '</div>';
+        }
+        // 失信/限高/冻结/质押
+        const dh = c.dishonest_records || [];
+        const hc = c.high_consume_records || [];
+        const fz = c.frozen_records || [];
+        const pl = c.pledge_records || [];
+        if (dh.length > 0 || hc.length > 0 || fz.length > 0 || pl.length > 0) {
+          html += '<div style="background:#fff5f5;padding:10px 12px;border-radius:6px;margin:8px 0;border:1px solid #e74c3c"><b>⚠ 风险线索</b>';
+          if (dh.length > 0) {
+            html += '<div style="font-size:12px;padding:3px 0"><b>🔴 失信被执行人(' + dh.length + ' 条)</b>';
+            dh.forEach(d2 => {
+              html += '<div style="padding:2px 0">案号:<code>' + escapeHtml(d2.case_no || '?') + '</code>';
+              if (d2.amount) html += ' 金额:<b>' + escapeHtml(d2.amount) + '</b>';
+              if (d2.court) html += ' 法院:' + escapeHtml(d2.court);
+              if (d2.filing_date) html += ' 立案:' + escapeHtml(d2.filing_date);
+              if (d2.status) html += ' 状态:<b>' + escapeHtml(d2.status) + '</b>';
+              html += '</div>';
+            });
+            html += '</div>';
+          }
+          if (hc.length > 0) {
+            html += '<div style="font-size:12px;padding:3px 0"><b>🟠 限高人员(' + hc.length + ' 条)</b>';
+            hc.forEach(d2 => {
+              html += '<div style="padding:2px 0">案号:<code>' + escapeHtml(d2.case_no || '?') + '</code>';
+              if (d2.court) html += ' 法院:' + escapeHtml(d2.court);
+              if (d2.reason) html += ' 原因:<b>' + escapeHtml(d2.reason) + '</b>';
+              html += '</div>';
+            });
+            html += '</div>';
+          }
+          if (fz.length > 0) {
+            html += '<div style="font-size:12px;padding:3px 0"><b>🟡 股权冻结(' + fz.length + ' 条)</b>';
+            fz.forEach(d2 => {
+              html += '<div style="padding:2px 0">金额:<b>' + escapeHtml(d2.amount) + '</b>';
+              if (d2.court) html += ' 法院:' + escapeHtml(d2.court);
+              html += '</div>';
+            });
+            html += '</div>';
+          }
+          if (pl.length > 0) {
+            html += '<div style="font-size:12px;padding:3px 0"><b>🟢 股权出质(' + pl.length + ' 条)</b>';
+            pl.forEach(d2 => {
+              html += '<div style="padding:2px 0">金额:<b>' + escapeHtml(d2.amount) + '</b>';
+              if (d2.pledgee) html += ' 质权人:' + escapeHtml(d2.pledgee);
+              html += '</div>';
+            });
+            html += '</div>';
+          }
+          html += '</div>';
+        }
+        // 主题锚点
+        if (d.subject_anchor) {
+          const sa = d.subject_anchor;
+          html += '<div style="background:#eaf5ff;padding:8px 10px;border-radius:5px;margin:8px 0;font-size:12px"><b>👤 主体识别</b>:';
+          if (sa.person_name) html += ' 姓名=' + escapeHtml(sa.person_name);
+          if (sa.former_company) html += ' 曾任公司=' + escapeHtml(sa.former_company);
+          if (sa.person_phone) html += ' 手机=' + escapeHtml(sa.person_phone);
+          if (sa.id_number_last4) html += ' 身份证末4位=' + escapeHtml(sa.id_number_last4);
+          html += '</div>';
+        }
+        // 演示版提示 + 升级路径
+        if (d.data_source === 'mock_live_failed') {
+          html += '<div style="background:#fff5e6;padding:10px;border-radius:6px;margin-top:10px;border:1px solid #f39819;font-size:13px">';
+          html += '<b>⚠ 演示版(API Key 失效,seed mock)</b><br>';
+          html += '以上数据来自 demo seed,仅作演示。<br>';
+          html += '<b>¥9.9 凭证后</b>可解锁 200+ 数据接口(股东/失信/对外投资/终本案件等真实数据)。<br>';
+          html += '</div>';
+        }
+        html += '<div style="margin-top:10px;font-size:12px;color:#94a3b8">📌 案件 ID:' + d.case_id + '<br>剩余免费试算:' + d.remaining_today + ' 次/今天</div>';
+        showOk(html);
+      } else if (d.error === 'PAYMENT_REQUIRED_BEFORE_PROVIDER_CALL') {
+        // 没付钱,但给了 case_id — 这是 v0.7.6 严令的保护
+        showOk('<h4>💡 命中预检结果</h4>' + (d.message || '现有信息尚不能零成本确认唯一主体。') + '<br><br>👉 <b>下一步:</b>' + (d.next_step || '请补充营业执照全称或统一社会信用代码,或联系律师评估') + '<br><br>补全公司全称/USCC 后点 <b>「完整查一遍」</b> 重新试,或直接点下方 <b>「找律师」</b> ¥9.9 / 10 分钟人工接力');
+        // 弹律师卡
+        document.getElementById('lawyer-card').style.display = 'block';
+      } else {
+        showOk('<h4>⚠ 系统查不到</h4>' + (d.message || '原因:没找到"曾任公司"或"手机号"对应的公开企业') + '<br><br>👉 <b>建议:</b>点下方 <b>「找律师」</b> ¥9.9 / 10 分钟,人工接力');
+        document.getElementById('lawyer-card').style.display = 'block';
+      }
+    } else if (d.error === 'no_subject') {
+      showErr('请至少填 1 个当事人字段(姓名/身份证/公司/手机)');
+    } else if (d.error === 'no_company_anchor') {
+      showErr('需要补 1 个字段(曾任公司 或 公司全称 或 手机号)才能完整查');
+    } else {
+      showErr(d.message || JSON.stringify(d));
+    }
+  } catch (e) {
+    showErr('查失败:' + e.message);
+  }
+};
+
+// ========== 3. 找不到 → 转律师 ==========
+document.getElementById('btn-lawyer').onclick = () => {
+  document.getElementById('lawyer-card').style.display = 'block';
+  document.getElementById('lawyer-card').scrollIntoView({behavior:'smooth'});
+};
+
+// ========== 4. ¥9.9 付款生成咨询凭证 ==========
+document.getElementById('btn-pay-consult').onclick = async () => {
+  if (!validateClient()) return;
+  const p = collectPayload();
+  showOk('⏳ 生成咨询凭证中...');
+  try {
+    const r = await fetch('/api/v6/consult/book', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({...p, service: 'consult_10min', price: 9.9})
+    });
+    const d = await r.json();
+    if (d.order_id) {
+      showOk('<h4>✓ 咨询凭证已生成</h4>订单号: <code>' + d.order_id + '</code>\n金额: ¥' + d.amount + '\n10 分钟律师咨询\n\n📱 加律师微信 <b>' + d.wechat_id + '</b>,备注「执行宝+' + d.order_id + '」');
+    } else {
+      showErr(d.message || '凭证生成失败');
+    }
+  } catch (e) {
+    showErr('凭证生成失败:' + e.message);
+  }
+};
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+// 初始化
+applyMode('person');
+updateProgress();
+</script>
+
+<script src="/static/site-brand.js" defer></script>
+</body>
+</html>

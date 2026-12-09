@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a2b4a">
+<title>律师 1v1 专享 · 执行宝</title>
+<link rel="stylesheet" href="/static/assets/zhxb-theme.css">
+<style>
+.wrap{padding:22px 16px 0;max-width:680px;margin:0 auto}
+.card{background:#fff;border-radius:var(--radius);padding:24px 20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card.lead{border-left:5px solid var(--gold);background:linear-gradient(135deg,#fdf9ec 0%,#fff 60%)}
+.card.qr{text-align:center;background:linear-gradient(160deg,#eef4fb 0%,#fff 100%);border:1px solid #cdddf0}
+h2{margin:0 0 12px;font-size:16px;color:var(--navy-3);font-weight:700}
+.lead-msg{font-size:15px;color:var(--ink);margin-bottom:14px;line-height:1.8}
+.lead-msg b{color:var(--gold-dark)}
+.tip{background:#eef2f8;padding:14px 16px;border-radius:10px;font-size:13px;color:#42536a;line-height:1.7;margin-top:14px}
+.tip b{color:var(--navy-3)}
+.tip ul{margin:6px 0 0;padding-left:20px}
+.qr-img{width:230px;height:230px;background:#fff;padding:10px;border:1px solid #d6e2ed;border-radius:10px;margin:0 auto 14px}
+.qr-img img{width:100%;height:100%;display:block}
+.wechat-id{display:inline-block;background:#07c160;color:#fff;padding:7px 18px;border-radius:22px;font-weight:700;font-size:15px;letter-spacing:.5px;margin-bottom:8px}
+.firm{color:#42536a;font-size:13px;margin-bottom:16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);color:#fff}
+.btn-gold{background:linear-gradient(135deg,var(--gold) 0%,var(--gold-dark) 100%);color:#fff}
+.btn-primary:active{transform:translateY(1px)}
+.btn-ghost{background:#eef2f8;color:var(--muted)}
+.legal{font-size:11px;color:#94a3b8;margin-top:18px;line-height:1.6;text-align:center}
+.case-echo{background:#eef4fb;border:1px solid #cdddf0;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--navy-3)}
+.case-echo b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="zx-top">
+  <a href="/plans.html" class="zx-back" onclick="if(window.history.length>1){window.history.back();return false}">← 返回套餐</a>
+  <h1>💼 律师 1v1 专享 · 示例律师承接</h1>
+  <p class="sub">¥399 / 案件 · 30 分钟线上解读 + 接案评估</p>
+</div>
+
+<div class="wrap">
+
+  <div class="case-echo" id="caseEcho" style="display:none">您的案件已登记,编号:<b id="caseIdText"></b> · 加微信时报此编号即可</div>
+
+  <div class="card lead">
+    <h2>📌 399 元档 · 您将得到</h2>
+    <div class="lead-msg">
+      <b>99 元档完整报告 + 示例律师 1 对 1 线上解读 30 分钟</b>。<br>
+      律师结合您的案卷材料,判断值不值得申请强制执行 / 恢复执行 / 推动拒执控告,并给出推进顺序。
+    </div>
+    <div class="tip">
+      <b>🛡 为什么自然人信息不能自助查?</b>
+      <ul>
+        <li>自然人数据(身份证 / 银行卡 / 房产 / 车辆 / 配偶 / 关联公司)涉及个人隐私,需律师持调查令 / 立案材料申请</li>
+        <li>自助查询会触犯《个人信息保护法》《数据安全法》,内测期一律不开放</li>
+        <li>正式接案后由示例律师调取,只对本人 / 律师 / 法院 / 公安开放,所有记录有日志</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card qr">
+    <h2>📱 加示例律师微信,约定解读时间</h2>
+    <div class="firm">示例律师事务所</div>
+    <div class="qr-img">
+      <img src="/static/wechat_qr_huang.jpg" alt="示例律师微信二维码">
+    </div>
+    <div class="wechat-id">微信号 your_wechat_id</div>
+    <div class="firm" style="margin-top:6px">备注「执行宝 399 + 您的称呼」,示例律师 2 小时内回</div>
+    <div class="actions">
+      <a class="btn btn-gold" href="tel:13800000000">📞 拨打 13800000000</a>
+      <a class="btn btn-ghost" href="/start.html">← 改查公司(免费)</a>
+    </div>
+  </div>
+
+  <div class="legal">
+    本服务仅提供案件线索 / 财产方向初步分析,不构成正式法律意见。<br>
+    涉及个人 / 企业隐私信息查询须有合法事由;所有数据查询需有案号 / 立案依据 / 律师证。
+  </div>
+</div>
+
+<!-- v0.7.43:统一 FAB 微信图标(全栈 7 HTML 一致) -->
+<div class="qr-fab" onclick="document.getElementById('wechatModal').classList.add('show')">
+  <svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13 0h-2v2h-2v2h2v2h2v-2h2v-2zm-2 4h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2z"/></svg>
+</div>
+
+<div class="qr-modal" id="wechatModal" onclick="if(event.target===this) this.classList.remove('show')">
+  <div class="qr-modal-card">
+    <img src="/static/wechat_qr_huang.jpg" alt="示例律师微信">
+    <div class="name">示例律师</div>
+    <div class="firm">示例律师事务所</div>
+    <div class="wechat">微信号 your_wechat_id</div>
+    <div class="phone">📞 13800000000</div>
+    <button class="close" onclick="document.getElementById('wechatModal').classList.remove('show')">关闭</button>
+  </div>
+</div>
+
+<script>
+// v0.9.1:带 case_id 进来时回显案件编号,方便加微信时对暗号
+const cid = new URLSearchParams(location.search).get('case_id');
+if (cid) {
+  document.getElementById('caseEcho').style.display = 'block';
+  document.getElementById('caseIdText').textContent = cid;
+}
+</script>
+<script src="/static/site-brand.js" defer></script>
+</body>
+</html>

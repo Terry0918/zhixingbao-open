@@ -1,0 +1,244 @@
+<!doctype html>
+
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta name="theme-color" content="#1a2b4a">
+
+<title>联系方式 · 执行宝</title>
+
+<link rel="stylesheet" href="/static/assets/zhxb-theme.css">
+
+</head>
+
+<body>
+
+<div class="zx-top">
+
+  <a href="/index.html" class="zx-back" onclick="if(window.history.length>1){window.history.back();return false}">← 返回首页</a>
+
+  <h1>联系方式</h1>
+
+  <p class="sub">先留下联系方式和案件地点,再核验要查询的公司</p>
+  <div class="zx-steps">
+
+    <div class="zx-step active"></div><div class="zx-step"></div><div class="zx-step"></div><div class="zx-step"></div>
+
+  </div>
+
+  <div class="zx-step-labels">
+
+    <span class="cur">① 联系</span><span>② 查公司</span><span>③ 确认</span><span>④ 报告</span>
+
+  </div>
+
+</div>
+
+
+
+<div class="zx-main">
+
+  <div class="zx-tip">
+
+    <b>📋 为啥要姓名+手机号?</b><br>
+
+    给律师做底稿,2 小时内回访。本工具<b>不发送营销短信、不出售信息</b>。
+
+  </div>
+
+
+
+  <form id="startForm" onsubmit="return submitForm(event)" class="zx-card">
+
+    <h2>本人信息</h2>
+
+    <p class="desc">仅用于本次查询回访,不会用于营销 · 第 1 步 / 共 4 步</p>
+
+
+
+    <div class="zx-field">
+
+      <label>本人姓名<span class="req">*</span></label>
+
+      <input id="client_name" type="text" required minlength="2" maxlength="50" placeholder="如:示例律师" autocomplete="name">
+
+      <div class="err" id="err_name"></div>
+
+    </div>
+
+
+
+    <div class="zx-field">
+      <label>本人手机号<span class="req">*</span></label>
+      <input id="client_phone" type="tel" required pattern="^1[3-9]\d{9}$" maxlength="11" placeholder="11 位手机号,如 13800138000" autocomplete="tel">
+
+      <div class="hint">仅用于本次查询回访和律师联系</div>
+
+      <div class="err" id="err_phone"></div>
+    </div>
+
+    <div class="zx-field">
+      <label>案件发生地点<span class="req">*</span></label>
+      <input id="case_location" type="text" required minlength="2" maxlength="100" placeholder="如:广东省东莞市" autocomplete="address-level2">
+      <div class="hint">用于安排当地律师回访和判断案件办理地域</div>
+      <div class="err" id="err_location"></div>
+    </div>
+
+
+    <div class="zx-field">
+
+      <label>微信号<span class="opt">(选填,留空则用手机号联系)</span></label>
+
+      <input id="client_wechat" type="text" maxlength="50" placeholder="如:your_wechat_id">
+
+    </div>
+
+
+
+    <div class="zx-auth">
+
+      <label>
+
+        <input type="checkbox" id="agreed">
+
+        <span>我确认本次查询有合法事由,并授权执行宝查询上述公司的公开登记信息。
+        0元步骤使用姓名和营业执照代码免费核验公司名称、统一信用代码、法定代表人和经营状态；支付1元解锁初步报告，不查询案件、执行和财产详情。</span>
+      </label>
+
+    </div>
+
+
+
+    <button id="submitBtn" type="submit" class="zx-btn zx-btn-gold" disabled>下一步:确认公司 →</button>
+
+    <button type="button" class="zx-btn zx-btn-green" onclick="document.getElementById('qrModal').classList.add('show')">💬 有问题?先加律师微信</button>
+
+  </form>
+
+</div>
+
+
+
+<div class="qr-fab" onclick="document.getElementById('qrModal').classList.add('show')">
+
+  <svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13 0h-2v2h-2v2h2v2h2v-2h2v-2zm-2 4h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm-2-2h-2v2h2v-2z"/></svg>
+
+</div>
+
+<div class="qr-modal" id="qrModal" onclick="if(event.target===this) this.classList.remove('show')">
+
+  <div class="qr-modal-card">
+
+    <img src="/static/wechat_qr_huang.jpg" alt="示例律师微信">
+
+    <div class="name">示例律师</div>
+
+    <div class="firm">示例律师事务所</div>
+
+    <div class="wechat">微信号 your_wechat_id</div>
+
+    <div class="phone">📞 13800000000</div>
+
+    <button class="close" onclick="document.getElementById('qrModal').classList.remove('show')">关闭</button>
+
+  </div>
+
+</div>
+
+
+
+<script>
+
+const form = document.getElementById('startForm');
+
+const btn = document.getElementById('submitBtn');
+
+const agreed = document.getElementById('agreed');
+
+const nameInput = document.getElementById('client_name');
+
+const phoneInput = document.getElementById('client_phone');
+const locationInput = document.getElementById('case_location');
+
+
+// v0.9.1:返回上一步不丢已填信息 — 从 sessionStorage 恢复
+
+try {
+
+  const saved = JSON.parse(sessionStorage.getItem('zhxb_lead') || 'null');
+
+  if (saved) {
+
+    if (saved.name) nameInput.value = saved.name;
+
+    if (saved.phone) phoneInput.value = saved.phone;
+    if (saved.location) locationInput.value = saved.location;
+    if (saved.wechat) document.getElementById('client_wechat').value = saved.wechat;
+    if (saved.query_consent === true) agreed.checked = true;
+  }
+
+} catch (e) {}
+
+if (new URLSearchParams(location.search).get('reason') === 'lead_incomplete') {
+  document.querySelector('.zx-tip').innerHTML = '<b>请先补齐查询资料</b><br>姓名、11 位手机号、案件地点和查询授权都填好后，再查询企业。之前输入的企业名称已保留。';
+}
+
+
+form.addEventListener('input', checkValid);
+
+function checkValid() {
+
+  const name = nameInput.value.trim();
+
+  const phone = phoneInput.value.trim();
+  const location = locationInput.value.trim();
+  const phoneOk = /^1[3-9]\d{9}$/.test(phone);
+
+  document.getElementById('err_phone').textContent = (phone.length > 0 && !phoneOk) ? '请输入 11 位 1[3-9] 开头的手机号' : '';
+
+  document.getElementById('err_name').textContent = (name.length > 0 && name.length < 2) ? '姓名至少 2 个字' : '';
+  document.getElementById('err_location').textContent = (location.length > 0 && location.length < 2) ? '请填写案件发生的城市或地区' : '';
+  btn.disabled = !(name.length >= 2 && phoneOk && location.length >= 2 && agreed.checked);
+}
+
+agreed.addEventListener('change', checkValid);
+
+checkValid();
+
+
+
+function submitForm(e) {
+
+  e.preventDefault();
+
+  if (btn.disabled) return false;
+
+  const lead = {
+
+    name: nameInput.value.trim(),
+    phone: phoneInput.value.trim(),
+    location: locationInput.value.trim(),
+    query_consent: true,
+    wechat: document.getElementById('client_wechat').value.trim()
+
+  };
+
+  sessionStorage.setItem('zhxb_lead', JSON.stringify(lead));
+
+  window.location.href = '/query.html';
+
+  return false;
+
+}
+
+</script>
+
+</body>
+
+</html>
+

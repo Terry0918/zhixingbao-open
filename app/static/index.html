@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a2b4a">
+<title>执行宝 · 1 分钟查清对方有没有被执行 | 示例律师事务所</title>
+<link rel="stylesheet" href="/static/assets/zhxb-theme.css">
+<style>
+/* ── 首页专用(共享主题见 zhxb-theme.css) ── */
+.hero{padding:8px 0 4px}
+.hero h1{font-size:30px;line-height:1.3;margin:14px 0 10px;font-weight:800;letter-spacing:-.5px;color:#fff}
+.hero .gold{color:var(--gold-2)}
+.hero .sub{font-size:14px;color:#c9d8ec;line-height:1.7;margin:0 0 18px}
+.hero .firm-line{font-size:12px;color:var(--gold-2);letter-spacing:2px;font-weight:700;margin-top:14px}
+.hero-cta{display:block;text-align:center;padding:16px 24px;font-size:17px;max-width:340px}
+.hero-stats{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.hero-stat{background:rgba(255,255,255,.08);border:1px solid rgba(243,217,139,.25);border-radius:8px;padding:8px 12px;font-size:12px;color:#dbe7f5}
+.hero-stat b{color:var(--gold-2);font-size:15px;display:block;line-height:1.2}
+
+.sec-title{font-size:18px;font-weight:800;color:var(--navy-3);margin:26px 0 4px;border-left:5px solid var(--gold);padding-left:10px}
+.sec-sub{font-size:12.5px;color:var(--muted);margin:0 0 14px;padding-left:15px}
+
+.feat-grid{display:grid;gap:12px}
+.feat{background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border-top:3px solid var(--gold)}
+.feat .fi{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);color:var(--gold-2);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;margin-bottom:10px}
+.feat h3{margin:0 0 4px;font-size:15.5px;color:var(--navy-3);font-weight:700}
+.feat p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.65}
+
+.price-grid{display:grid;gap:12px}
+.pcard{background:#fff;border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);border:2px solid transparent;position:relative}
+.pcard.hot{border-color:var(--gold)}
+.pcard .ribbon{position:absolute;top:0;right:14px;background:linear-gradient(135deg,var(--gold),var(--gold-dark));color:#fff;padding:3px 10px;border-radius:0 0 6px 6px;font-size:11px;font-weight:700}
+.pcard h3{margin:0 0 2px;font-size:15px;color:var(--navy-3);font-weight:800}
+.pcard .p{font-size:26px;font-weight:900;color:var(--navy);margin:4px 0 8px;line-height:1}
+.pcard .p small{font-size:12px;color:#94a3b8;font-weight:400}
+.pcard.hot .p{color:var(--gold-dark)}
+.pcard ul{margin:0;padding:0;list-style:none;font-size:12px;color:var(--muted);line-height:1.9}
+.pcard ul li::before{content:"✓";color:var(--gold);font-weight:800;margin-right:5px}
+
+.trust{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.trust img{width:128px;height:128px;border:6px solid #fff;outline:1px solid #c9d3dc;border-radius:8px;flex-shrink:0}
+.trust .tname{font-size:17px;font-weight:800;color:var(--navy-3)}
+.trust .tfirm{font-size:13px;color:var(--muted);margin:3px 0 8px}
+.trust .tline{font-size:13px;color:#42536a;line-height:1.9}
+.trust .tline b{color:var(--navy-3)}
+
+.demo-card{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);color:#dbe7f5;border-radius:var(--radius);padding:22px;margin-bottom:14px;border-bottom:3px solid var(--gold)}
+.demo-card h3{color:#fff;margin:0 0 6px;font-size:17px}
+.demo-card p{font-size:12.5px;margin:0 0 14px;line-height:1.7}
+.demo-card p b{color:var(--gold-2)}
+.demo-card .zx-btn{max-width:340px}
+
+.flow{display:grid;gap:0;margin:4px 0 0}
+.flow .fl{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.flow .fl:last-child{border-bottom:none}
+.flow .fn{width:26px;height:26px;border-radius:50%;background:var(--navy-3);color:var(--gold-2);font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.flow .ft{font-size:13px;color:#42536a;line-height:1.6}
+.flow .ft b{color:var(--navy-3);display:block;font-size:13.5px}
+
+@media(min-width:768px){
+  .zx-main.wide{max-width:960px}
+  .feat-grid{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:repeat(4,1fr)}
+  .hero-flex{display:flex;align-items:center;justify-content:space-between;gap:30px}
+  .hero h1{font-size:38px}
+}
+@media(min-width:1024px){.feat-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="zx-top">
+  <div class="zx-brand">
+    <div class="zx-logo">执</div>
+    <div>
+      <div class="zx-brand-text">执行宝<span class="zx-brand-tag">内测</span></div>
+      <div class="zx-brand-sub">示例律师事务所</div>
+    </div>
+  </div>
+  <div class="zx-nav">
+    <a href="/index.html" class="cur">首页</a>
+    <a href="/start.html">免费查一查</a>
+    <a href="/plans.html">报告套餐</a>
+  </div>
+
+  <div class="hero">
+    <div class="hero-flex">
+      <div>
+        <h1>1 分钟查清<span class="gold">对方有没有被执行</span><br>这笔钱值不值得追</h1>
+        <p class="sub">输入姓名和营业执照代码，0 元免费核验公司名称、统一代码、法人和经营状态，<br>
+        1 元解锁初步报告，9 元起查看详细报告。</p>
+        <a href="/start.html" class="zx-btn zx-btn-gold hero-cta">🔍 免费查一查 →</a>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>317 条</b>真实类案库匹配</div>
+          <div class="hero-stat"><b>九节</b>尽调级报告结构</div>
+          <div class="hero-stat"><b>0 元</b>核验公司主体，不查案件记录</div>
+        </div>
+      </div>
+    </div>
+    <div class="firm-line">示例律师 主理 · 执行案件 / 拒执罪 / 财产线索</div>
+  </div>
+</div>
+
+<div class="zx-main wide">
+
+  <h2 class="sec-title">怎么用 · 四步到底</h2>
+  <p class="sec-sub">全程约 1 分钟,不需要法律知识</p>
+  <div class="zx-card">
+    <div class="flow">
+      <div class="fl"><div class="fn">1</div><div class="ft"><b>留下称呼和手机号</b>仅用于律师回访,不发营销短信</div></div>
+      <div class="fl"><div class="fn">2</div><div class="ft"><b>输入姓名和营业执照代码</b>0 元免费核验公司名称、统一代码、法人和经营状态</div></div>
+      <div class="fl"><div class="fn">3</div><div class="ft"><b>逐级解锁</b>1 元初步报告，9 元详细报告，49 元完整报告</div></div>
+      <div class="fl"><div class="fn">4</div><div class="ft"><b>预约律师</b>89 元律师协助解读报告，399 元含最长 2 小时诉讼策略咨询</div></div>
+    </div>
+  </div>
+
+  <h2 class="sec-title">报告里有什么</h2>
+  <p class="sec-sub">不是冷冰冰的数据罗列,是"能不能追、怎么追"的判断依据</p>
+  <div class="feat-grid">
+    <div class="feat"><div class="fi">⚖</div><h3>执行风险全景</h3><p>被执行 / 失信 / 限高 / 终本 / 股权冻结 7 类公开记录,计数 + 明细 + 快照凭证编号。</p></div>
+    <div class="feat"><div class="fi">◎</div><h3>财产线索挖掘</h3><p>股东未实缴、对外投资、应收账款……按 A/B/C/D 四级分类,每条附核查路径。</p></div>
+    <div class="feat"><div class="fi">§</div><h3>拒执罪可行性</h3><p>对照《刑法》第 313 条三要件,判断能否推动刑事追责施压回款。</p></div>
+    <div class="feat"><div class="fi">❖</div><h3>类案 + 法条 + 路线图</h3><p>317 条真实案例库规则匹配类案,附法条依据与 T+0/T+7/T+30 行动路线图。</p></div>
+  </div>
+
+  <h2 class="sec-title">六档服务 · 已付金额逐级抵扣</h2>
+  <p class="sec-sub">同一案件只补差价：1 元确认后升 9 元补 8 元，9 元升 49 元补 40 元</p>
+  <div class="price-grid">
+    <div class="pcard">
+      <h3>公司核验</h3>
+      <div class="p">0 元</div>
+      <ul><li>公司名称、统一信用代码</li><li>法定代表人、经营状态</li><li>不查询案件与财产</li></ul>
+    </div>
+    <div class="pcard">
+      <h3>初步报告</h3>
+      <div class="p">1 元</div>
+      <ul><li>初步经营情况</li><li>法定代表人信息</li><li>再付 8 元看 9 元详细报告</li></ul>
+    </div>
+    <div class="pcard hot">
+      <div class="ribbon">推荐</div>
+      <h3>详细报告</h3>
+      <div class="p">9 元</div>
+      <ul><li>回答案件是否值得继续</li><li>执行风险与基础线索</li><li>已付 1 元再补 8 元</li></ul>
+    </div>
+    <div class="pcard">
+      <h3>完整报告</h3>
+      <div class="p">49 元</div>
+      <ul><li>原价 99 元，限时折扣</li><li>完整执行与财产分析</li><li>股东、人员及开庭信息</li></ul>
+    </div>
+  </div>
+  <p class="sec-sub" style="margin-top:14px"><b>89 元</b>：律师协助解读报告（赠全套报告）　 <b>399 元</b>：全套报告 + 最长 2 小时诉讼策略咨询</p>
+  <p style="margin-top:14px"><a href="/plans.html" style="font-size:13px;font-weight:700">查看套餐详情 →</a></p>
+
+  <h2 class="sec-title">先看一份真实报告</h2>
+  <p class="sec-sub">下面展示完整报告的页面结构；对客结果必须来自本次核验主体，演示数据不会混入真实案件</p>
+  <div class="demo-card">
+    <h3>📊 demo 报告 · 示例印花材料有限公司</h3>
+    <p>2 条执行记录(1 终本 + 1 执行中) · 评分 <b>60 / 100(C 档)</b> · 含财产线索、拒执罪分析、8 条类案与行动路线图</p>
+    <a href="/report.html?case_id=DEMO_demo_case_b&order_id=DEMO_pro_99_lucky&plan=pro&demo=1&company=%E4%B8%9C%E8%8E%9E%E5%B8%82%E5%B9%B8%E8%BF%90%E5%8D%B0%E8%8A%B1%E6%96%99%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8" class="zx-btn zx-btn-gold">打开完整报告演示</a>
+  </div>
+
+  <div class="zx-card">
+    <h3>⚖️ 信任与背书</h3>
+    <div class="trust">
+      <img src="/static/wechat_qr_huang.jpg" alt="示例律师微信">
+      <div style="flex:1;min-width:220px">
+        <div class="tname">示例律师</div>
+        <div class="tfirm">示例律师事务所</div>
+        <div class="tline">
+          📞 电话 / 微信:<b>13800000000</b>(微信号 <b>your_wechat_id</b>)<br>
+          服务边界:执行案件 / 拒执罪控告 / 财产线索分析<br>
+          机器初筛 + 律师精查 —— AI 不替代律师,判断与出庭仍由律师完成
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="zx-warn">
+    <b>内测期说明</b><br>
+    · 数据来自企业公开信息授权查询通道,内测版不保证完整准确,不构成正式法律意见<br>
+    · 内测版不发生真实扣款;自然人查询暂未开放(涉及个人隐私,需律师持调查令办理)<br>
+    · 涉及个人 / 企业隐私信息查询须有合法事由
+  </div>
+</div>
+
+<div class="zx-footer">
+  执行宝 内测版 v1.2.0 · 示例律师事务所 · 仅供受控演示<br>
+  <a href="/index.html">首页</a> · <a href="/start.html">免费查一查</a> · <a href="/plans.html">套餐</a><br>
+  <span style="color:#b8c2cf">© 2026 示例律师事务所 · 粤ICP备XXXXXXXX号(备案办理中)</span>
+</div>
+
+<div class="qr-fab" onclick="document.getElementById('qrModal').classList.add('show')">
+  <svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13 0h-2v2h-2v2h2v2h2v-2h2v-2zm-2 4h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm-2-2h-2v2h2v-2z"/></svg>
+</div>
+<div class="qr-modal" id="qrModal" onclick="if(event.target===this) this.classList.remove('show')">
+  <div class="qr-modal-card">
+    <img src="/static/wechat_qr_huang.jpg" alt="示例律师微信">
+    <div class="name">示例律师</div>
+    <div class="firm">示例律师事务所</div>
+    <div class="wechat">微信号 your_wechat_id</div>
+    <div class="phone">📞 13800000000</div>
+    <button class="close" onclick="document.getElementById('qrModal').classList.remove('show')">关闭</button>
+  </div>
+</div>
+<script src="/static/site-brand.js" defer></script>
+</body>
+</html>

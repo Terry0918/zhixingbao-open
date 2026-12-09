@@ -1,0 +1,73 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 敏感信息扫描
+        run: python scripts/pii_guard.py .
+
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 语法编译
+        run: python -m compileall -q app skills scripts
+
+  backcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 背调脚本跑通合成缓存
+        run: |
+          python skills/zhixingbao-backcheck/scripts/backcheck.py \
+            --name "示例印花材料有限公司" \
+            --uscc 91440300MA5EXAMPL2 \
+            --cache examples/sample_cache.json \
+            --out ./out \
+            --ledger ./out/ledger.jsonl \
+            --actor ci \
+            --purpose ci
+          test -f "./out/backcheck_示例印花材料有限公司.md"
+          test -s "./out/ledger.jsonl"
+
+  service:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+      - name: 起服务并探活
+        run: |
+          cp .env.example .env
+          sed -i "s#^ZHXB_ADMIN_TOKEN=.*#ZHXB_ADMIN_TOKEN=ci-test-token-000000000000#" .env
+          (uvicorn app.main:app --host 127.0.0.1 --port 8000 &) 
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health > /dev/null; then
+              echo "health ok"; break
+            fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8000/health
+          curl -fsS -o /dev/null -w "index:%{http_code}\n" http://127.0.0.1:8000/
+          curl -fsS -o /dev/null -w "query:%{http_code}\n" http://127.0.0.1:8000/query.html
+          curl -fsS -o /dev/null -w "report:%{http_code}\n" http://127.0.0.1:8000/report.html
+          curl -fsS -o /dev/null -w "docs:%{http_code}\n" http://127.0.0.1:8000/docs

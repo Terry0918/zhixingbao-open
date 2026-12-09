@@ -1,0 +1,177 @@
+version: "1.0"
+effective_date: "2026-07-23"
+owner: "示例律师"
+mode: "deny_by_default"
+
+# 本文件是服务端强制策略，不是提示词。任何页面、Agent、测试脚本都必须经过同一网关。
+global:
+  provider_default: "jinghai_rest"
+  auto_fallback: false
+  automatic_retry: 0
+  report_reads_provider: false
+  agent_direct_provider_access: false
+  h5_direct_provider_access: false
+  fail_closed_when_policy_missing: true
+  max_live_calls_per_user_action: 10
+  max_live_calls_per_test_run: 1
+  live_test_requires_admin_confirmation: true
+
+free_confirmation:
+  enabled: true
+  customer_price_cny: 0
+  company_only: true
+  person_search_enabled: false
+  route_order:
+    - "fresh_internal_cache"
+    - "exact_company_search_list"
+    - "manual_official_verification"
+  exact_company_search_list:
+    dataset_kind: "company_search_list"
+    preferred_endpoint: "jinghai_10106"
+    fallback_endpoint: "qcc_get_company_by_query"
+    max_live_calls: 1
+    page_index: 1
+    page_size: 50
+    fuzzy_variants: 0
+    automatic_retry: 0
+    requires_verified_lead: true
+    requires_full_company_name: true
+    requires_provider_price_verified: true
+    per_phone_days: 30
+    per_subject_days: 90
+    daily_live_call_cap: 10
+    monthly_quota_share_cap: 0.20
+    paid_orders_quota_reserve: 0.70
+    operations_quota_reserve: 0.10
+  result_fields:
+    - "company_name"
+    - "uscc"
+    - "legal_representative"
+    - "business_status"
+    - "registered_capital"
+    - "registered_address"
+    - "established_at"
+  result_use:
+    save_as_subject_base_snapshot: true
+    reuse_for_paid_report: true
+    paid_flow_must_not_repeat_subject_base: true
+
+units:
+  internal_point_cny: 0.01
+  jinghai_estimated_cny_per_call: 0.05
+  jinghai_estimated_points_per_call: 5
+  # 仅供预估；actual_* 必须以供应商账单核销为准。
+
+subject_lock:
+  free_company_input_required_fields: ["full_name"]
+  paid_company_lock_required_fields: ["full_name", "uscc"]
+  company_primary_key: "uscc"
+  person_required_fields: ["person_name", "related_company_uscc"]
+  forbid_fuzzy_paid_search: true
+  forbid_name_only_person_search: true
+
+cache:
+  canonical_subject_key: "subject_type:uscc_or_locked_person_id"
+  snapshot_ttl_days: 90
+  negative_cache_ttl_days: 7
+  stale_snapshot_behavior: "show_data_date_and_require_paid_refresh"
+  refresh_mode: "missing_or_expired_datasets_only"
+  preserve_raw_response: true
+  preserve_normalized_snapshot: true
+  immutable_snapshot_versions: true
+  cache_scope: "cross_order_same_subject"
+  cache_hit_provider_cost: 0
+
+front_report:
+  allowed_dataset_kinds: ["subject_base", "overview", "list"]
+  forbidden_dataset_kinds: ["record_detail"]
+  max_pages_per_list: 1
+  list_page_size: 50
+  no_auto_pagination: true
+  list_total_deduplication: true
+  max_standard_list_calls: 8
+  max_conditional_list_calls: 2
+  max_total_live_calls_cold_subject: 10
+  same_snapshot_for_59_and_99: true
+  pricing_difference_is_analysis_not_api_count: true
+
+tiers:
+  free:
+    provider_budget_points: 5
+    allowed_dataset_kinds: ["company_search_list", "overview"]
+    may_use_valid_cache: true
+    live_call_requires: "free_confirmation.exact_company_search_list"
+  identity:
+    provider_budget_points: 20
+    allowed_dataset_kinds: ["company_search_list", "overview", "list"]
+    may_use_valid_cache: true
+  basic_59:
+    provider_budget_points: 50
+    allowed_dataset_kinds: ["subject_base", "overview", "list"]
+    may_use_valid_cache: true
+  pro_99:
+    provider_budget_points: 55
+    allowed_dataset_kinds: ["subject_base", "overview", "list"]
+    may_use_valid_cache: true
+  lawyer_399:
+    provider_budget_points: 50
+    allowed_dataset_kinds: ["subject_base", "overview", "list"]
+    detail_included_automatically: false
+
+detail_research:
+  channel: "lawyer_admin_only"
+  front_h5_visible: false
+  agent_tool_exposed: false
+  requires_paid_detail_order: true
+  requires_permission: "external_api.detail.read"
+  requires_list_record_id: true
+  requires_purpose: true
+  requires_cost_confirmation: true
+  max_records_per_action: 1
+  max_records_per_order_default: 3
+  cache_ttl_days: 90
+  fourth_record_requires_budget_override: true
+
+refresh:
+  valid_snapshot_days: 90
+  within_validity_provider_calls: 0
+  customer_can_request_new_data: true
+  requires_new_paid_refresh_order: true
+  refresh_only_expired_or_missing: true
+  never_rerun_unchanged_datasets: true
+
+ledger:
+  append_only: true
+  log_blocked_attempts: true
+  log_cache_hits: true
+  log_business_failures: true
+  log_empty_results: true
+  required_dimensions:
+    - "subject_key"
+    - "subject_name"
+    - "order_id"
+    - "case_id"
+    - "dataset_id"
+    - "dataset_kind"
+    - "provider"
+    - "estimated_points"
+    - "estimated_cny"
+    - "actual_points"
+    - "actual_cny"
+    - "cache_status"
+    - "snapshot_id"
+    - "actor"
+    - "purpose"
+
+error_codes:
+  - "DIRECT_PROVIDER_CALL_FORBIDDEN"
+  - "PAYMENT_NOT_VERIFIED"
+  - "SUBJECT_NOT_LOCKED"
+  - "DATASET_NOT_ALLOWED"
+  - "DETAIL_FRONTEND_FORBIDDEN"
+  - "DETAIL_LIST_RECORD_REQUIRED"
+  - "DETAIL_CONFIRMATION_REQUIRED"
+  - "DETAIL_LIMIT_EXCEEDED"
+  - "BUDGET_EXCEEDED"
+  - "LIVE_TEST_BUDGET_EXCEEDED"
+  - "SNAPSHOT_REFRESH_PAYMENT_REQUIRED"

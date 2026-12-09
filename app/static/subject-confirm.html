@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1a2b4a">
+<title>1元初步报告 · 执行宝</title><link rel="stylesheet" href="/static/assets/zhxb-theme.css">
+<style>
+.identity{border-left:4px solid var(--gold)}.verified{border-left:4px solid var(--green)}.row{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #e5edf5;font-size:13px}.row:last-child{border-bottom:0}.row b{color:var(--navy-3)}.locked{margin-top:12px;padding:12px;background:#f4f6f8;border-radius:6px;color:#667085;font-size:13px}.err{color:#b42318;font-size:13px;margin-top:10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<div class="zx-top"><a href="/query.html" class="zx-back">← 换个公司</a><h1>1元初步报告</h1><p class="sub">支付1元后查看初步情况，再决定是否继续查询</p><div class="zx-steps"><div class="zx-step active"></div><div class="zx-step active"></div><div class="zx-step active"></div><div class="zx-step"></div></div><div class="zx-step-labels"><span>① 联系</span><span>② 0元核验</span><span class="cur">③ 1元初步报告</span><span>④ 报告</span></div></div>
+<main class="zx-main">
+  <div class="zx-echo"><div class="label">核验公司</div><div class="value" id="companyInput"></div><div class="meta" id="caseMeta"></div></div>
+  <section class="zx-card identity" id="pendingPanel">
+    <h2>免费核验已完成</h2>
+    <p class="desc">0元已返回公司名称、统一代码、法定代表人和经营状态。支付1元解锁初步报告。</p>
+    <div id="identityRows"></div>
+    <div class="zx-field"><label for="uscc">营业执照代码</label><input id="uscc" maxlength="32" autocomplete="off" readonly></div>
+    <button id="payIdentity" type="button" class="zx-btn zx-btn-gold">支付1元解锁初步报告 →</button>
+    <div class="locked">案件、执行、失信、限高和财产信息仍锁定，9元详细报告才会查询。</div>
+    <div class="err" id="error"></div>
+  </section>
+  <section class="zx-card verified" id="verifiedPanel" hidden><h2>初步报告已生成</h2><div id="identityRows2"></div><div class="zx-tip"><b>初步情况已确认</b><br>再付 8 元，查看 9 元详细报告。</div><button id="screeningButton" class="zx-btn zx-btn-gold" type="button">再付 8 元查看9元报告 →</button><a class="zx-btn zx-btn-navy" href="/plans.html">查看全部服务 →</a></section>
+</main>
+<script>
+const qs=new URLSearchParams(location.search);const caseId=qs.get('case_id')||sessionStorage.getItem('zhxb_case_id')||'';const orderId=qs.get('order_id')||sessionStorage.getItem('zhxb_order_id')||'';const company=sessionStorage.getItem('zhxb_company_input')||'';const savedUscc=sessionStorage.getItem('zhxb_company_uscc')||'';
+const confirmData=(()=>{try{return JSON.parse(sessionStorage.getItem('zhxb_company_confirm')||'null')}catch(_e){return null}})();
+if(!caseId||!company){location.replace('/query.html?error=missing_case')}
+document.getElementById('companyInput').textContent=company;document.getElementById('caseMeta').textContent='案件编号：'+caseId;document.getElementById('uscc').value=savedUscc;
+const detail=value=>typeof value==='string'?value:(value&&value.message)||JSON.stringify(value||'请求失败');
+async function createOrder(sku){const response=await fetch('/api/pay/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:caseId,target_sku:sku})});const data=await response.json();if(!response.ok)throw Error(detail(data.detail||data));sessionStorage.setItem('zhxb_order_id',data.order_id);location.href=data.next_url}
+document.getElementById('payIdentity').addEventListener('click',async()=>{const btn=document.getElementById('payIdentity');btn.disabled=true;try{await createOrder('identity_1')}catch(error){document.getElementById('error').textContent=error.message;btn.disabled=false}});
+document.getElementById('screeningButton').addEventListener('click',()=>createOrder('screening_9').catch(error=>{document.getElementById('error').textContent=error.message}));
+function metric(value,status){if(status==='not_obtained')return '本次查询未取得';return value===0?'0':(value||'未公示')}
+function renderRows(container,data){const fields=[['公司名称',data.company_name],['统一代码',data.uscc],['法定代表人',data.legal_representative],['经营状态',data.registration_status||'本次未取得'],['注册资本',data.registered_capital||'本次未取得'],['成立日期',data.established_at||'本次未取得']];if(data.workforce){fields.push(['最近公示年报从业人数',metric(data.workforce.employee_count,data.workforce.status)+' · '+(data.workforce.period||'未公示')],['最近公示年报社保人数',metric(data.social_security?.insured_count,data.social_security?.status)+' · '+(data.social_security?.period||'未公示')],['诉讼信息','裁判文书 '+metric(data.litigation_counts?.judicial_documents,data.litigation_counts?.status)+' 条 / 立案 '+metric(data.litigation_counts?.case_filings,data.litigation_counts?.status)+' 条'],['经营异常',metric(data.business_abnormal?.count,data.business_abnormal?.status)+(data.business_abnormal?.status==='queried'?' 条':'')]);}document.getElementById(container).innerHTML=fields.map(([key,value])=>'<div class="row"><b>'+key+'</b><span>'+String(value||'—').replace(/[&<>]/g,'')+'</span></div>').join('')}
+function showIdentity(data){sessionStorage.setItem('zhxb_identity_result',JSON.stringify(data));sessionStorage.setItem('zhxb_company_uscc',data.uscc||'');document.getElementById('pendingPanel').hidden=true;document.getElementById('verifiedPanel').hidden=false;renderRows('identityRows2',data)}
+if(confirmData&&confirmData.ok){renderRows('identityRows',confirmData)}
+(async()=>{const cached=(()=>{try{return JSON.parse(sessionStorage.getItem('zhxb_identity_result')||'null')}catch(_e){return null}})();if(cached&&cached.case_id===caseId){showIdentity(cached);return}if(!orderId)return;try{const response=await fetch('/api/free/identity-confirm',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order_id:orderId,uscc:savedUscc})});const data=await response.json();if(!response.ok)throw Error(detail(data.detail||data));showIdentity(data)}catch(error){document.getElementById('error').textContent=error.message}})();
+</script><script src="/static/site-brand.js" defer></script>
+</body></html>

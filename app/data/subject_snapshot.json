@@ -1,0 +1,288 @@
+{
+  "credit_code": "91440300MA5EXAMPL1",
+  "queried_at": "2026-07-20",
+  "source": "合成演示数据（虚构，非真实企业）",
+  "snapshot_version": "demo-1.0",
+  "company": {
+    "current_name": "示例盈科控股集团有限公司",
+    "former_name": "示例盈科控股集团有限公司",
+    "status": "存续(在营、开业、在册)",
+    "legal_representative": "示例高管甲",
+    "registered_capital": "3500万元",
+    "paid_in_capital": "1120万元",
+    "established": "2014-11-27",
+    "shareholder_count": 3,
+    "investment_count": 4
+  },
+  "controller": {
+    "name": "示例实控人",
+    "direct_holding": "89.0477%",
+    "voting_rights": "89.0477%"
+  },
+  "shareholders": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "示例实控人",
+      "holding": "89.0477%",
+      "subscribed": "3116.6695万元",
+      "paid_in": "1120万元"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "示例股东乙",
+      "holding": "7.0000%",
+      "subscribed": "245万元",
+      "paid_in": "245万元"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "示例股东丙",
+      "holding": "3.9523%",
+      "subscribed": "138.3305万元",
+      "paid_in": "0万元"
+    }
+  ],
+  "investments": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "示例天使启明投资合伙企业(有限合伙)",
+      "holding": "55.00%",
+      "subscribed": "550万元",
+      "paid_in": "110万元",
+      "status": "存续",
+      "value_tag": "中"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "示例恒海股权投资合伙企业",
+      "holding": "30.00%",
+      "subscribed": "300万元",
+      "paid_in": "60万元",
+      "status": "存续",
+      "value_tag": "中"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "示例达仁种子投资中心",
+      "holding": "10.00%",
+      "subscribed": "200万元",
+      "paid_in": "200万元",
+      "status": "存续",
+      "value_tag": "低"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "示例前海开福实业发展有限公司",
+      "holding": "0.95%",
+      "subscribed": "50万元",
+      "paid_in": "0万元",
+      "status": "存续",
+      "value_tag": "低"
+    }
+  ],
+  "execution_records": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "case_no": "（2022）示例执7116号",
+      "court": "示例市第一人民法院",
+      "date": "2022-08-15",
+      "party": "示例实控人",
+      "amount": 5640702.0,
+      "unpaid": 5073797.71,
+      "status": "已终本",
+      "raw_text": "（2022）示例执7116号已终本:执行标的5640702元,未履行5073797.71元。"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "case_no": "（2024）示例执1201号",
+      "court": "示例市第二人民法院",
+      "date": "2024-03-08",
+      "party": "示例盈科控股集团有限公司",
+      "amount": 1285000.0,
+      "unpaid": 1285000.0,
+      "status": "执行中",
+      "raw_text": "（2024）示例执1201号:执行标的1285000元,未履行1285000元。"
+    }
+  ],
+  "filings": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "case_no": "（2024）示例民初3456号",
+      "court": "示例市第一人民法院",
+      "date": "2024-02-15",
+      "type": "买卖合同纠纷",
+      "party": "原告:示例电子科技公司 / 被告:示例盈科控股集团有限公司",
+      "amount": 1870000.0,
+      "status": "已立案"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "case_no": "（2023）示例民初2210号",
+      "court": "示例市第一人民法院",
+      "date": "2023-08-21",
+      "type": "民间借贷纠纷",
+      "party": "原告:示例自然人 / 被告:示例实控人",
+      "amount": 5600000.0,
+      "status": "已结案"
+    }
+  ],
+  "court_sessions": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "case_no": "（2024）示例民初3456号",
+      "court": "示例市第一人民法院",
+      "session_date": "2024-06-11",
+      "type": "开庭",
+      "party": "示例电子科技公司 / 示例盈科控股集团有限公司"
+    }
+  ],
+  "court_notices": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "case_no": "（2024）示例民初3456号",
+      "court": "示例市第一人民法院",
+      "publish_date": "2024-03-01",
+      "type": "判决公告",
+      "summary": "(示例)判决支持原告诉讼请求,判令被告支付货款1870000元及利息"
+    }
+  ],
+  "service_notices": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "case_no": "（2024）示例民初3456号",
+      "court": "示例市第一人民法院",
+      "publish_date": "2024-03-01",
+      "type": "送达公告",
+      "method": "公告送达"
+    }
+  ],
+  "stock_freezes": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "case_no": "（2023）示例执8230号",
+      "court": "示例市第一人民法院",
+      "freeze_date": "2023-04-22",
+      "expiry_date": "2026-10-10",
+      "target": "示例实控人持有的示例创客股权投资基金管理有限公司250万元股权",
+      "amount": 2500000.0,
+      "status": "冻结中"
+    }
+  ],
+  "stock_pledges": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "case_no": "（2022）示例民初1780号",
+      "court": "示例市第一人民法院",
+      "pledge_date": "2022-05-09",
+      "target": "示例股东乙持有的示例恒海股权投资合伙企业份额",
+      "amount": 1200000.0,
+      "status": "质押中"
+    }
+  ],
+  "asset_clues": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "示例实控人持有本公司89.0477%股权(已被冻结)",
+      "rank": "高",
+      "category": "股权",
+      "note": "（2023）示例执8230号冻结至2026-10-10,应核验轮候顺位、期限及评估价值"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "本公司对示例恒海股权投资合伙企业的投资权益",
+      "rank": "中",
+      "category": "股权",
+      "note": "可考虑追加被执行人(合伙企业)或申请参与分配"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "name": "本案在执行阶段扣划到账的银行存款",
+      "rank": "高",
+      "category": "资金",
+      "note": "优先申请续冻,余额不足时按未扣划金额继续查控"
+    }
+  ],
+  "facts": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "text": "公司名称于2022-08-09由【示例盈科控股集团有限公司】变更为【示例盈科控股集团有限公司】"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "text": "注册资本3500万元,实缴1120万元,存在未足额出资情形"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-20",
+      "retrieval_status": "verified",
+      "text": "（2022）示例执7116号已终本,终本后未发现可供执行财产"
+    }
+  ],
+  "limitations": [
+    "企业风险聚合扫描中的被执行、失信、限高和终本为0,仅表示本次企业维度扫描未检出,不能否定个人终本明细或其他法院来源。",
+    "本文件为合成演示数据,不代表任何真实企业的情况。"
+  ],
+  "legal_basis": [
+    {
+      "name": "刑法第三百一十三条",
+      "title": "拒不执行判决、裁定罪",
+      "effective_date": "1997-10-01(2020修正)",
+      "official_link": "http://www.npc.gov.cn/npc/c2/c30834/202006/t20200629_306457.html",
+      "last_verified": "2026-07-20",
+      "summary": "对人民法院的判决、裁定有能力执行而拒不执行,情节严重的,处三年以下有期徒刑、拘役或者罚金;情节特别严重的,处三年以上七年以下有期徒刑,并处罚金。",
+      "source_ref": "全国人大网官方公布",
+      "retrieval_status": "verified"
+    }
+  ],
+  "case_keywords": [
+    {
+      "name": "拒执罪-股权处置",
+      "keyword": "拒执判决、裁定罪 股权冻结 处置 评估",
+      "source": "最高人民法院公开典型案例 / 人民法院案例库",
+      "last_verified": "2026-07-20",
+      "retrieval_status": "verified"
+    }
+  ]
+}

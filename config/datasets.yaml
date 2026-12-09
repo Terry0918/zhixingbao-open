@@ -1,0 +1,142 @@
+version: "1.0"
+effective_date: "2026-07-23"
+owner: "示例律师"
+note: "2026-07-30 按鲸海公开市场正式契约校正；付费报告最多 10 个总览/列表，不自动购买单条详情"
+
+# 标准列表(8 个,任务书 §4 限定) - 前台可调
+standard_lists:
+  - dataset_id: company_search_list
+    kind: list
+    preferred_endpoint: jinghai_10106
+    fallback_endpoint: qcc_get_company_by_query
+    purpose: "免费公司确认,最多 1 次/pageSize=5"
+    page_size: 50
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+  - dataset_id: company_detail
+    kind: overview
+    preferred_endpoint: jinghai_company_detail
+    purpose: "主体基座 / 总览"
+    page_size: 1
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+  - dataset_id: subject_base
+    kind: subject_base
+    preferred_endpoint: jinghai_company_detail
+    purpose: "工商基础信息(免费档主基座)"
+    page_size: 1
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+  - dataset_id: jh_10029_case_list  # 立案信息列表
+    kind: list
+    preferred_endpoint: jinghai_10029
+    purpose: "立案信息(执行/拒执罪主线)"
+    page_size: 50
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+  - dataset_id: jh_10031_termination_overview  # 终本案件总览
+    kind: list
+    preferred_endpoint: jinghai_10031
+    purpose: "终本案件总览"
+    page_size: 1
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+  - dataset_id: jh_10034_execution_list  # 被执行人
+    kind: list
+    preferred_endpoint: jinghai_10034
+    purpose: "被执行(是不是本案)"
+    page_size: 50
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+  - dataset_id: jh_10035_dishonest_list  # 失信被执行人
+    kind: list
+    preferred_endpoint: jinghai_10035
+    purpose: "失信(拒执罪前置事实)"
+    page_size: 50
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+  - dataset_id: jh_10036_high_spending_list  # 限制高消费
+    kind: list
+    preferred_endpoint: jinghai_10036
+    purpose: "限高(拒执罪事实)"
+    page_size: 50
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+  - dataset_id: jh_10037_chattel_mortgage_list  # 动产抵押
+    kind: list
+    preferred_endpoint: jinghai_10037
+    purpose: "动产抵押(财产线索)"
+    page_size: 50
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+
+# 条件列表(最多 2 个,任务书 §4 限定)
+conditional_lists:
+  - dataset_id: jh_10004_shareholder_list  # 股东信息
+    kind: list
+    preferred_endpoint: jinghai_10004
+    purpose: "99 元版股权穿透基座"
+    page_size: 50
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+    condition: "pro 套餐"
+  - dataset_id: jh_10006_key_person_list  # 主要人员
+    kind: list
+    preferred_endpoint: jinghai_10006
+    purpose: "99 元版主要人员"
+    page_size: 50
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+    condition: "pro 套餐"
+  - dataset_id: jh_10028_court_trial_list  # 开庭公告
+    kind: list
+    preferred_endpoint: jinghai_10028
+    purpose: "99 元版诉讼动态"
+    page_size: 50
+    ttl_days: 90
+    estimated_points: 5
+    unverified: false
+    condition: "pro 套餐"
+
+# 单条详情(只能律师后台,任务书 §7)
+# 前台 forbidden — record_detail
+detail_datasets:
+  - dataset_id: jh_record_detail_disabled
+    kind: record_detail
+    parent_list: jh_10029_case_list
+    purpose: "单条详情仅律师后台人工申请，本轮自动流程禁用"
+    estimated_points: 5
+    unverified: true
+    channel: lawyer_admin_only
+
+# unverified 禁用列表(没有鲸海官方目录证据的,标 unverified=true)
+unverified_disabled:
+  - dataset_id: jh_10091_personnel_list  # 人员信息列表(7-23 后台截图)
+    unverified: true
+    reason: "文档未证明 0 元接口,启用前必须向鲸海确认该账号的调用权限、单价和失败计费规则"
+  - dataset_id: jh_10055_app_list  # 小程序列表
+    unverified: true
+    reason: "对独立律师客群无价值"
+  - dataset_id: jh_10100_customs_list  # 海关信息列表
+    unverified: true
+    reason: "对执行案件无价值"
+  - dataset_id: jh_10104_standard_detail  # 标准信息详情
+    unverified: true
+    reason: "对执行案件无价值"
+  - dataset_id: jh_10073_patent_list  # 专利最新法律状态
+    unverified: true
+    reason: "对独立律师客群低优先级"
+  - dataset_id: jh_10018_violation_list  # 重大违法列表
+    unverified: true
+    reason: "对执行案件价值中等,但本轮不开以节省 68 接口数"

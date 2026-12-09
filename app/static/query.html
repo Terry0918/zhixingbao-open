@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1a2b4a">
+<title>0元公司核验 · 执行宝</title>
+<link rel="stylesheet" href="/static/assets/zhxb-theme.css">
+<style>
+.rules{margin:0;padding:0;list-style:none}.rules li{padding:8px 0;border-bottom:1px solid #e5edf5;font-size:13px;line-height:1.7;color:#42536a}.rules li:last-child{border-bottom:0}.err{min-height:18px;color:#b42318;font-size:12px;margin-top:8px}.status{margin-top:14px;padding:14px;border-left:4px solid var(--gold);background:#fdf9ec;border-radius:6px;line-height:1.7}.status b{color:var(--navy-3)}.rows{display:grid;grid-template-columns:110px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid #e5edf5;font-size:13px}.rows:last-child{border-bottom:0}.rows b{color:var(--navy-3)}
+</style>
+</head>
+<body>
+<div class="zx-top">
+  <a href="/start.html" class="zx-back">← 返回</a>
+  <h1>0元公司核验</h1>
+  <p class="sub">输入姓名和营业执照代码，免费返回公司名称、统一信用代码、法定代表人和经营状态</p>
+  <div class="zx-steps"><div class="zx-step active"></div><div class="zx-step active"></div><div class="zx-step"></div><div class="zx-step"></div></div>
+  <div class="zx-step-labels"><span>① 联系</span><span class="cur">② 0元核验</span><span>③ 1元初步报告</span><span>④ 报告</span></div>
+</div>
+<main class="zx-main">
+  <section class="zx-card">
+    <h2>输入公司信息</h2>
+    <p class="desc">0元免费核验公司是否在营，并展示法定代表人；不查询案件、执行和财产详情。</p>
+    <div class="zx-field">
+      <label for="company_name">公司名称<span class="opt">（选填，用于辅助匹配）</span></label>
+      <input id="company_name" type="text" minlength="4" maxlength="100" placeholder="如：东莞市某某有限公司" autocomplete="organization">
+    </div>
+    <div class="zx-field">
+      <label for="company_uscc">营业执照代码<span class="req">*</span></label>
+      <input id="company_uscc" type="text" maxlength="32" autocomplete="off" placeholder="18位统一社会信用代码">
+    </div>
+    <button id="submitBtn" class="zx-btn zx-btn-gold" type="button">0元免费核验 →</button>
+    <div class="err" id="err"></div>
+    <div class="status" id="status" hidden></div>
+  </section>
+  <section class="zx-card">
+    <h3>查询门槛</h3>
+    <ul class="rules">
+      <li><b>0元：</b>免费返回公司名称、统一信用代码、法定代表人和经营状态。</li>
+      <li><b>1元：</b>解锁初步报告，再决定是否继续查询。</li>
+      <li><b>9元：</b>查看详细报告；<b>49元：</b>查看完整执行分析。</li>
+      <li><b>89元：</b>律师协助解读报告；<b>399元：</b>最长2小时诉讼策略咨询。</li>
+      <li><b>主体错配：</b>立即停止，不缓存、不生成报告。</li>
+    </ul>
+  </section>
+</main>
+<script>
+const lead=(()=>{try{return JSON.parse(sessionStorage.getItem('zhxb_lead')||'null')}catch(_e){return null}})();
+if(!lead||!lead.name||!lead.phone||!lead.location||lead.query_consent!==true){location.replace('/start.html?reason=lead_incomplete')}
+const nameInput=document.getElementById('company_name');
+const usccInput=document.getElementById('company_uscc');
+nameInput.value=sessionStorage.getItem('zhxb_company_input')||'';
+usccInput.value=sessionStorage.getItem('zhxb_company_uscc')||'';
+const detail=value=>{if(typeof value==='string')return value;if(Array.isArray(value))return value.map(item=>detail(item)).join('；');if(value&&typeof value==='object')return detail(value.message||value.msg||value.detail||value.error||'提交失败，请稍后重试');return '提交失败，请稍后重试'};
+function renderVerified(data){const rows=[['公司名称',data.company_name],['统一信用代码',data.uscc],['法定代表人',data.legal_representative],['经营状态',data.registration_status||'本次未取得'],['注册资本',data.registered_capital||'本次未取得'],['成立日期',data.established_at||'本次未取得']];const box=document.getElementById('status');box.hidden=false;box.innerHTML='<b>免费核验完成</b><br>'+rows.map(([key,value])=>'<div class="rows"><b>'+key+'</b><span>'+String(value||'—').replace(/[&<>]/g,'')+'</span></div>').join('')+'<div style="margin-top:12px"><button id="nextIdentity" class="zx-btn zx-btn-gold" type="button">支付1元解锁初步报告 →</button></div>';document.getElementById('nextIdentity').addEventListener('click',()=>{location.href='/subject-confirm.html?case_id='+encodeURIComponent(data.case_id)});}
+document.getElementById('submitBtn').addEventListener('click',async()=>{
+  const name=nameInput.value.trim();
+  const uscc=usccInput.value.trim().replace(/\s+/g,'').toUpperCase();
+  const err=document.getElementById('err');
+  const btn=document.getElementById('submitBtn');
+  if(!uscc||!/^[0-9A-HJ-NP-RT-UWXY]{18}$/.test(uscc)&&!/^[0-9]{15}$/.test(uscc)){err.textContent='请输入18位统一社会信用代码（旧注册号可填15位）';return}
+  if(name&&name.length<4){err.textContent='公司名称请填写完整全称（至少4个字）';return}
+  err.textContent='';btn.disabled=true;btn.textContent='正在免费核验...';
+  try{
+    const response=await fetch('/api/free/company-name',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({client_name:lead.name,client_phone:lead.phone,case_location:lead.location,query_consent:true,company_name:name,uscc})});
+    const data=await response.json();
+    if(!response.ok)throw Error(detail(data.detail||data));
+    if(!data.ok){err.textContent=data.message||'核验未完成，请稍后重试';btn.disabled=false;btn.textContent='0元免费核验 →';return}
+    sessionStorage.setItem('zhxb_case_id',data.case_id);
+    sessionStorage.setItem('zhxb_company_input',data.company_name);
+    sessionStorage.setItem('zhxb_company_uscc',data.uscc);
+    sessionStorage.setItem('zhxb_company_confirm',JSON.stringify(data));
+    renderVerified(data);
+    btn.textContent='核验完成';
+  }catch(error){err.textContent=error.message;btn.disabled=false;btn.textContent='0元免费核验 →'}
+});
+</script>
+<script src="/static/site-brand.js" defer></script>
+</body>
+</html>

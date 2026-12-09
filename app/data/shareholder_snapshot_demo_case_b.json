@@ -1,0 +1,9 @@
+{
+  "subject": "示例印花材料有限公司",
+  "probe": "demo 股东个人穿透(合成数据)",
+  "budget_max_calls": 6,
+  "calls_used": 0,
+  "probed_at": "2026-07-25T00:10:34",
+  "persons": {},
+  "note": "本文件为合成演示数据,不包含任何真实个人信息。"
+}

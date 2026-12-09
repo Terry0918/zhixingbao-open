@@ -1,0 +1,157 @@
+{
+  "credit_code": "91440300MA5EXAMPL2",
+  "queried_at": "2026-07-24",
+  "source": "合成演示数据（虚构，非真实企业）",
+  "snapshot_version": "demo-1.0",
+  "company": {
+    "current_name": "示例印花材料有限公司",
+    "former_name": "示例印花材料有限公司",
+    "status": "存续(在营、开业、在册)",
+    "legal_representative": "示例被执行人甲",
+    "registered_capital": "50万元",
+    "paid_in_capital": "50万元",
+    "established": "2007-07-05",
+    "shareholder_count": 2,
+    "investment_count": 0
+  },
+  "controller": {
+    "name": "示例被执行人甲",
+    "direct_holding": "85.00%",
+    "voting_rights": "85.00%"
+  },
+  "shareholders": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "name": "示例被执行人甲",
+      "holding": "85.00%",
+      "subscribed": "42.5万元",
+      "paid_in": "42.5万元"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "name": "示例股东乙",
+      "holding": "15.00%",
+      "subscribed": "7.5万元",
+      "paid_in": "0万元"
+    }
+  ],
+  "investments": [],
+  "executive_records": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "case_no": "（2021）示例执13299号",
+      "court": "示例市第二人民法院",
+      "date": "2021-09-20",
+      "party": "示例被执行人甲",
+      "amount": 860000.0,
+      "unpaid": 860000.0,
+      "status": "已终本"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "case_no": "（2021）示例执1179号",
+      "court": "示例市第二人民法院",
+      "date": "2021-05-18",
+      "party": "示例印花材料有限公司",
+      "amount": 320000.0,
+      "unpaid": 320000.0,
+      "status": "已结案"
+    }
+  ],
+  "court_sessions": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "case_no": "（2024）示例民初1234号",
+      "court": "示例市第二人民法院",
+      "session_date": "2024-04-22",
+      "type": "开庭",
+      "party": "示例贸易公司 / 示例印花材料有限公司"
+    }
+  ],
+  "court_notices": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "case_no": "（2023）示例民初3421号",
+      "court": "示例市第二人民法院",
+      "publish_date": "2023-09-20",
+      "type": "判决公告",
+      "summary": "(示例)判决支持原告诉讼请求,判令被告支付货款128500元及利息"
+    }
+  ],
+  "service_notices": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "case_no": "（2021）示例执13299号",
+      "court": "示例市第二人民法院",
+      "publish_date": "2021-10-08",
+      "type": "送达公告",
+      "method": "公告送达"
+    }
+  ],
+  "stock_freezes": [],
+  "stock_pledges": [],
+  "asset_clues": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "name": "被执行人甲名下银行存款已被冻结,余额为0",
+      "rank": "高",
+      "category": "资金",
+      "note": "余额0不代表没用,应申请调取过去5年流水判断转移路径"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "name": "被执行人甲被列为限制高消费被执行人",
+      "rank": "高",
+      "category": "信用",
+      "note": "存在履行能力而拒不履行或违反财产报告制度的情形,需回源核对裁定书"
+    }
+  ],
+  "facts": [
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "text": "（2021）示例执13299号已终本,终本后未发现可供执行财产"
+    },
+    {
+      "source_ref": "DEMO-OPEN-2026-01",
+      "queried_at": "2026-07-24",
+      "retrieval_status": "verified",
+      "text": "股东乙认缴未实缴,存在追加被执行人的路径"
+    }
+  ],
+  "limitations": [
+    "本文件为合成演示数据,不代表任何真实企业的情况。",
+    "企业维度扫描未检出失信记录,不代表个人维度不存在。"
+  ],
+  "legal_basis": [
+    {
+      "name": "刑法第三百一十三条",
+      "title": "拒不执行判决、裁定罪",
+      "effective_date": "1997-10-01(2020修正)",
+      "official_link": "http://www.npc.gov.cn/npc/c2/c30834/202006/t20200629_306457.html",
+      "last_verified": "2026-07-24",
+      "summary": "对人民法院的判决、裁定有能力执行而拒不执行,情节严重的,处三年以下有期徒刑、拘役或者罚金。",
+      "source_ref": "全国人大网官方公布",
+      "retrieval_status": "verified"
+    }
+  ]
+}

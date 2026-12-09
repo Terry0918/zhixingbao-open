@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>企业执行风险与财产尽调报告｜执行宝</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f8;font-family:-apple-system,"PingFang SC","Microsoft YaHei";color:#1a2332;line-height:1.7;font-size:14px}
+.warn{text-align:center;padding:9px;background:#fff0c7;color:#7a4b00;font-size:12px}
+.wrap{max-width:920px;margin:22px auto;padding:0 14px}
+.card{background:#fff;border-radius:12px;padding:20px;margin-bottom:14px;box-shadow:0 2px 10px rgba(11,47,91,.05)}
+h1,h2,h3{color:#0b2f5b}
+h2.sec{font-size:19px;border-left:5px solid #b8933a;padding-left:10px;margin:6px 0 10px}
+h2.sec .sec-no{display:inline-block;background:#0b2f5b;color:#f3d98b;border-radius:4px;padding:1px 9px;margin-right:8px;font-size:14px}
+.sec-lead{font-size:16px;font-weight:800;color:#123a6b;background:#f2f6fb;border-left:6px solid #b8933a;padding:9px 14px;margin:0 0 14px;border-radius:0 6px 6px 0;line-height:1.5}
+h3.sub{font-size:15px;margin:16px 0 8px;color:#123a6b}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0}
+th{background:#0b2f5b;color:#fff;padding:8px;border:1px solid #0b2f5b;text-align:left;font-weight:600}
+td{padding:8px;border:1px solid #ccd6e2;vertical-align:top}
+tr:nth-child(even) td{background:#f5f8fc}
+.badge{padding:5px 12px;background:#0b2f5b;color:#f3d98b;border-radius:99px;font-size:12px;font-weight:700}
+.btn{display:inline-block;background:#b8933a;color:#fff;text-decoration:none;padding:12px 18px;border-radius:8px;font-weight:800;border:none;cursor:pointer;font-size:14px}
+.blue{background:#0b2f5b}
+.muted{font-size:12px;color:#637486}
+.src{font-size:11.5px;color:#8a6d2f;margin-top:8px}
+.qr{width:168px;height:168px;display:block;object-fit:contain;border:8px solid #fff;outline:1px solid #c9d3dc;background:#fff;flex-shrink:0}
+.consult{display:flex;gap:22px;align-items:center}
+.form-row{margin-bottom:10px}
+.form-row label{display:block;font-weight:700;margin-bottom:4px;font-size:13px}
+.form-row input,.form-row textarea,.form-row select{width:100%;padding:9px;border:1px solid #c5d1dc;border-radius:6px;font-size:14px;background:#fff}
+.required{color:#b42318;margin-left:3px}
+.field-error{min-height:18px;margin-top:3px;color:#b42318;font-size:12px}
+
+/* 顶部操作栏(R5/R6) */
+.topbar{position:sticky;top:0;z-index:90;display:flex;gap:8px;align-items:center;background:#0b2f5b;padding:9px 12px;border-bottom:3px solid #b8933a}
+.topbar a,.topbar button{color:#fff;text-decoration:none;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:7px;padding:7px 12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.topbar .spacer{flex:1}
+.topbar .gold{background:#b8933a;border-color:#b8933a}
+
+/* v0.9.0 律所风格报告头 */
+.letterhead{background:linear-gradient(160deg,#0b2f5b 0%,#123f74 100%);color:#fff;border-radius:12px;padding:26px 24px;margin-bottom:14px;border-bottom:4px solid #b8933a}
+.letterhead .firm{font-size:14px;letter-spacing:2px;color:#f3d98b;font-weight:700}
+.letterhead h1{color:#fff;font-size:23px;margin:8px 0 10px}
+.letterhead .ml{font-size:12.5px;color:#c9d8ec;margin:3px 0}
+.letterhead .ml b{color:#fff}
+.letterhead .ml.src{color:#e5cf8f}
+
+/* 结论与策略建议 */
+.score-hero{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:6px 0 12px}
+.score-num{font-size:44px;font-weight:900;color:#b8933a;line-height:1}
+.grade-tag{display:inline-block;background:#fdf6e3;border:1px solid #b8933a;color:#8a6d2f;border-radius:6px;padding:4px 12px;font-weight:700;font-size:13px}
+.decision{background:#eef4fb;border-left:4px solid #0b2f5b;padding:12px 16px;margin:12px 0;border-radius:0 8px 8px 0}
+.repay-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}
+.repay-item{background:#faf7ee;border-top:3px solid #b8933a;padding:12px 14px;border-radius:0 0 8px 8px}
+.repay-item .lv{font-weight:800;color:#0b2f5b}
+.repay-item p{margin:5px 0;font-size:12.5px}
+
+/* 风险计数卡片 */
+.risk-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:9px;margin:12px 0}
+.risk-card{border:1px solid #ccd6e2;border-radius:10px;padding:12px 8px;text-align:center;background:#f8fafc}
+.risk-card.hit{border-color:#b8933a;background:#fdf6e3;box-shadow:0 2px 8px rgba(184,147,58,.18)}
+.rc-num{font-size:26px;font-weight:900;color:#0b2f5b}
+.rc-name{font-size:12px;color:#42536a;margin-top:2px}
+.rc-link{display:inline-block;margin-top:5px;font-size:11px;color:#b8933a;text-decoration:none}
+
+/* 股东穿透卡(R3) */
+.pierce-card{border:1px solid #dbe3ee;border-top:4px solid #b8933a;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fbfcfe}
+.pierce-card .pc-head{font-size:15px;color:#0b2f5b;font-weight:800;margin-bottom:6px}
+.pierce-card .cnt b{font-size:17px;color:#0b2f5b}
+.gap-num{color:#b45309;font-size:16px;font-weight:800}
+
+/* 财产线索分组 */
+.clue-group{border:1px solid #dbe3ee;border-radius:10px;padding:14px;margin:12px 0}
+.clue-group .gt{font-weight:800;color:#0b2f5b;font-size:15px}
+.clue-group .gd{font-size:12px;color:#637486;margin:3px 0 8px}
+
+/* 三要件 ✅/待查 */
+.st-ok{color:#087443;font-weight:800}
+.st-wait{color:#b45309;font-weight:800}
+
+/* 类案卡片(R4) */
+.case-item{background:#f8fafc;border-left:3px solid #b8933a;padding:11px 14px;margin:10px 0;border-radius:0 8px 8px 0;font-size:13px}
+.case-item .ct{font-weight:700;color:#0b2f5b;font-size:14px}
+.case-item .cm{font-size:11.5px;color:#637486;margin:3px 0 6px}
+.case-item p{margin:5px 0}
+
+/* 路线图 */
+.tl{border-left:3px solid #b8933a;padding-left:16px;margin:12px 0}
+.tl .tl-t{font-weight:800;color:#0b2f5b;margin:10px 0 4px}
+.tl ol{margin:4px 0;padding-left:20px}
+.tl li{margin:5px 0;font-size:13px}
+
+.block4{background:#f7fafc;border-left:3px solid #0b2f5b;padding:12px 16px;margin:10px 0;border-radius:0 8px 8px 0}
+.block4 h3{margin:0 0 6px;font-size:14.5px}
+.block4 p{margin:0;font-size:13px;white-space:pre-wrap}
+
+.lawyer-card{background:linear-gradient(160deg,#0b2f5b,#123f74);color:#dbe7f5;border-radius:12px;padding:18px 22px;line-height:2}
+.lawyer-card b{color:#f3d98b}
+.warnbox{background:#fff5df;padding:14px;margin:14px 0;border:1px solid #e8d9b0;font-size:13px;border-radius:8px}
+.upgrade{border:2px dashed #b8933a;background:#fdf9ec;border-radius:12px}
+.upgrade .price-line{font-size:15px;font-weight:800;color:#8a6d2f;margin:8px 0}
+.upgrade ul{margin:8px 0;padding-left:20px;font-size:13px}
+.anchor-spacer{height:1px}
+.statute{background:#fafbfc;border:1px solid #e3eaf2;border-radius:8px;padding:11px 14px;margin:9px 0;font-size:13px}
+.statute b{color:#0b2f5b}
+.statute .app{color:#8a6d2f;font-size:12.5px;margin-top:4px}
+
+@media(max-width:920px){table{display:block;max-width:100%;overflow-x:auto}}
+@media(max-width:620px){.consult{display:block}.qr{margin:10px auto}.score-num{font-size:36px}}
+/* v1.0.0 R8:H5 移动端收紧 */
+@media(max-width:480px){
+  body{font-size:13px;line-height:1.6}
+  .wrap{margin:12px auto;padding:0 10px}
+  .card{padding:14px;margin-bottom:10px}
+  table{font-size:12px}
+  th,td{padding:6px}
+  .letterhead{padding:18px 16px}
+  .letterhead h1{font-size:19px}
+  h2.sec{font-size:17px}
+  .sec-lead{font-size:14.5px;padding:8px 11px}
+  .risk-cards{grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px}
+  .rc-num{font-size:20px}
+  .repay-grid{grid-template-columns:1fr}
+  .score-num{font-size:32px}
+  .topbar{padding:8px}
+  .topbar{flex-wrap:wrap}
+  .topbar .spacer{display:none}
+  .topbar a,.topbar button{flex:1 1 calc(50% - 4px);padding:7px 6px;font-size:12px;text-align:center}
+  .btn{padding:11px 14px;font-size:13px}
+  .case-item,.pierce-card{padding:10px 11px}
+}
+@media print{.warn,.qr-fab,.noprint,.topbar{display:none}body{background:#fff}.card,.letterhead{box-shadow:none}}
+
+/* Loading(保留 v0.4 结构) */
+.loading-wrap{position:fixed;top:0;left:0;right:0;bottom:0;background:linear-gradient(180deg,#f4f7fb 0%,#e7eef7 100%);z-index:1000;overflow-y:auto;padding:30px 16px}
+.loading-card{max-width:680px;margin:0 auto;background:#fff;border-radius:14px;padding:30px;box-shadow:0 6px 30px rgba(13,87,150,0.08)}
+.loading-card h2{text-align:center;color:#0b2f5b;margin:0 0 8px 0}
+.loading-spinner{width:64px;height:64px;border:5px solid #e3edf6;border-top-color:#0b2f5b;border-radius:50%;animation:spin 0.9s linear infinite;margin:0 auto 16px}
+.eta-countdown{width:92px;height:92px;border:6px solid #dbe7f2;border-top-color:#b8933a;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;text-align:center;color:#0b2f5b;font-weight:800;font-size:18px;line-height:1.15;animation:spin-border 1.4s linear infinite;box-sizing:border-box}
+.eta-countdown span{animation:spin-content 1.4s linear infinite}
+@keyframes spin-border{to{transform:rotate(360deg)}}
+@keyframes spin-content{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.loading-spinner,.eta-countdown,.eta-countdown span{animation:none}.progress-bar{transition:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.progress{height:8px;background:#e3edf6;border-radius:99px;overflow:hidden;margin:16px 0}
+.progress-bar{height:100%;background:linear-gradient(90deg,#0b2f5b,#b8933a);width:0%;transition:width 0.4s;border-radius:99px}
+.loading-tip{text-align:center;font-size:13px;color:#b8933a;min-height:18px;margin:8px 0 18px}
+.tips-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:18px}
+.tip-item{background:#f7fafc;border-left:3px solid #0b2f5b;padding:10px 12px;border-radius:6px;font-size:13px;line-height:1.55}
+.tip-emoji{font-size:18px;margin-right:4px}
+.tip-item b{color:#0b2f5b;display:block;margin-bottom:4px}
+.tip-item p{margin:0;color:#4a5b6d}
+.loading-contact{margin-top:22px;padding:16px;background:linear-gradient(135deg,#fdf6e3 0%,#f5e5bd 100%);border:2px dashed #b8933a;border-radius:10px;text-align:center}
+.loading-contact .btn{margin:4px;font-size:13px;padding:9px 16px}
+
+/* 右下角 FAB 微信图标 */
+.qr-fab{position:fixed;bottom:20px;right:20px;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#b8933a 0%,#9a7827 100%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(184,147,58,.5);cursor:pointer;z-index:100;transition:transform .2s}
+.qr-fab:active{transform:scale(0.95)}
+.qr-fab svg{width:26px;height:26px;fill:#fff}
+.qr-modal{display:none;position:fixed;inset:0;background:rgba(15,23,42,0.6);z-index:200;align-items:center;justify-content:center;padding:20px}
+.qr-modal.show{display:flex}
+.qr-modal-card{background:#fff;border-radius:16px;padding:24px;max-width:320px;width:100%;text-align:center}
+.qr-modal-card img{width:200px;height:200px;border-radius:8px;margin:8px 0 12px}
+.qr-modal-card .name{font-size:16px;font-weight:700;color:#0b2f5b}
+.qr-modal-card .firm{font-size:13px;color:#637486;margin:4px 0 8px}
+.qr-modal-card .wechat{display:inline-block;padding:4px 12px;background:#e7f5ed;color:#087443;border-radius:99px;font-size:12px;font-weight:600}
+.qr-modal-card .close{margin-top:16px;padding:10px 20px;background:#f0f5f9;color:#475569;border:none;border-radius:8px;font-size:14px;cursor:pointer}
+.qr-modal-card .phone{display:inline-block;padding:4px 12px;background:#e7f0f8;color:#0b2f5b;border-radius:99px;font-size:12px;font-weight:600;margin-top:6px}
+</style></head>
+<body>
+<div class="warn" id="topWarn">内测报告｜企业公开信息＋规则分析｜不替代法院调查或律师正式意见</div>
+<!-- v1.0.0 R5/R6:报告页顶部操作栏 -->
+<div class="topbar noprint" id="topbar">
+  <a href="#" onclick="return goBack()">← 返回上一页</a>
+  <div class="spacer"></div>
+  <a id="dlPdfBtn" class="gold" href="#" target="_blank">⬇️ PDF 报告</a>
+  <a id="dlBtn" href="#" target="_blank">⬇️ HTML 报告</a>
+  <a href="#" onclick="document.getElementById('lawyerSec')?.scrollIntoView({behavior:'smooth'});return false">📞 预约律师</a>
+</div>
+<main class="wrap" id="app"></main>
+
+<!-- 报告生成中 loading + 知识分享 + 律师联系 -->
+<div id="loading" class="loading-wrap">
+  <div class="loading-card">
+    <div class="loading-spinner"></div>
+    <div class="eta-countdown" id="etaCountdown"><span>--:--</span></div>
+    <h2>尽调报告生成中</h2>
+    <p class="muted" id="loadingStep">正在调取企业公开信息授权查询通道...</p>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <div class="loading-tip" id="loadingTip"></div>
+    <p class="muted" style="text-align:center">可以关闭页面，稍后凭下单姓名和手机号找回报告。</p>
+    <p style="text-align:center"><a class="btn blue" href="/report-lookup.html">找回报告</a></p>
+    <div class="tips-list" id="tipsList">
+      <div class="tip-item"><span class="tip-emoji">💡</span><b>执行小知识</b><p>终本 ≠ 无财产。《民诉法解释》第 517 条规定,发现新财产线索后可申请恢复执行,不受时效限制。</p></div>
+      <div class="tip-item"><span class="tip-emoji">⚖️</span><b>拒执罪三要件</b><p>① 有履行能力 ② 存在拒执行为 ③ 情节严重。三要件同时满足,律师评估后可推动刑事追责。</p></div>
+      <div class="tip-item"><span class="tip-emoji">🔍</span><b>财产线索四级分类</b><p>A 类已查证 / B 类股权工商 / C 类案卷程序 / D 类待核查 — 律师按此安排核查路径与优先级。</p></div>
+      <div class="tip-item"><span class="tip-emoji">📊</span><b>执行宝优势</b><p>公开信息 + 规则分析 + 317 条真实案例库类案匹配,示例律师事务所示例律师主理。</p></div>
+    </div>
+    <div class="loading-contact">
+      <div style="font-size:14px;font-weight:700;color:#0b2f5b;margin-bottom:8px">📞 报告生成期间,任何问题可直接联系律师</div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center">
+        <a class="btn blue" href="tel:13800000000">📱 拨打 13800000000</a>
+        <a class="btn" onclick="copyWx()" style="background:#07c160;color:#fff">💬 复制微信:your_wechat_id</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const qs=new URLSearchParams(location.search);
+const id=qs.get('case_id');
+const orderId=qs.get('order_id')||'';
+const planFromUrl=qs.get('plan')||'';
+const demoOptIn=qs.get('demo')==='1';
+const esc=s=>String(s??'—').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+// R2:剥掉条目前置编号 '1. ' / '2、',避免与 <ol> 叠加成 '1. 1.'
+const stripNo=x=>String(x??'').replace(/^\s*\d+\s*[.、．]\s*/,'');
+const ul=a=>'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+const table=(heads,rows)=>'<table><tr>'+heads.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr>'+(rows.join('')||'<tr><td colspan="9">暂无数据</td></tr>')+'</table>';
+const fmtList=arr=>Array.isArray(arr)?arr:[];
+function cellValue(value){
+  if(value===null||value===undefined||value==='') return '—';
+  if(Array.isArray(value)) return value.map(cellValue).filter(x=>x&&x!=='—').join('、')||'—';
+  if(typeof value==='object'){
+    return cellValue(value.name??value.companyName??value.personName??value.value??JSON.stringify(value));
+  }
+  return String(value);
+}
+const CN_NUM=['一','二','三','四','五','六','七','八','九','十'];
+
+function stopLoading(){
+  clearInterval(_stepInt);
+  document.getElementById('loading').style.display='none';
+}
+function showEntryError(message, href='/query.html', label='返回查询公司'){
+  stopLoading();
+  document.querySelector('#app').innerHTML='<div class="card"><h2 class="sec">无法打开报告</h2><p>'+esc(message)+'</p><p><a class="btn blue" href="'+esc(href)+'">'+esc(label)+'</a></p></div>';
+}
+function apiError(payload, status){
+  const detail=payload&&payload.detail!==undefined?payload.detail:payload;
+  const err=new Error(typeof detail==='string'?detail:(detail&&detail.message)||'报告加载失败');
+  err.code=(detail&&detail.code)||'provider_error';
+  err.status=status;
+  return err;
+}
+
+function updateJobProgress(job){
+  const completed=Number(job.completed_count||0);
+  const total=Math.max(1,Number(job.total_count||0));
+  const percent=Math.min(99,Math.round(completed/total*100));
+  document.getElementById('progressBar').style.width=percent+'%';
+  const dataset=job.current_dataset?('，正在查询 '+job.current_dataset):'';
+  document.getElementById('loadingStep').textContent=`已完成 ${completed}/${total} 项${dataset}`;
+  const seconds=Math.max(0,Number(job.estimated_seconds_remaining||0));
+  const eta=`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
+  document.querySelector('#etaCountdown span').textContent=eta;
+  document.getElementById('loadingTip').textContent=`预计还需约 ${eta}，系统正在后台查询，请勿重复付款。`;
+}
+
+const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function fetchReportWhenReady(url){
+  while(true){
+    const response=await fetch(url);
+    const payload=await response.json();
+    if(response.status!==202){
+      if(!response.ok) throw apiError(payload,response.status);
+      return payload;
+    }
+    updateJobProgress(payload);
+    const jobId=payload.job_id;
+    if(!jobId) throw apiError({detail:{code:'provider_error',message:'报告任务缺少编号，请联系律师处理'}},500);
+    await delay(600);
+    const jobQuery=new URLSearchParams({case_id:id,order_id:orderId});
+    const accessToken=qs.get('access_token');
+    if(accessToken) jobQuery.set('access_token',accessToken);
+    const jobResponse=await fetch('/api/report/jobs/'+encodeURIComponent(jobId)+'?'+jobQuery.toString());
+    const job=await jobResponse.json();
+    if(!jobResponse.ok) throw apiError(job,jobResponse.status);
+    updateJobProgress(job);
+    if(job.status==='failed'){
+      throw apiError({detail:{code:job.error_code||'provider_error',message:job.error||'报告生成失败，请联系律师处理'}},500);
+    }
+    if(job.status==='ready'||job.status==='partial') continue;
+  }
+}
+
+// R5:优先 history.back(),无历史时回套餐页
+function goBack(){
+  if(window.history.length>1){window.history.back();}
+  else{window.location.href='/plans.html';}
+  return false;
+}
+
+function copyWx(){
+  const wx='your_wechat_id';
+  if(navigator.clipboard){navigator.clipboard.writeText(wx).then(()=>alert('✅ 微信号已复制:'+wx));}
+  else{const t=document.createElement('textarea');t.value=wx;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('✅ 微信号已复制:'+wx);}
+}
+
+const _loadingSteps=planFromUrl==='free'?[
+  {p:25,t:'正在核验企业名称...'},
+  {p:60,t:'正在核验统一社会信用代码和法定代表人...'},
+  {p:100,t:'0 元主体确认初稿生成完成...'},
+]:[
+  {p:10,t:'正在调取企业公开信息授权查询通道...'},
+  {p:30,t:'校验统一社会信用代码,锁定被执行主体...'},
+  {p:55,t:'扫描 7 类公开信息(执行/立案/开庭/公告/送达/冻结/出质)...'},
+  {p:75,t:'财产线索四级分类 + 拒执罪三要件对照...'},
+  {p:90,t:'317 条案例库类案匹配 + 行动路线图推导...'},
+  {p:100,t:'尽调报告生成完成,准备展示...'},
+];
+let _si=0;
+const _stepInt=setInterval(()=>{
+  if(_si>=_loadingSteps.length) return;
+  const s=_loadingSteps[_si];
+  document.getElementById('progressBar').style.width=s.p+'%';
+  document.getElementById('loadingStep').textContent=s.t;
+  _si++;
+}, 380);
+
+(async()=>{
+  if(!id){showEntryError('缺少案件编号，请从查询页重新提交。');return;}
+  const isDemo=id==='DEMO'||id.startsWith('DEMO_');
+  if(isDemo&&!demoOptIn){showEntryError('演示报告需要从演示入口打开，正常查询不会自动切换到 demo 数据。','/index.html','返回首页');return;}
+  let url;
+  const planQ = planFromUrl ? ('plan=' + encodeURIComponent(planFromUrl)) : '';
+  if (isDemo) {
+    const caseQ = 'case_id=' + encodeURIComponent(id);
+    const qs2 = [caseQ, planQ].filter(Boolean).join('&');
+    url = '/api/report/demo' + (qs2 ? '?' + qs2 : '');
+  } else {
+    url = '/api/report/case/'+encodeURIComponent(id)+(orderId?('?order_id='+encodeURIComponent(orderId)):planQ?('?'+planQ):'');
+  }
+  const d=await fetchReportWhenReady(url);
+  clearInterval(_stepInt);
+  document.getElementById('progressBar').style.width='100%';
+  document.getElementById('loadingStep').textContent='报告生成完成 ✓';
+  document.getElementById('loading').style.display='none';
+
+  // 下载按钮直链(R6:attachment 直接存文件;v1.2.0 B3:PDF 为主下载格式)
+  const dlUrl=isDemo
+    ? ('/api/report/demo/download?case_id=' + encodeURIComponent(id) + (planFromUrl ? '&plan=' + encodeURIComponent(planFromUrl) : ''))
+    : ('/api/report/case/' + encodeURIComponent(id) + '/download?order_id=' + encodeURIComponent(orderId));
+  const dlPdfUrl=isDemo
+    ? ('/api/report/demo/download.pdf?case_id=' + encodeURIComponent(id) + (planFromUrl ? '&plan=' + encodeURIComponent(planFromUrl) : ''))
+    : ('/api/report/case/' + encodeURIComponent(id) + '/download.pdf?order_id=' + encodeURIComponent(orderId));
+  document.getElementById('dlBtn').href=dlUrl;
+  document.getElementById('dlPdfBtn').href=dlPdfUrl;
+
+  // ═══ v1.0.0 结构重排(R1):企业画像提前,结论后移;每节带大字导语 ═══
+  const tier=d.tier||(d.plan==='pro'?'pro':'basic');
+  const isFree=tier==='free';
+  const full=tier==='pro';
+  if(isFree){
+    document.getElementById('dlBtn').style.display='none';
+    document.getElementById('dlPdfBtn').style.display='none';
+  }
+  const manifest=fmtList(d.sections_manifest);
+  const has=k=>manifest.includes(k);
+  const meta=d.report_meta||{};
+  const s=d.subject||{};
+  const ctrl=d.controller||null;
+  const sc=d.scorecard||{total:null,stars:0,grade:'资料不足',dimensions:[]};
+  const decision=d.decision||{};
+  const repay=d.repay_estimate||{scenarios:[]};
+  const lawyer=d.lawyer_contact||{};
+  const srcNote=esc(meta.source_note||('信源:企业公开信息授权查询通道 · 快照日期:'+(d.queried_at||'—')));
+
+  // 报告头
+  const headerHtml=`
+    <div class="letterhead">
+      <div class="firm">${esc(meta.brand_display||meta.brand||'示例律师事务所 · 执行宝')}</div>
+      <h1>${esc(meta.title||'企业执行风险与财产尽调报告')}</h1>
+      <div class="ml">报告编号:${esc(meta.report_no)} · 报告日期:${esc(meta.report_date)} · <span class="badge">${esc(d.plan_name||'')}</span></div>
+      <div class="ml">查询主体:<b>${esc(meta.subject_name||s.current_name||d.client_name)}</b>(USCC:${esc(meta.credit_code)})</div>
+      <div class="ml src">${srcNote}</div>
+    </div>`;
+
+  const sections=[]; // {title, lead, html}
+
+  // ── 企业画像(free 极简 / basic·pro 全量) ──
+  if(has('profile_brief')){
+    sections.push({title:'企业基本信息',lead:'这家公司是谁的、还在不在',html:
+      table(['公司名称','统一社会信用代码','法定代表人'],
+        [`<tr><td>${esc(s.current_name)}</td><td>${esc(s.credit_code)}</td><td>${esc(s.legal_representative)}</td></tr>`])});
+  }else if(has('profile')){
+    const unpaid={};fmtList(d.unpaid_shareholders).forEach(u=>{unpaid[u.name]=u;});
+    const holderRows=fmtList(d.shareholders).map(x=>{
+      const u=unpaid[x.name];
+      const note=u?`<span style="color:#b45309;font-weight:700">认缴${esc(x.subscribed)} / 实缴${esc(x.paid_in)} → 未实缴${u.gap_wan}万元,可申请追加为被执行人</span>`:'—';
+      return `<tr><td>${esc(x.name)}</td><td>${esc(x.holding)}</td><td>${esc(x.subscribed)}</td><td>${esc(x.paid_in)}</td><td>${note}</td></tr>`;
+    });
+    const inv=fmtList(d.investments);
+    const invRows=inv.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.holding)}</td><td>${esc(x.subscribed)}</td><td>${esc(x.paid_in)}</td><td>${esc(x.status)}</td><td>${esc(x.value_tag)}</td></tr>`);
+    const keyPeople=full?fmtList(d.key_persons):[];
+    const keyPeopleRows=keyPeople.map(x=>`<tr><td>${esc(cellValue(x.name??x.personName))}</td><td>${esc(cellValue(x.position??x.title??x.roles))}</td></tr>`);
+    const keyPeopleUnavailable=fmtList(d.limitations).some(value=>String(value).includes('主要人员：本次未取得'));
+    const keyPeopleHtml=full?`<h3 class="sub">主要人员</h3>${keyPeopleRows.length?table(['姓名','职务'],keyPeopleRows):`<p class="muted">${keyPeopleUnavailable?'本次未取得':'已查询，暂无记录'}</p>`}`:'';
+    sections.push({title:'企业画像',lead:'这家公司是谁的、还有没有钱',html:`
+      ${table(['名称','登记状态','法定代表人','注册资本(认缴)','实缴资本','成立日期'],
+        [`<tr><td>${esc(s.current_name)}</td><td>${esc(s.status)}</td><td>${esc(s.legal_representative)}</td><td>${esc(s.registered_capital)}</td><td>${esc(s.paid_in_capital)}</td><td>${esc(s.established)}</td></tr>`])}
+      ${ctrl&&ctrl.name?`<p>实际控制人：<b>${esc(ctrl.name)}</b>（直接持股 ${esc(ctrl.direct_holding)}，表决权 ${esc(ctrl.voting_rights)}）</p>`:''}
+      <h3 class="sub">股东出资表(追责线索)</h3>
+      ${full?table(['股东','持股','认缴','实缴','追责线索'],holderRows):`<div class="warnbox"><b>完整股东、实际控制人及主要人员尚未解锁</b><p>支付49元解锁完整报告</p><button class="btn" onclick="upgradeTo('full_49')">支付49元解锁完整报告</button></div>`}
+      ${inv.length?('<h3 class="sub">对外投资与关联企业(共 '+inv.length+' 家)</h3>'+table(['企业名称','持股','认缴','实缴','状态','执行价值'],invRows)):'<p class="muted">对外投资:无(快照口径)</p>'}
+      ${keyPeopleHtml}
+      <p class="src">${srcNote}</p>`});
+  }
+
+  // ── 执行风险全景 ──
+  const riskSecs=fmtList(d.risk_sections);
+  const riskCards=riskSecs.map(x=>{
+    const notQueried=x.retrieval_status==='not_queried';
+    const cnt=notQueried?'未查询':(x.count||0);
+    const link=has('risk_full')
+      ?`<a class="rc-link" href="#${esc(x.anchor)}" onclick="event.preventDefault();const el=document.getElementById('${esc(x.anchor)}');if(el){el.scrollIntoView({behavior:'smooth'});}">查看明细</a>`
+      :`<a class="rc-link" href="pay.html?case_id=${encodeURIComponent(id)}&order_id=${encodeURIComponent(orderId)}&plan=basic">升级看明细</a>`;
+    return `<div class="risk-card${!notQueried&&cnt?' hit':''}"><div class="rc-num">${esc(cnt)}</div><div class="rc-name">${esc(x.name)}</div>${link}</div>`;
+  }).join('');
+  let riskDetail='';
+  if(has('risk_full')){
+    riskDetail=riskSecs.map(x=>{
+      const items=fmtList(x.items);
+      if(!items.length){
+        const unavailable=x.retrieval_status==='not_queried';
+        const statusText=unavailable?'本次未取得':'已查询，暂无记录';
+        return `<h3 class="sub" id="${esc(x.anchor)}">${esc(x.name)}</h3><p class="muted">${statusText}</p>`;
+      }
+      const rows=items.map(it=>'<tr>'+fmtList(x.fields).map(f=>'<td>'+esc(cellValue(it[f]))+'</td>').join('')+'</tr>');
+      return `<h3 class="sub" id="${esc(x.anchor)}">${esc(x.name)}(共 ${items.length} 条)</h3>${table(x.headers,rows)}`;
+    }).join('');
+  }
+  if(!isFree) sections.push({title:'执行风险全景',lead:'这家公司身上背着多少官司、欠多少钱',html:`
+      <div class="risk-cards">${riskCards}</div>
+      ${riskDetail}
+      ${has('risk_full')?'':'<p class="muted">升级付费版可查看 7 类风险全部明细(案号 / 法院 / 金额 / 状态)。</p>'}
+      <p class="src">每条记录带 source_ref 快照凭证编号 · ${srcNote}</p>`});
+  // 锚点占位(空类目也要有滚动目标)
+  const anchorPlaceholder=riskSecs.map(x=>`<div id="${esc(x.anchor)}" class="anchor-spacer"></div>`).join('');
+
+  // ── 股东个人穿透(pro,R3) ──
+  if(has('pierce')){
+    let pierceInner='';
+    const pierce=fmtList(d.shareholder_pierce);
+    if(pierce.length){
+      pierceInner=pierce.map(c=>{
+        const cnt=c.counts||{};
+        const stLabel={'success':'✅ 已检索','partial':'⚠️ 部分检索成功','not_queried':'本次未检索(需律师调取)','failed':'公开通道暂未检索到记录(不等于无风险)'}[c.pierce_status]||'未查询';
+        const recRows=fmtList(c.records).map(x=>`<tr><td>${esc(x.type)}</td><td>${esc(x.case_no)}</td><td>${esc(x.court)}</td><td>${esc(x.amount)}</td><td>${esc(x.status)}</td></tr>`);
+        const gapHtml=(c.gap_wan!=null)
+          ?`<p><b>追加可行性:</b>认缴未实缴 <span class="gap-num">${c.gap_wan}</span> 万元,可评估在执行程序中追加为被执行人,在未实缴范围内承担责任。</p>`
+          :'<p><b>追加可行性:</b>认缴已足额实缴,追加路径暂不具备。</p>';
+        return `<div class="pierce-card">
+          <div class="pc-head">${esc(c.name)} · 持股 ${esc(c.holding)} · 认缴 ${esc(c.subscribed)} / 实缴 ${esc(c.paid_in)}</div>
+          <p class="cnt">个人公开风险命中:被执行 <b>${cnt.exec||0}</b> 条 · 失信 <b>${cnt.shixin||0}</b> 条 · 限高 <b>${cnt.limit_high||0}</b> 条(${esc(stLabel)})</p>
+          ${recRows.length?table(['类型','案号','法院','金额(元)','状态'],recRows):''}
+          ${gapHtml}
+          <p><b>有没有继续执行必要:</b>${esc(c.analysis)}</p>
+          <p class="muted">查询时间:${esc(c.queried_at||'—')} · 信源:${esc(c.source_ref||'公开查询通道快照')}</p>
+        </div>`;
+      }).join('')+'<p class="muted">个人案件数据仅来自公开查询通道真调快照;查不到不等于无风险,最终以律师法院通道核验为准。</p>';
+    }else{
+      pierceInner=`<div class="block4"><h3>股东个人穿透需律师调取</h3><p>本主体未做股东个人风险快照;股东个人被执行 / 失信 / 限高信息需律师通过法院通道或授权接口调取。预约示例律师可安排调取。</p></div>`;
+    }
+    sections.push({title:'股东个人穿透分析',lead:'老板个人身上有没有案子,能不能追加他个人还钱',html:pierceInner});
+  }
+
+  // ── 财产线索挖掘(pro) ──
+  if(has('clues')){
+    sections.push({title:'财产线索挖掘',lead:'从哪几处能把钱追回来',html:`
+      ${fmtList(d.asset_clue_groups).map(g=>`
+        <div class="clue-group"><div class="gt">${esc(g.group)}</div><div class="gd">${esc(g.desc)}</div>
+        ${table(['线索','等级','类别','说明','核查路径'],fmtList(g.clues).map(c=>
+          `<tr><td>${esc(c.name)}</td><td>${esc(c.rank)}</td><td>${esc(c.category)}</td><td>${esc(c.note)}</td><td style="color:#8a6d2f">${esc(c.verify_path)}</td></tr>`))}
+        </div>`).join('')}
+      <p class="src">线索分级(A已查证/B股权工商/C案卷程序/D待核查)与核查路径为规则化推导 · ${srcNote}</p>`});
+  }
+
+  // ── 拒执罪可行性分析(pro) ──
+  if(has('crime')){
+    const elRows=fmtList(d.crime_elements).map(e=>{
+      const stCls=e.status==='✅'?'st-ok':(e.status==='❌'?'':'st-wait');
+      return `<tr><td>${esc(e.element)}</td><td class="${stCls}">${esc(e.status)}</td>
+        <td>${esc(fmtList(e.evidence).join('；')||'—')}</td><td>${esc(fmtList(e.to_verify).join('；')||'—')}</td></tr>`;
+    });
+    const matrixRows=fmtList(d.crime_matrix).map(c=>
+      `<tr><td>${esc(c.name)}</td><td><b>${esc(c.signal)}</b></td><td>${esc(c.hits)}</td><td>${esc(c.basis)}</td></tr>`);
+    sections.push({title:'拒执罪可行性分析',lead:'能不能用刑事手段倒逼对方还钱',html:`
+      <h3 class="sub">构成要件对照表(《刑法》第313条)</h3>
+      ${table(['要件','对照结论','本案证据项','待补强'],elRows)}
+      <h3 class="sub">罪名矩阵</h3>
+      ${table(['方向','信号','命中','要点'],matrixRows)}
+      <p class="muted">本表为法律预评估,不等同于认定构成犯罪;是否移送由律师结合完整证据决定。</p>`});
+  }
+
+  // ── 类案参考(basic 3 / pro 8,R4 卡片式) ──
+  const refs=fmtList(d.case_refs);
+  if(has('cases')&&refs.length){
+    const refCards=refs.map(c=>{
+      const head=`<div class="ct">${esc(c.display_title||c.title)}</div>
+        <div class="cm">案号:${esc(c.case_no||'(无案号)')} · 法院:${esc(c.court)} · 类型:${esc(c.case_type)} · 评级:${esc(c.rating)} · 判决日期:${esc(c.judgment_date||'—')}</div>`;
+      const det=c.detail||{};
+      let body;
+      if(det.holding){
+        body=`<p><b>核心情形:</b>${esc((det.core_situation||'').slice(0,180))}</p>
+          <p><b>裁判要旨:</b>${esc((det.holding||'').slice(0,180))}</p>
+          <p><b>律师可借鉴点:</b>${esc((det.lawyer_points||'').slice(0,150))}</p>
+          <p class="muted">信源:${esc(det.source||'标杆案例集')}</p>`;
+      }else{
+        body=`<p><b>案情摘要:</b>${esc(c.summary||'')}</p>
+          <p class="muted">信源:案例库标题摘要;全文可经元典 / 裁判文书网按标题检索。</p>`;
+      }
+      return `<div class="case-item">${head}${body}</div>`;
+    }).join('');
+    sections.push({title:'类案参考(规则匹配 top '+refs.length+')',lead:'类似的案子法院怎么判、律师怎么帮你打',html:
+      refCards+'<p class="muted">匹配规则:同省份+3 / 终本同类+2 / 拒执罪+2 / 追加当事人+2 / 最高法评级+1 / 标杆案例集全文详情+2。类案来自 317 条真实案例库与标杆案例集,仅供参考,正式使用前请核实案号与裁判文书原文。</p>'});
+  }
+
+  // ── 法条依据(basic/pro) ──
+  if(has('statutes')){
+    sections.push({title:'法条依据',lead:'追钱的法律依据,条条可查',html:`
+      ${fmtList(d.legal_statutes).map(x=>`
+        <div class="statute"><b>${esc(x.name)}</b>
+        <p style="margin:5px 0">${esc(x.gist)}</p>
+        <div class="app">适用点:${esc(x.application)}</div>
+        <div class="muted" style="margin-top:3px">来源:${esc(x.source||'律师团队编纂法条库')}</div></div>`).join('')}
+      <p class="muted">${esc(d.statutes_note||'法条由律师团队整理,仅供参考,以官方文本为准。')}</p>`});
+  }
+
+  // ── 结论与策略建议(R1 后移;free 极简一句话) ──
+  const hasScore=Number.isFinite(sc.total);
+  const stars=hasScore?('★'.repeat(sc.stars)+'☆'.repeat(5-sc.stars)):'';
+  const scoreHtml=hasScore
+    ?`${sc.total}<span style="font-size:18px;color:#637486"> 分</span>`
+    :'<span style="font-size:24px">资料不足</span>';
+  if(isFree){
+    sections.push({title:'完整报告目录',lead:'下面内容尚未查询,升级后才会调用付费数据',html:
+      '<div class="warnbox"><b>本次未查询</b>'+ul(fmtList(d.locked_sections))+'</div>'});
+  }else if(has('conclusion_brief')){
+    const firstAction=(fmtList(d.p0_actions)[0])||'';
+    sections.push({title:'一句话结论',lead:'综合判断:这钱值不值得追',html:`
+      <div class="score-hero">
+        <div class="score-num">${scoreHtml}</div>
+        <div><span class="grade-tag">${esc(sc.grade)}</span><div class="muted" style="margin-top:4px;color:#b8933a;letter-spacing:2px">${stars}</div></div>
+      </div>
+      <div class="decision"><b>一句话结论(${esc(decision.level||'—')}):</b>${esc(decision.advice||'')}</div>
+      <p class="muted">建议:${esc(stripNo(firstAction))}</p>`});
+  }else{
+    const dimsTable=table(['维度','得分','满分','说明'],
+      fmtList(sc.dimensions).map(x=>`<tr><td>${esc(x.name)}</td><td>${x.score}</td><td>${x.max}</td><td>${esc(x.comment)}</td></tr>`));
+    const repayHtml=fmtList(repay.scenarios).map(x=>`
+      <div class="repay-item"><div class="lv">${esc(x.label)}情形 · 回款可能性:${esc(x.level)}</div>
+      <p>${esc(x.basis)}</p><p class="muted">触发条件:${esc(fmtList(x.conditions).join('、'))}</p></div>`).join('');
+    const p0Html='<ol>'+fmtList(d.p0_actions).map(x=>'<li>'+esc(stripNo(x))+'</li>').join('')+'</ol>';
+    const rm=d.roadmap||{};
+    const seg=k=>{const sg=rm[k]||{};return fmtList(sg.items).length?`<div class="tl-t">${esc(sg.label)}</div><ol>${fmtList(sg.items).map(x=>'<li>'+esc(stripNo(x))+'</li>').join('')}</ol>`:'';};
+    const fullActions=fmtList(d.next_actions).length?`<h3 class="sub">继续执行行动清单(完整)</h3><ol>${fmtList(d.next_actions).map(x=>'<li>'+esc(stripNo(x))+'</li>').join('')}</ol>`:'';
+    const analysisHtml='<h3 class="sub">案件四维分析</h3>'+fmtList(d.case_analysis).map(x=>`
+      <div class="block4"><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></div>`).join('');
+    sections.push({title:'结论与策略建议',lead:'综合判断:这钱值不值得追、怎么追',html:`
+      <div class="score-hero">
+        <div class="score-num">${scoreHtml}</div>
+        <div><span class="grade-tag">${esc(sc.grade)}</span><div class="muted" style="margin-top:4px;color:#b8933a;letter-spacing:2px">${stars}</div></div>
+      </div>
+      ${dimsTable}
+      <div class="decision"><b>决策建议(${esc(decision.level||'—')}):</b>${esc(decision.advice||'')}</div>
+      ${fmtList(decision.rule_notes).map(n=>'<p class="muted">· '+esc(n)+'</p>').join('')}
+      <h3 class="sub">回款可能性三档预估</h3>
+      <div class="repay-grid">${repayHtml}</div>
+      <p class="muted">${esc(repay.rules_note||'')}</p>
+      <h3 class="sub">P0 立即行动(T+0~1月)</h3>${p0Html}
+      <h3 class="sub">行动路线图(T+0 / T+7 / T+30)</h3>
+      <div class="tl">${seg('t0')}${seg('t7')}${seg('t30')}</div>${fullActions}
+      ${analysisHtml}`});
+  }
+
+  // ── 升级引导(R7:按当前档动态价格) ──
+  let upgradeHtml='';
+  if(d.upgrade_teaser){
+    if(tier==='free'){
+      upgradeHtml=`<div class="card upgrade"><h2 class="sec" style="border-color:#b8933a">🔓 升级解锁完整报告</h2>
+        <div class="price-line">¥9 判断案件是否值得继续；¥49 解锁完整执行与财产分析</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin:10px 0">
+          <button class="btn blue" onclick="upgradeTo('screening_9')">升级 ¥9 推进必要性初筛</button>
+          <button class="btn" onclick="upgradeTo('full_49')">升级 ¥49 完整报告</button>
+        </div>
+        <p class="muted" style="margin-top:10px">⚠️ 仅基于当前公开信息生成,具体方案请联系律师结合案卷确认</p>
+      </div>`;
+    }else if(d.sku==='interpret_89'){
+      upgradeHtml=`<div class="card upgrade"><h2 class="sec" style="border-color:#b8933a">🔓 升级律师服务</h2>
+        <div class="price-line">${esc(d.upgrade_teaser)}</div>
+        <button class="btn blue" style="font-size:15px;padding:14px 28px" onclick="upgradeTo('strategy_399')">升级 ¥399 诉讼策略咨询</button>
+        <p class="muted" style="margin-top:10px">⚠️ 同一案件只购买更高档服务，服务端自动计算应付差价</p>
+      </div>`;
+    }else if(d.sku==='full_49'){
+      upgradeHtml=`<div class="card upgrade"><h2 class="sec" style="border-color:#b8933a">🔓 升级律师服务</h2>
+        <div class="price-line">${esc(d.upgrade_teaser)}</div>
+        <button class="btn blue" style="font-size:15px;padding:14px 28px" onclick="upgradeTo('interpret_89')">¥89 律师协助解读报告</button>
+        <button class="btn" style="font-size:15px;padding:14px 28px" onclick="upgradeTo('strategy_399')">升级 ¥399 诉讼策略咨询</button>
+        <p class="muted" style="margin-top:10px">⚠️ 同一案件只购买更高档服务，服务端自动计算应付差价</p>
+      </div>`;
+    }else{
+      upgradeHtml=`<div class="card upgrade"><h2 class="sec" style="border-color:#b8933a">🔓 升级解锁完整报告</h2>
+        <div class="price-line">同一案件已付金额会自动抵扣，升级到 ¥49 完整报告只付差价</div>
+        <ul>
+          <li>股东个人穿透分析(老板个人被执行 / 失信 / 限高)</li>
+          <li>财产线索 A/B/C/D 四级分类 + 核查路径</li>
+          <li>拒执罪三要件对照表 + 罪名矩阵完整版</li>
+          <li>类案参考扩至 8 条(含裁判要旨)</li>
+        </ul>
+        <button class="btn" style="font-size:15px;padding:14px 28px" onclick="upgradeTo('full_49')">支付49元解锁完整报告</button>
+        <button class="btn blue" style="font-size:15px;padding:14px 28px" onclick="upgradeTo('interpret_89')">¥89 律师协助解读报告</button>
+        <p class="muted" style="margin-top:10px">⚠️ 仅基于当前公开信息生成,具体方案请联系律师结合案卷确认</p>
+      </div>`;
+    }
+  }
+
+  // ── 律师服务与免责声明 ──
+  const consultBlock=`
+      <div class="consult" style="margin-top:14px">
+        <img class="qr" src="${esc(lawyer.qr_url||'/static/assets/wechat-qr.jpg')}" alt="示例律师微信二维码">
+        <div>
+          <p style="font-size:13px;line-height:1.7;margin-top:0">
+            如本报告所列财产线索经法院材料能够确认,可考虑预约示例律师结合案卷 30 分钟线上解读,
+            进一步明确补证、恢复执行、拒执评估及下一步推进顺序。<br>演示版预约仅记录不实际扣款。
+          </p>
+          <p><b>想直接联系律师？</b>留下姓名、电话和案件发生地点，预约律师咨询。</p>
+          <a class="btn blue" href="#" onclick="return openConsult()">📋 预约律师线上解读</a>
+          <div id="consultForm" style="display:none;margin-top:14px">
+            <div class="form-row"><label>姓名</label><input id="cName" maxlength="20"></div>
+            <div class="form-row"><label>电话</label><input id="cPhone" maxlength="20"></div>
+            <div class="form-row"><label for="cDate">方便联系的日期<span class="required">*</span></label><input id="cDate" type="date"><div class="field-error" id="cDateError" role="alert"></div></div>
+            <div class="form-row"><label for="cSlot">方便联系的时间<span class="required">*</span></label><select id="cSlot"><option value="">请选择时间</option><option value="09:00-12:00">上午 9:00-12:00</option><option value="14:00-18:00">下午 14:00-18:00</option><option value="19:00-21:00">晚上 19:00-21:00</option></select><div class="field-error" id="cSlotError" role="alert"></div></div>
+            <div class="form-row"><label>案件所在地</label><input id="cLoc" maxlength="100"></div>
+            <div class="form-row"><label>备注(可空)</label><textarea id="cNote" maxlength="500" rows="2"></textarea></div>
+            <button class="btn" onclick="submitConsult()">提交预约</button>
+          </div>
+        </div>
+      </div>`;
+  sections.push({title:'律师服务与免责声明',lead:'谁来帮你追钱,以及本报告的边界',html:`
+      <div id="lawyerSec"></div>
+      <div class="lawyer-card">
+        <b>${esc(lawyer.name||'示例律师')} 律师</b> · ${esc(lawyer.firm||'示例律师事务所')}<br>
+        电话/微信:<b>${esc(lawyer.phone||'13800000000')}</b>(微信号 ${esc(lawyer.wechat||'your_wechat_id')})<br>
+        服务边界:${esc(lawyer.service_scope||'执行案件 / 拒执罪 / 财产线索分析')} · 预约入口:本页下方预约表单
+      </div>
+      ${consultBlock}
+      <div class="warnbox"><b>免责声明</b>
+        <p>${esc(d.disclaimer||'')}</p>
+        <p>${esc(d.statutes_note||'')}</p>
+        <p>数据来源声明:本报告企业事实全部来自企业公开信息快照(见各节信源标注),股东个人数据仅来自公开查询通道真调快照,类案来自 317 条真实案例库与标杆案例集,法条来自律师团队编纂库;不构成正式法律意见,不承诺执行回款。</p>
+        ${ul(d.limitations)}
+      </div>
+      ${isFree?'':`<a class="btn blue noprint" href="${dlPdfUrl}" target="_blank">⬇️ PDF 报告</a>
+      <a class="btn blue noprint" href="${dlUrl}" target="_blank">⬇️ HTML 报告</a>`}`});
+
+  // 渲染:节号动态编排(升级引导插在结论后、律师服务前)
+  const lawyerSection=sections.pop();
+  let out=headerHtml+anchorPlaceholder;
+  sections.forEach((sec,i)=>{
+    out+=`<div class="card"><h2 class="sec"><span class="sec-no">${CN_NUM[i]}</span>${esc(sec.title)}</h2><div class="sec-lead">${esc(sec.lead)}</div>${sec.html}</div>`;
+  });
+  out+=upgradeHtml;
+  out+=`<div class="card"><h2 class="sec"><span class="sec-no">${CN_NUM[sections.length]}</span>${esc(lawyerSection.title)}</h2><div class="sec-lead">${esc(lawyerSection.lead)}</div>${lawyerSection.html}</div>`;
+  document.querySelector('#app').innerHTML=out;
+  if(d.plan_note) document.querySelector('#topWarn').textContent = '⚠️ ' + d.plan_note;
+})().catch(e=>{
+  stopLoading();
+  const payment=e.code==='payment_required';
+  const mismatch=e.code==='subject_mismatch';
+  const href=payment?('/plans.html?case_id='+encodeURIComponent(id)):('/query.html?case_id='+encodeURIComponent(id));
+  const label=payment?'前往选择服务并付款':mismatch?'重新核对公司':'返回查询公司';
+  document.querySelector('#app').innerHTML='<div class="card"><h2 class="sec">报告暂时不能打开</h2><p>'+esc(e.message)+'</p><p><a class="btn blue" href="'+href+'">'+label+'</a></p><p style="margin-top:14px"><a class="btn" href="tel:13800000000">联系律师:13800000000</a></p></div>';
+});
+
+// 所有升级都由服务端按同一案件累计付款计算差价。
+async function upgradeTo(sku){
+  if(!id||id==='DEMO'||id.startsWith('DEMO_')){alert('演示报告不能创建真实付款订单');return;}
+  try{
+    const payload={case_id:id,target_sku:sku};
+    const r=await fetch('/api/pay/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const d=await r.json();
+    if(!r.ok) throw apiError(d,r.status);
+    if(!d.next_url) throw Error('支付订单未返回付款地址');
+    window.location.href=d.next_url;
+  }catch(e){
+    alert('下单失败:'+e.message);
+  }
+}
+
+// 右下角 FAB 微信图标
+(function(){
+  const f=document.createElement('div');
+  f.className='qr-fab';
+  f.title='联系示例律师';
+  f.setAttribute('onclick',"document.getElementById('wechatModal').classList.add('show')");
+  f.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm8-2v8h8V3h-8zm6 6h-4V5h4v4zM3 21h8v-8H3v8zm2-6h4v4H5v-4zm13 0h-2v2h-2v2h2v-2h2v-2zm-2 4h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm2-2h-2v2h2v-2zm-2-2h-2v2h2v-2zm-2-2h-2v2h2v-2zm-2-2h-2v2h2v-2z"/></svg>';
+  document.body.appendChild(f);
+})();
+</script>
+
+<script>
+function openConsult(){
+  const f=document.getElementById('consultForm');
+  if(f.style.display==='none'){
+    let lead={};
+    try{ lead=JSON.parse(sessionStorage.getItem('zhxb_lead')||'{}'); }catch(_e){}
+    let saved={};
+    try{ saved=JSON.parse(sessionStorage.getItem('zhxb_consult_prefill')||'{}'); }catch(_e){}
+    document.getElementById('cName').value=saved.name||lead.name||'';
+    document.getElementById('cPhone').value=saved.phone||lead.phone||'';
+    document.getElementById('cLoc').value=saved.location||lead.location||'';
+    document.getElementById('cDate').value=saved.appointment_date||'';
+    document.getElementById('cSlot').value=saved.appointment_slot||'';
+    document.getElementById('cNote').value=saved.note||'';
+  }
+  f.style.display=f.style.display==='none'?'block':'none';
+  return false;
+}
+function formatConsultError(value){
+  if(value===null||value===undefined) return '提交失败，请稍后重试';
+  if(typeof value==='string') return value;
+  if(Array.isArray(value)) return value.map(formatConsultError).filter(Boolean).join('；')||'提交信息不完整';
+  if(typeof value==='object'){
+    return formatConsultError(value.detail||value.message||value.error||value.msg||value);
+  }
+  return String(value);
+}
+async function submitConsult(){
+  const appointmentDate=document.getElementById('cDate').value;
+  const appointmentSlot=document.getElementById('cSlot').value;
+  const dateError=document.getElementById('cDateError');
+  const slotError=document.getElementById('cSlotError');
+  dateError.textContent=appointmentDate?'':'请选择方便联系的日期';
+  slotError.textContent=appointmentSlot?'':'请选择方便联系的时间';
+  if(!appointmentDate||!appointmentSlot) return;
+  const body={
+    case_id:id,
+    order_id:orderId||null,
+    name:document.getElementById('cName').value,
+    phone:document.getElementById('cPhone').value,
+    appointment_date:appointmentDate,
+    appointment_slot:appointmentSlot,
+    preferred_time:appointmentDate+' '+appointmentSlot,
+    location:document.getElementById('cLoc').value,
+    note:document.getElementById('cNote').value||null,
+  };
+  if(!body.name || !body.phone || !body.location){alert('请填写姓名、电话和案件发生地点');return;}
+  try{
+    const r=await fetch('/api/consult/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const d=await r.json();
+    if(!r.ok) throw Error(formatConsultError(d));
+    if(!d.booking_id) throw Error('预约失败:未返回预约号');
+    sessionStorage.setItem('zhxb_consult_prefill',JSON.stringify({name:body.name,phone:body.phone,location:body.location,appointment_date:body.appointment_date,appointment_slot:body.appointment_slot,note:body.note||''}));
+    const q=new URLSearchParams({case_id:id||'',order_id:orderId||'',booking_id:d.booking_id});
+    window.location.href='/static/success.html?'+q.toString();
+  }catch(e){alert('❌ '+formatConsultError(e&&e.message||e))}
+}
+</script>
+
+<!-- 统一微信二维码 modal -->
+<div class="qr-modal" id="wechatModal" onclick="if(event.target===this) this.classList.remove('show')">
+  <div class="qr-modal-card">
+    <img src="/static/wechat_qr_huang.jpg" alt="示例律师微信二维码">
+    <div class="name">示例律师</div>
+    <div class="firm">示例律师事务所</div>
+    <div class="wechat">微信号 your_wechat_id</div>
+    <div class="phone">📞 13800000000</div>
+    <button class="close" onclick="document.getElementById('wechatModal').classList.remove('show')">关闭</button>
+  </div>
+</div>
+<script src="/static/site-brand.js" defer></script>
+</body>
+</html>
